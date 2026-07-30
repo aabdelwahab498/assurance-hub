@@ -12,15 +12,32 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AiAnalysisRouteImport } from './routes/ai-analysis'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AutomationRouteImport } from './routes/automation'
+import { Route as AutomationRouteRouteImport } from './routes/automation/route'
 import { Route as FixCenterRouteImport } from './routes/fix-center'
 import { Route as QualityRouteImport } from './routes/quality'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TeamRouteImport } from './routes/team'
+import { Route as AutomationIndexRouteImport } from './routes/automation/index'
+import { Route as AutomationAiGeneratorRouteImport } from './routes/automation/ai-generator'
+import { Route as AutomationArtifactsRouteImport } from './routes/automation/artifacts'
+import { Route as AutomationBrowsersRouteImport } from './routes/automation/browsers'
+import { Route as AutomationCasesRouteImport } from './routes/automation/cases'
+import { Route as AutomationDevicesRouteImport } from './routes/automation/devices'
+import { Route as AutomationEnvironmentsRouteImport } from './routes/automation/environments'
+import { Route as AutomationPlansRouteImport } from './routes/automation/plans'
+import { Route as AutomationQueueRouteImport } from './routes/automation/queue'
+import { Route as AutomationReportsRouteImport } from './routes/automation/reports'
+import { Route as AutomationRunsRouteImport } from './routes/automation/runs'
+import { Route as AutomationSchedulesRouteImport } from './routes/automation/schedules'
+import { Route as AutomationSettingsRouteImport } from './routes/automation/settings'
+import { Route as AutomationSuggestionsRouteImport } from './routes/automation/suggestions'
+import { Route as AutomationSuitesRouteImport } from './routes/automation/suites'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
 import { Route as ProjectsProjectIdRouteImport } from './routes/projects/$projectId'
+import { Route as AutomationCasesCaseIdRouteImport } from './routes/automation/cases.$caseId'
+import { Route as AutomationRunsRunIdRouteImport } from './routes/automation/runs.$runId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -37,7 +54,7 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AutomationRoute = AutomationRouteImport.update({
+const AutomationRouteRoute = AutomationRouteRouteImport.update({
   id: '/automation',
   path: '/automation',
   getParentRoute: () => rootRouteImport,
@@ -72,6 +89,81 @@ const TeamRoute = TeamRouteImport.update({
   path: '/team',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AutomationIndexRoute = AutomationIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AutomationRouteRoute,
+} as any)
+const AutomationAiGeneratorRoute = AutomationAiGeneratorRouteImport.update({
+  id: '/ai-generator',
+  path: '/ai-generator',
+  getParentRoute: () => AutomationRouteRoute,
+} as any)
+const AutomationArtifactsRoute = AutomationArtifactsRouteImport.update({
+  id: '/artifacts',
+  path: '/artifacts',
+  getParentRoute: () => AutomationRouteRoute,
+} as any)
+const AutomationBrowsersRoute = AutomationBrowsersRouteImport.update({
+  id: '/browsers',
+  path: '/browsers',
+  getParentRoute: () => AutomationRouteRoute,
+} as any)
+const AutomationCasesRoute = AutomationCasesRouteImport.update({
+  id: '/cases',
+  path: '/cases',
+  getParentRoute: () => AutomationRouteRoute,
+} as any)
+const AutomationDevicesRoute = AutomationDevicesRouteImport.update({
+  id: '/devices',
+  path: '/devices',
+  getParentRoute: () => AutomationRouteRoute,
+} as any)
+const AutomationEnvironmentsRoute = AutomationEnvironmentsRouteImport.update({
+  id: '/environments',
+  path: '/environments',
+  getParentRoute: () => AutomationRouteRoute,
+} as any)
+const AutomationPlansRoute = AutomationPlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
+  getParentRoute: () => AutomationRouteRoute,
+} as any)
+const AutomationQueueRoute = AutomationQueueRouteImport.update({
+  id: '/queue',
+  path: '/queue',
+  getParentRoute: () => AutomationRouteRoute,
+} as any)
+const AutomationReportsRoute = AutomationReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AutomationRouteRoute,
+} as any)
+const AutomationRunsRoute = AutomationRunsRouteImport.update({
+  id: '/runs',
+  path: '/runs',
+  getParentRoute: () => AutomationRouteRoute,
+} as any)
+const AutomationSchedulesRoute = AutomationSchedulesRouteImport.update({
+  id: '/schedules',
+  path: '/schedules',
+  getParentRoute: () => AutomationRouteRoute,
+} as any)
+const AutomationSettingsRoute = AutomationSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AutomationRouteRoute,
+} as any)
+const AutomationSuggestionsRoute = AutomationSuggestionsRouteImport.update({
+  id: '/suggestions',
+  path: '/suggestions',
+  getParentRoute: () => AutomationRouteRoute,
+} as any)
+const AutomationSuitesRoute = AutomationSuitesRouteImport.update({
+  id: '/suites',
+  path: '/suites',
+  getParentRoute: () => AutomationRouteRoute,
+} as any)
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   id: '/projects/',
   path: '/projects/',
@@ -82,100 +174,210 @@ const ProjectsProjectIdRoute = ProjectsProjectIdRouteImport.update({
   path: '/projects/$projectId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AutomationCasesCaseIdRoute = AutomationCasesCaseIdRouteImport.update({
+  id: '/$caseId',
+  path: '/$caseId',
+  getParentRoute: () => AutomationCasesRoute,
+} as any)
+const AutomationRunsRunIdRoute = AutomationRunsRunIdRouteImport.update({
+  id: '/$runId',
+  path: '/$runId',
+  getParentRoute: () => AutomationRunsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/automation': typeof AutomationRouteRouteWithChildren
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
-  '/automation': typeof AutomationRoute
   '/fix-center': typeof FixCenterRoute
   '/quality': typeof QualityRoute
   '/reports': typeof ReportsRoute
   '/security': typeof SecurityRoute
   '/settings': typeof SettingsRoute
   '/team': typeof TeamRoute
+  '/automation/ai-generator': typeof AutomationAiGeneratorRoute
+  '/automation/artifacts': typeof AutomationArtifactsRoute
+  '/automation/browsers': typeof AutomationBrowsersRoute
+  '/automation/cases': typeof AutomationCasesRouteWithChildren
+  '/automation/devices': typeof AutomationDevicesRoute
+  '/automation/environments': typeof AutomationEnvironmentsRoute
+  '/automation/plans': typeof AutomationPlansRoute
+  '/automation/queue': typeof AutomationQueueRoute
+  '/automation/reports': typeof AutomationReportsRoute
+  '/automation/runs': typeof AutomationRunsRouteWithChildren
+  '/automation/schedules': typeof AutomationSchedulesRoute
+  '/automation/settings': typeof AutomationSettingsRoute
+  '/automation/suggestions': typeof AutomationSuggestionsRoute
+  '/automation/suites': typeof AutomationSuitesRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/automation/': typeof AutomationIndexRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/automation/cases/$caseId': typeof AutomationCasesCaseIdRoute
+  '/automation/runs/$runId': typeof AutomationRunsRunIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
-  '/automation': typeof AutomationRoute
   '/fix-center': typeof FixCenterRoute
   '/quality': typeof QualityRoute
   '/reports': typeof ReportsRoute
   '/security': typeof SecurityRoute
   '/settings': typeof SettingsRoute
   '/team': typeof TeamRoute
+  '/automation/ai-generator': typeof AutomationAiGeneratorRoute
+  '/automation/artifacts': typeof AutomationArtifactsRoute
+  '/automation/browsers': typeof AutomationBrowsersRoute
+  '/automation/cases': typeof AutomationCasesRouteWithChildren
+  '/automation/devices': typeof AutomationDevicesRoute
+  '/automation/environments': typeof AutomationEnvironmentsRoute
+  '/automation/plans': typeof AutomationPlansRoute
+  '/automation/queue': typeof AutomationQueueRoute
+  '/automation/reports': typeof AutomationReportsRoute
+  '/automation/runs': typeof AutomationRunsRouteWithChildren
+  '/automation/schedules': typeof AutomationSchedulesRoute
+  '/automation/settings': typeof AutomationSettingsRoute
+  '/automation/suggestions': typeof AutomationSuggestionsRoute
+  '/automation/suites': typeof AutomationSuitesRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/automation': typeof AutomationIndexRoute
   '/projects': typeof ProjectsIndexRoute
+  '/automation/cases/$caseId': typeof AutomationCasesCaseIdRoute
+  '/automation/runs/$runId': typeof AutomationRunsRunIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/automation': typeof AutomationRouteRouteWithChildren
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
-  '/automation': typeof AutomationRoute
   '/fix-center': typeof FixCenterRoute
   '/quality': typeof QualityRoute
   '/reports': typeof ReportsRoute
   '/security': typeof SecurityRoute
   '/settings': typeof SettingsRoute
   '/team': typeof TeamRoute
+  '/automation/ai-generator': typeof AutomationAiGeneratorRoute
+  '/automation/artifacts': typeof AutomationArtifactsRoute
+  '/automation/browsers': typeof AutomationBrowsersRoute
+  '/automation/cases': typeof AutomationCasesRouteWithChildren
+  '/automation/devices': typeof AutomationDevicesRoute
+  '/automation/environments': typeof AutomationEnvironmentsRoute
+  '/automation/plans': typeof AutomationPlansRoute
+  '/automation/queue': typeof AutomationQueueRoute
+  '/automation/reports': typeof AutomationReportsRoute
+  '/automation/runs': typeof AutomationRunsRouteWithChildren
+  '/automation/schedules': typeof AutomationSchedulesRoute
+  '/automation/settings': typeof AutomationSettingsRoute
+  '/automation/suggestions': typeof AutomationSuggestionsRoute
+  '/automation/suites': typeof AutomationSuitesRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/automation/': typeof AutomationIndexRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/automation/cases/$caseId': typeof AutomationCasesCaseIdRoute
+  '/automation/runs/$runId': typeof AutomationRunsRunIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/automation'
     | '/ai-analysis'
     | '/auth'
-    | '/automation'
     | '/fix-center'
     | '/quality'
     | '/reports'
     | '/security'
     | '/settings'
     | '/team'
+    | '/automation/ai-generator'
+    | '/automation/artifacts'
+    | '/automation/browsers'
+    | '/automation/cases'
+    | '/automation/devices'
+    | '/automation/environments'
+    | '/automation/plans'
+    | '/automation/queue'
+    | '/automation/reports'
+    | '/automation/runs'
+    | '/automation/schedules'
+    | '/automation/settings'
+    | '/automation/suggestions'
+    | '/automation/suites'
     | '/projects/$projectId'
+    | '/automation/'
     | '/projects/'
+    | '/automation/cases/$caseId'
+    | '/automation/runs/$runId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/ai-analysis'
     | '/auth'
-    | '/automation'
     | '/fix-center'
     | '/quality'
     | '/reports'
     | '/security'
     | '/settings'
     | '/team'
+    | '/automation/ai-generator'
+    | '/automation/artifacts'
+    | '/automation/browsers'
+    | '/automation/cases'
+    | '/automation/devices'
+    | '/automation/environments'
+    | '/automation/plans'
+    | '/automation/queue'
+    | '/automation/reports'
+    | '/automation/runs'
+    | '/automation/schedules'
+    | '/automation/settings'
+    | '/automation/suggestions'
+    | '/automation/suites'
     | '/projects/$projectId'
+    | '/automation'
     | '/projects'
+    | '/automation/cases/$caseId'
+    | '/automation/runs/$runId'
   id:
     | '__root__'
     | '/'
+    | '/automation'
     | '/ai-analysis'
     | '/auth'
-    | '/automation'
     | '/fix-center'
     | '/quality'
     | '/reports'
     | '/security'
     | '/settings'
     | '/team'
+    | '/automation/ai-generator'
+    | '/automation/artifacts'
+    | '/automation/browsers'
+    | '/automation/cases'
+    | '/automation/devices'
+    | '/automation/environments'
+    | '/automation/plans'
+    | '/automation/queue'
+    | '/automation/reports'
+    | '/automation/runs'
+    | '/automation/schedules'
+    | '/automation/settings'
+    | '/automation/suggestions'
+    | '/automation/suites'
     | '/projects/$projectId'
+    | '/automation/'
     | '/projects/'
+    | '/automation/cases/$caseId'
+    | '/automation/runs/$runId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AutomationRouteRoute: typeof AutomationRouteRouteWithChildren
   AiAnalysisRoute: typeof AiAnalysisRoute
   AuthRoute: typeof AuthRoute
-  AutomationRoute: typeof AutomationRoute
   FixCenterRoute: typeof FixCenterRoute
   QualityRoute: typeof QualityRoute
   ReportsRoute: typeof ReportsRoute
@@ -213,7 +415,7 @@ declare module '@tanstack/react-router' {
       id: '/automation'
       path: '/automation'
       fullPath: '/automation'
-      preLoaderRoute: typeof AutomationRouteImport
+      preLoaderRoute: typeof AutomationRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fix-center': {
@@ -258,6 +460,111 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TeamRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/automation/': {
+      id: '/automation/'
+      path: '/'
+      fullPath: '/automation/'
+      preLoaderRoute: typeof AutomationIndexRouteImport
+      parentRoute: typeof AutomationRouteRoute
+    }
+    '/automation/ai-generator': {
+      id: '/automation/ai-generator'
+      path: '/ai-generator'
+      fullPath: '/automation/ai-generator'
+      preLoaderRoute: typeof AutomationAiGeneratorRouteImport
+      parentRoute: typeof AutomationRouteRoute
+    }
+    '/automation/artifacts': {
+      id: '/automation/artifacts'
+      path: '/artifacts'
+      fullPath: '/automation/artifacts'
+      preLoaderRoute: typeof AutomationArtifactsRouteImport
+      parentRoute: typeof AutomationRouteRoute
+    }
+    '/automation/browsers': {
+      id: '/automation/browsers'
+      path: '/browsers'
+      fullPath: '/automation/browsers'
+      preLoaderRoute: typeof AutomationBrowsersRouteImport
+      parentRoute: typeof AutomationRouteRoute
+    }
+    '/automation/cases': {
+      id: '/automation/cases'
+      path: '/cases'
+      fullPath: '/automation/cases'
+      preLoaderRoute: typeof AutomationCasesRouteImport
+      parentRoute: typeof AutomationRouteRoute
+    }
+    '/automation/devices': {
+      id: '/automation/devices'
+      path: '/devices'
+      fullPath: '/automation/devices'
+      preLoaderRoute: typeof AutomationDevicesRouteImport
+      parentRoute: typeof AutomationRouteRoute
+    }
+    '/automation/environments': {
+      id: '/automation/environments'
+      path: '/environments'
+      fullPath: '/automation/environments'
+      preLoaderRoute: typeof AutomationEnvironmentsRouteImport
+      parentRoute: typeof AutomationRouteRoute
+    }
+    '/automation/plans': {
+      id: '/automation/plans'
+      path: '/plans'
+      fullPath: '/automation/plans'
+      preLoaderRoute: typeof AutomationPlansRouteImport
+      parentRoute: typeof AutomationRouteRoute
+    }
+    '/automation/queue': {
+      id: '/automation/queue'
+      path: '/queue'
+      fullPath: '/automation/queue'
+      preLoaderRoute: typeof AutomationQueueRouteImport
+      parentRoute: typeof AutomationRouteRoute
+    }
+    '/automation/reports': {
+      id: '/automation/reports'
+      path: '/reports'
+      fullPath: '/automation/reports'
+      preLoaderRoute: typeof AutomationReportsRouteImport
+      parentRoute: typeof AutomationRouteRoute
+    }
+    '/automation/runs': {
+      id: '/automation/runs'
+      path: '/runs'
+      fullPath: '/automation/runs'
+      preLoaderRoute: typeof AutomationRunsRouteImport
+      parentRoute: typeof AutomationRouteRoute
+    }
+    '/automation/schedules': {
+      id: '/automation/schedules'
+      path: '/schedules'
+      fullPath: '/automation/schedules'
+      preLoaderRoute: typeof AutomationSchedulesRouteImport
+      parentRoute: typeof AutomationRouteRoute
+    }
+    '/automation/settings': {
+      id: '/automation/settings'
+      path: '/settings'
+      fullPath: '/automation/settings'
+      preLoaderRoute: typeof AutomationSettingsRouteImport
+      parentRoute: typeof AutomationRouteRoute
+    }
+    '/automation/suggestions': {
+      id: '/automation/suggestions'
+      path: '/suggestions'
+      fullPath: '/automation/suggestions'
+      preLoaderRoute: typeof AutomationSuggestionsRouteImport
+      parentRoute: typeof AutomationRouteRoute
+    }
+    '/automation/suites': {
+      id: '/automation/suites'
+      path: '/suites'
+      fullPath: '/automation/suites'
+      preLoaderRoute: typeof AutomationSuitesRouteImport
+      parentRoute: typeof AutomationRouteRoute
+    }
     '/projects/': {
       id: '/projects/'
       path: '/projects'
@@ -272,14 +579,92 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/automation/cases/$caseId': {
+      id: '/automation/cases/$caseId'
+      path: '/$caseId'
+      fullPath: '/automation/cases/$caseId'
+      preLoaderRoute: typeof AutomationCasesCaseIdRouteImport
+      parentRoute: typeof AutomationCasesRoute
+    }
+    '/automation/runs/$runId': {
+      id: '/automation/runs/$runId'
+      path: '/$runId'
+      fullPath: '/automation/runs/$runId'
+      preLoaderRoute: typeof AutomationRunsRunIdRouteImport
+      parentRoute: typeof AutomationRunsRoute
+    }
   }
 }
 
+interface AutomationCasesRouteChildren {
+  AutomationCasesCaseIdRoute: typeof AutomationCasesCaseIdRoute
+}
+
+const AutomationCasesRouteChildren: AutomationCasesRouteChildren = {
+  AutomationCasesCaseIdRoute: AutomationCasesCaseIdRoute,
+}
+
+const AutomationCasesRouteWithChildren = AutomationCasesRoute._addFileChildren(
+  AutomationCasesRouteChildren,
+)
+
+interface AutomationRunsRouteChildren {
+  AutomationRunsRunIdRoute: typeof AutomationRunsRunIdRoute
+}
+
+const AutomationRunsRouteChildren: AutomationRunsRouteChildren = {
+  AutomationRunsRunIdRoute: AutomationRunsRunIdRoute,
+}
+
+const AutomationRunsRouteWithChildren = AutomationRunsRoute._addFileChildren(
+  AutomationRunsRouteChildren,
+)
+
+interface AutomationRouteRouteChildren {
+  AutomationAiGeneratorRoute: typeof AutomationAiGeneratorRoute
+  AutomationArtifactsRoute: typeof AutomationArtifactsRoute
+  AutomationBrowsersRoute: typeof AutomationBrowsersRoute
+  AutomationCasesRoute: typeof AutomationCasesRouteWithChildren
+  AutomationDevicesRoute: typeof AutomationDevicesRoute
+  AutomationEnvironmentsRoute: typeof AutomationEnvironmentsRoute
+  AutomationPlansRoute: typeof AutomationPlansRoute
+  AutomationQueueRoute: typeof AutomationQueueRoute
+  AutomationReportsRoute: typeof AutomationReportsRoute
+  AutomationRunsRoute: typeof AutomationRunsRouteWithChildren
+  AutomationSchedulesRoute: typeof AutomationSchedulesRoute
+  AutomationSettingsRoute: typeof AutomationSettingsRoute
+  AutomationSuggestionsRoute: typeof AutomationSuggestionsRoute
+  AutomationSuitesRoute: typeof AutomationSuitesRoute
+  AutomationIndexRoute: typeof AutomationIndexRoute
+}
+
+const AutomationRouteRouteChildren: AutomationRouteRouteChildren = {
+  AutomationAiGeneratorRoute: AutomationAiGeneratorRoute,
+  AutomationArtifactsRoute: AutomationArtifactsRoute,
+  AutomationBrowsersRoute: AutomationBrowsersRoute,
+  AutomationCasesRoute: AutomationCasesRouteWithChildren,
+  AutomationDevicesRoute: AutomationDevicesRoute,
+  AutomationEnvironmentsRoute: AutomationEnvironmentsRoute,
+  AutomationPlansRoute: AutomationPlansRoute,
+  AutomationQueueRoute: AutomationQueueRoute,
+  AutomationReportsRoute: AutomationReportsRoute,
+  AutomationRunsRoute: AutomationRunsRouteWithChildren,
+  AutomationSchedulesRoute: AutomationSchedulesRoute,
+  AutomationSettingsRoute: AutomationSettingsRoute,
+  AutomationSuggestionsRoute: AutomationSuggestionsRoute,
+  AutomationSuitesRoute: AutomationSuitesRoute,
+  AutomationIndexRoute: AutomationIndexRoute,
+}
+
+const AutomationRouteRouteWithChildren = AutomationRouteRoute._addFileChildren(
+  AutomationRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AutomationRouteRoute: AutomationRouteRouteWithChildren,
   AiAnalysisRoute: AiAnalysisRoute,
   AuthRoute: AuthRoute,
-  AutomationRoute: AutomationRoute,
   FixCenterRoute: FixCenterRoute,
   QualityRoute: QualityRoute,
   ReportsRoute: ReportsRoute,
