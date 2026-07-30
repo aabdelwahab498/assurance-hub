@@ -336,7 +336,7 @@ export function TestSuitesPage() {
                 <Archive className="size-3.5" /> Archive
               </DropdownMenuItem>
               <DropdownMenuItem
-                variant="destructive"
+                className="text-critical focus:text-critical"
                 onClick={async () => {
                   await testSuiteService.remove([s.id]);
                   toast.success(`${s.name} deleted`);

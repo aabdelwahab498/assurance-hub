@@ -270,7 +270,7 @@ export function TestCasesPage({ suiteId }: { suiteId?: string }) {
                 <Copy className="size-3.5" /> Duplicate
               </DropdownMenuItem>
               <DropdownMenuItem
-                variant="destructive"
+                className="text-critical focus:text-critical"
                 onClick={async () => {
                   await testCaseService.remove([c.id]);
                   toast.success("Test case deleted");
