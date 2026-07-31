@@ -98,10 +98,10 @@ public sealed class LayerDependencyTests
             .ToList();
 
         Assert.Single(contexts);
-        Assert.Empty(contexts[0]
-            .GetProperties()
-            .Where(property => property.PropertyType.IsGenericType
-                && property.PropertyType.Name.StartsWith("DbSet", StringComparison.Ordinal)));
+        Assert.DoesNotContain(
+            contexts[0].GetProperties(),
+            property => property.PropertyType.IsGenericType
+                && property.PropertyType.Name.StartsWith("DbSet", StringComparison.Ordinal));
     }
 
     [Fact]
