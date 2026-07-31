@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Asap.Infrastructure</name>
+    </assembly>
+    <members>
+        <member name="T:Asap.Infrastructure.Authentication.AuthenticationSetup">
+            <summary>
+            Registers the authentication and authorization scaffolding. No user store, no login endpoint and
+            no role policy exists — those belong to Volume 3.
+            </summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Authentication.ClaimsContext">
+            <summary>
+            Reads the ambient principal into the platform contexts. With authentication disabled the
+            contexts resolve to an anonymous, unresolved scope — never to a fabricated user.
+            </summary>
+        </member>
+        <member name="M:Asap.Infrastructure.Authentication.ClaimsContext.#ctor(Microsoft.AspNetCore.Http.IHttpContextAccessor)">
+            <summary>
+            Reads the ambient principal into the platform contexts. With authentication disabled the
+            contexts resolve to an anonymous, unresolved scope — never to a fabricated user.
+            </summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Authentication.JwtOptions">
+            <summary>
+            JWT bearer configuration placeholder. Volume 2 wires the scheme but issues no tokens and
+            enforces no policy; the identity provider is introduced in Volume 3.
+            </summary>
+        </member>
+        <member name="P:Asap.Infrastructure.Authentication.JwtOptions.Enabled">
+            <summary>When false (the default) the scheme is registered but never rejects a request.</summary>
+        </member>
+        <member name="P:Asap.Infrastructure.Authentication.JwtOptions.Authority">
+            <summary>Discovery document used once a real identity provider exists. Never a secret.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Configuration.OptionsConfigurationProvider`1">
+            <summary>Adapts the options pattern to the layer-neutral configuration port.</summary>
+        </member>
+        <member name="M:Asap.Infrastructure.Configuration.OptionsConfigurationProvider`1.#ctor(Microsoft.Extensions.Options.IOptions{`0})">
+            <summary>Adapts the options pattern to the layer-neutral configuration port.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Configuration.PlatformOptions">
+            <summary>Platform-wide, non-secret settings bound from the <c>Asap</c> configuration section.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.DependencyInjection">
+            <summary>
+            Composition root for adapters. Volume 2 wires only runtime primitives: clock, logging,
+            configuration, claims-based contexts and the authentication scheme.
+            Database, cache, broker, storage and search adapters arrive in Volume 2.2.
+            </summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Logging.AppLogger`1">
+            <summary>Adapts <see cref="T:Microsoft.Extensions.Logging.ILogger`1"/> to the provider-agnostic <see cref="T:Asap.Shared.Abstractions.IAppLogger`1"/> port.</summary>
+        </member>
+        <member name="M:Asap.Infrastructure.Logging.AppLogger`1.#ctor(Microsoft.Extensions.Logging.ILogger{`0})">
+            <summary>Adapts <see cref="T:Microsoft.Extensions.Logging.ILogger`1"/> to the provider-agnostic <see cref="T:Asap.Shared.Abstractions.IAppLogger`1"/> port.</summary>
+        </member>
+    </members>
+</doc>
