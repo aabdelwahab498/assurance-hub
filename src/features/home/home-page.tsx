@@ -159,8 +159,8 @@ export function HomePage() {
 
       <section>
         <SectionHeading
-          title="AI Suggested Actions"
-          description="Context-aware launchers — each one resolves your workspace state and runs the right workflow."
+          title="Quick actions"
+          description="Jump straight into the workflow you need."
         />
         {actionsQuery.isLoading ? (
           <CardsSkeleton count={8} height={112} />
