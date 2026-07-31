@@ -93,6 +93,7 @@ import { Route as SeoMediaRouteImport } from './routes/seo/media'
 import { Route as SeoPerformanceRouteImport } from './routes/seo/performance'
 import { Route as SeoReportsRouteImport } from './routes/seo/reports'
 import { Route as SeoSchemaRouteImport } from './routes/seo/schema'
+import { Route as SeoSettingsRouteImport } from './routes/seo/settings'
 import { Route as SeoTasksRouteImport } from './routes/seo/tasks'
 import { Route as SeoTechnicalRouteImport } from './routes/seo/technical'
 import { Route as SeoTrendsRouteImport } from './routes/seo/trends'
@@ -523,6 +524,11 @@ const SeoSchemaRoute = SeoSchemaRouteImport.update({
   path: '/schema',
   getParentRoute: () => SeoRouteRoute,
 } as any)
+const SeoSettingsRoute = SeoSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
 const SeoTasksRoute = SeoTasksRouteImport.update({
   id: '/tasks',
   path: '/tasks',
@@ -651,6 +657,7 @@ export interface FileRoutesByFullPath {
   '/seo/performance': typeof SeoPerformanceRoute
   '/seo/reports': typeof SeoReportsRoute
   '/seo/schema': typeof SeoSchemaRoute
+  '/seo/settings': typeof SeoSettingsRoute
   '/seo/tasks': typeof SeoTasksRoute
   '/seo/technical': typeof SeoTechnicalRoute
   '/seo/trends': typeof SeoTrendsRoute
@@ -742,6 +749,7 @@ export interface FileRoutesByTo {
   '/seo/performance': typeof SeoPerformanceRoute
   '/seo/reports': typeof SeoReportsRoute
   '/seo/schema': typeof SeoSchemaRoute
+  '/seo/settings': typeof SeoSettingsRoute
   '/seo/tasks': typeof SeoTasksRoute
   '/seo/technical': typeof SeoTechnicalRoute
   '/seo/trends': typeof SeoTrendsRoute
@@ -838,6 +846,7 @@ export interface FileRoutesById {
   '/seo/performance': typeof SeoPerformanceRoute
   '/seo/reports': typeof SeoReportsRoute
   '/seo/schema': typeof SeoSchemaRoute
+  '/seo/settings': typeof SeoSettingsRoute
   '/seo/tasks': typeof SeoTasksRoute
   '/seo/technical': typeof SeoTechnicalRoute
   '/seo/trends': typeof SeoTrendsRoute
@@ -935,6 +944,7 @@ export interface FileRouteTypes {
     | '/seo/performance'
     | '/seo/reports'
     | '/seo/schema'
+    | '/seo/settings'
     | '/seo/tasks'
     | '/seo/technical'
     | '/seo/trends'
@@ -1026,6 +1036,7 @@ export interface FileRouteTypes {
     | '/seo/performance'
     | '/seo/reports'
     | '/seo/schema'
+    | '/seo/settings'
     | '/seo/tasks'
     | '/seo/technical'
     | '/seo/trends'
@@ -1121,6 +1132,7 @@ export interface FileRouteTypes {
     | '/seo/performance'
     | '/seo/reports'
     | '/seo/schema'
+    | '/seo/settings'
     | '/seo/tasks'
     | '/seo/technical'
     | '/seo/trends'
@@ -1744,6 +1756,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeoSchemaRouteImport
       parentRoute: typeof SeoRouteRoute
     }
+    '/seo/settings': {
+      id: '/seo/settings'
+      path: '/settings'
+      fullPath: '/seo/settings'
+      preLoaderRoute: typeof SeoSettingsRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
     '/seo/tasks': {
       id: '/seo/tasks'
       path: '/tasks'
@@ -1994,6 +2013,7 @@ interface SeoRouteRouteChildren {
   SeoPerformanceRoute: typeof SeoPerformanceRoute
   SeoReportsRoute: typeof SeoReportsRoute
   SeoSchemaRoute: typeof SeoSchemaRoute
+  SeoSettingsRoute: typeof SeoSettingsRoute
   SeoTasksRoute: typeof SeoTasksRoute
   SeoTechnicalRoute: typeof SeoTechnicalRoute
   SeoTrendsRoute: typeof SeoTrendsRoute
@@ -2016,6 +2036,7 @@ const SeoRouteRouteChildren: SeoRouteRouteChildren = {
   SeoPerformanceRoute: SeoPerformanceRoute,
   SeoReportsRoute: SeoReportsRoute,
   SeoSchemaRoute: SeoSchemaRoute,
+  SeoSettingsRoute: SeoSettingsRoute,
   SeoTasksRoute: SeoTasksRoute,
   SeoTechnicalRoute: SeoTechnicalRoute,
   SeoTrendsRoute: SeoTrendsRoute,
