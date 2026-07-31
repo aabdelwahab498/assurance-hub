@@ -160,3 +160,5 @@ export const severityRulesQuery = () =>
 
 export const securityReportsQuery = (params: QueryParams) =>
   queryOptions({ queryKey: key("reports", params), queryFn: () => securityReportService.list(params) });
+
+export const configurationChecksForTargetQuery = (target?: string) => configurationChecksQuery(target);
