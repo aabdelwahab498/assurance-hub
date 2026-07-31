@@ -13,9 +13,9 @@ import { assessmentFacetsQuery, assessmentsQuery } from "../queries";
 const statusTone = (status: ReleaseAssessment["status"]) =>
   status === "released" || status === "approved"
     ? "success"
-    : status === "blocked" || status === "rejected"
+    : status === "blocked" || status === "rejected" || status === "rolled-back"
       ? "critical"
-      : status === "in-review"
+      : status === "awaiting-approval"
         ? "info"
         : "medium";
 
