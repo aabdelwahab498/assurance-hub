@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/layout/app-shell";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { QualityPage } from "@/features/quality/pages/quality-page";
 
 export const Route = createFileRoute("/quality")({
   head: () => ({
@@ -13,12 +13,7 @@ export const Route = createFileRoute("/quality")({
   }),
   component: () => (
     <AppShell>
-      <ModulePlaceholder
-        title="Code Quality"
-        description="Maintainability, complexity and technical debt analytics across the portfolio."
-        volume={4}
-        scope={["Code Smells", "Duplicated Code", "Complexity", "Maintainability", "Architecture Violations", "Dead Code", "Performance Problems", "Technical Debt", "Trend Analysis"]}
-      />
+      <QualityPage />
     </AppShell>
   ),
 });
