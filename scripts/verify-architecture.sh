@@ -28,4 +28,14 @@ check $? "ai-platform: python sources parse"
 python3 -c "import ast,sys,pathlib; [ast.parse(p.read_text()) for p in list(pathlib.Path('$root/apps/workers/workers').rglob('*.py'))+list(pathlib.Path('$root/apps/workers/shared').rglob('*.py'))]"
 check $? "workers: python sources parse"
 
+# Runtime verification (skipped when the .NET SDK is unavailable).
+if command -v dotnet >/dev/null 2>&1; then
+  dotnet build "$root/apps/backend/Asap.sln" -v q --nologo >/dev/null
+  check $? "backend: solution builds"
+  dotnet test "$root/apps/backend/Asap.sln" -v q --nologo >/dev/null
+  check $? "backend: unit, integration and architecture tests pass"
+else
+  echo "SKIP  backend build/test (dotnet SDK not installed)"
+fi
+
 exit $status
