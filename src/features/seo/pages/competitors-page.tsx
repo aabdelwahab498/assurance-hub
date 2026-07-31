@@ -319,7 +319,7 @@ export function CompetitorsPage() {
         title="Remove competitor"
         destructive
         confirmLabel="Remove"
-        onConfirm={() => removeId && remove.mutate(removeId)}
+        onConfirm={() => { if (removeId) remove.mutate(removeId); }}
       />
     </ManagementLayout>
   );
