@@ -8,15 +8,8 @@ import { visibilityHealthQuery, seoIssuesQuery } from "../queries";
 
 export function VisibilityPage() {
   const healthQuery = useQuery(visibilityHealthQuery());
-  const issuesQuery = useQuery(
-    seoIssuesQuery({ page: 1, pageSize: 8, sortBy: "seoImpact", sortDir: "desc", filters: { category: "visibility" } }),
-  );
   const blockingIssuesQuery = useQuery(
-    seoIssuesQuery({
-      page: 1,
-      pageSize: 8,
-      filters: { category: ["indexability", "crawlability", "visibility"] as unknown as string },
-    }),
+    seoIssuesQuery({ page: 1, pageSize: 8, sortBy: "seoImpact", sortDir: "desc", filters: { category: "visibility" } }),
   );
 
   const health = healthQuery.data;
@@ -26,7 +19,7 @@ export function VisibilityPage() {
       title="Search Visibility"
       description="A single view of every signal that determines whether search engines can find, crawl and index this site."
       actions={
-        <Button variant="outline" size="sm" onClick={() => { healthQuery.refetch(); issuesQuery.refetch(); blockingIssuesQuery.refetch(); }}>
+        <Button variant="outline" size="sm" onClick={() => { healthQuery.refetch(); blockingIssuesQuery.refetch(); }}>
           <RefreshCw className="size-3.5" /> Refresh
         </Button>
       }

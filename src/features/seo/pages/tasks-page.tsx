@@ -443,7 +443,7 @@ export function TasksPage() {
         description="This permanently removes the optimization task. This action cannot be undone."
         destructive
         confirmLabel="Delete"
-        onConfirm={() => selectedTask && remove.mutate(selectedTask.id)}
+        onConfirm={() => { if (selectedTask) remove.mutate(selectedTask.id); }}
       />
 
       <Dialog open={importOpen} onOpenChange={setImportOpen}>

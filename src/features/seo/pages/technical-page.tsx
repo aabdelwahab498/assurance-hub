@@ -162,7 +162,7 @@ function IssueDetail({ issue, auditId }: { issue: SeoIssue; auditId: string }) {
         title="Assign issue"
         description="Assign this finding to a teammate for remediation."
         confirmLabel="Assign"
-        onConfirm={() => assign.mutateAsync("Jordan Ellis")}
+        onConfirm={async () => { await assign.mutateAsync("Jordan Ellis"); }}
       >
         <p className="text-xs text-muted-foreground">Assignee: Jordan Ellis (demo owner)</p>
       </ConfirmationDialog>

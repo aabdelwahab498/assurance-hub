@@ -315,7 +315,7 @@ export function CompetitorsPage() {
 
       <ConfirmationDialog
         open={Boolean(removeId)}
-        onOpenChange={(open) => !open && setRemoveId(null)}
+        onOpenChange={(open) => { if (!open) setRemoveId(null); }}
         title="Remove competitor"
         destructive
         confirmLabel="Remove"
