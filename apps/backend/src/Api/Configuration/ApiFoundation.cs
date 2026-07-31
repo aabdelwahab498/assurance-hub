@@ -17,6 +17,8 @@ public static class ApiFoundation
     public static IServiceCollection AddApiFoundation(this IServiceCollection services, IConfiguration configuration)
     {
         _ = configuration;
+        services.AddHttpContextAccessor();
+        services.AddSingleton<Asap.Shared.Abstractions.ICorrelationContext, HttpCorrelationContext>();
         services.AddProblemDetails();
         services.AddOpenApi();
         services.AddEndpointsApiExplorer();
