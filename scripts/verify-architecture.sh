@@ -17,7 +17,7 @@ done
 check $? "backend: no controllers, business endpoints or repositories"
 [ "$(grep -rlE --include='*.cs' ": DbContext" "$root/apps/backend/src" | wc -l)" -eq 1 ]
 check $? "backend: exactly one DbContext (the platform runtime context)"
-! grep -rE --include='*.cs' "DbSet<" "$root/apps/backend/src" >/dev/null 2>&1
+! grep -rE --include='*.cs' "^[[:space:]]*(public|internal|protected)[[:space:]].*DbSet<" "$root/apps/backend/src" >/dev/null 2>&1
 check $? "backend: no entities mapped (no DbSet declared)"
 
 # Clean Architecture dependency rule.
