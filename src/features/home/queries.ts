@@ -1,5 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
-import { homeService } from "@/services/home";
+import { actionDispatcherService, homeService } from "@/services/home";
 import type { HomePersona } from "@/services/home";
 
 export const homeContextQuery = (persona: HomePersona) =>
@@ -29,4 +29,10 @@ export const missionQuery = (id: string | null) =>
     queryFn: () => homeService.getMission(id as string),
     enabled: Boolean(id),
     refetchInterval: (query) => (query.state.data?.status === "running" ? 900 : false),
+  });
+
+export const suggestedActionsQuery = () =>
+  queryOptions({
+    queryKey: ["home", "actions"],
+    queryFn: () => actionDispatcherService.getSuggestedActions(),
   });
