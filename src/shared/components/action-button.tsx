@@ -73,7 +73,7 @@ export function ActionButton({
       aria-busy={pending || undefined}
       onClick={() => (confirm ? setOpen(true) : void run())}
     >
-      {pending ? <Loader2 className="size-3.5 animate-spin" aria-hidden /> : props.children}
+      {pending && <Loader2 className="size-3.5 animate-spin" aria-hidden />}
       {pending ? (loadingLabel ?? children) : children}
     </Button>
   );
