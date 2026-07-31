@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { BrowserLabPage } from "@/features/automation/pages/browsers-page";
 
 export const Route = createFileRoute("/automation/browsers")({
   head: () => ({
@@ -10,12 +10,5 @@ export const Route = createFileRoute("/automation/browsers")({
       { property: "og:description", content: "Browser matrix, versions and parallel capacity." },
     ],
   }),
-  component: () => (
-    <ModulePlaceholder
-      title="Browser Lab"
-      description="Browser matrix, versions and parallel capacity."
-      volume={2}
-      scope={["Browser Matrix", "Versions", "Capacity", "Grid Health"]}
-    />
-  ),
+  component: BrowserLabPage,
 });
