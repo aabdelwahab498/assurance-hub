@@ -16,7 +16,7 @@ import { Route as AutomationRouteRouteImport } from './routes/automation/route'
 import { Route as FixCenterRouteImport } from './routes/fix-center'
 import { Route as QualityRouteImport } from './routes/quality'
 import { Route as ReportsRouteImport } from './routes/reports'
-import { Route as SecurityRouteImport } from './routes/security'
+import { Route as SecurityRouteRouteImport } from './routes/security/route'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as AutomationIndexRouteImport } from './routes/automation/index'
@@ -36,8 +36,30 @@ import { Route as AutomationSuggestionsRouteImport } from './routes/automation/s
 import { Route as AutomationSuitesRouteImport } from './routes/automation/suites'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
 import { Route as ProjectsProjectIdRouteImport } from './routes/projects/$projectId'
+import { Route as SecurityIndexRouteImport } from './routes/security/index'
+import { Route as SecurityApiRouteImport } from './routes/security/api'
+import { Route as SecurityAssetsRouteImport } from './routes/security/assets'
+import { Route as SecurityAttackSurfaceRouteImport } from './routes/security/attack-surface'
+import { Route as SecurityAuthenticationRouteImport } from './routes/security/authentication'
+import { Route as SecurityAuthorizationRouteImport } from './routes/security/authorization'
+import { Route as SecurityCloudRouteImport } from './routes/security/cloud'
+import { Route as SecurityComplianceRouteImport } from './routes/security/compliance'
+import { Route as SecurityConfigurationRouteImport } from './routes/security/configuration'
+import { Route as SecurityContainersRouteImport } from './routes/security/containers'
+import { Route as SecurityDependenciesRouteImport } from './routes/security/dependencies'
+import { Route as SecurityEvidenceRouteImport } from './routes/security/evidence'
+import { Route as SecurityExceptionsRouteImport } from './routes/security/exceptions'
+import { Route as SecurityNetworkRouteImport } from './routes/security/network'
+import { Route as SecurityPoliciesRouteImport } from './routes/security/policies'
+import { Route as SecurityRemediationRouteImport } from './routes/security/remediation'
+import { Route as SecurityReportsRouteImport } from './routes/security/reports'
+import { Route as SecurityScansRouteImport } from './routes/security/scans'
+import { Route as SecuritySecretsRouteImport } from './routes/security/secrets'
+import { Route as SecurityWebRouteImport } from './routes/security/web'
 import { Route as AutomationCasesCaseIdRouteImport } from './routes/automation/cases.$caseId'
 import { Route as AutomationRunsRunIdRouteImport } from './routes/automation/runs.$runId'
+import { Route as SecurityVulnerabilitiesIndexRouteImport } from './routes/security/vulnerabilities.index'
+import { Route as SecurityVulnerabilitiesFindingIdRouteImport } from './routes/security/vulnerabilities.$findingId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -74,7 +96,7 @@ const ReportsRoute = ReportsRouteImport.update({
   path: '/reports',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SecurityRoute = SecurityRouteImport.update({
+const SecurityRouteRoute = SecurityRouteRouteImport.update({
   id: '/security',
   path: '/security',
   getParentRoute: () => rootRouteImport,
@@ -174,6 +196,106 @@ const ProjectsProjectIdRoute = ProjectsProjectIdRouteImport.update({
   path: '/projects/$projectId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SecurityIndexRoute = SecurityIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecurityApiRoute = SecurityApiRouteImport.update({
+  id: '/api',
+  path: '/api',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecurityAssetsRoute = SecurityAssetsRouteImport.update({
+  id: '/assets',
+  path: '/assets',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecurityAttackSurfaceRoute = SecurityAttackSurfaceRouteImport.update({
+  id: '/attack-surface',
+  path: '/attack-surface',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecurityAuthenticationRoute = SecurityAuthenticationRouteImport.update({
+  id: '/authentication',
+  path: '/authentication',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecurityAuthorizationRoute = SecurityAuthorizationRouteImport.update({
+  id: '/authorization',
+  path: '/authorization',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecurityCloudRoute = SecurityCloudRouteImport.update({
+  id: '/cloud',
+  path: '/cloud',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecurityComplianceRoute = SecurityComplianceRouteImport.update({
+  id: '/compliance',
+  path: '/compliance',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecurityConfigurationRoute = SecurityConfigurationRouteImport.update({
+  id: '/configuration',
+  path: '/configuration',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecurityContainersRoute = SecurityContainersRouteImport.update({
+  id: '/containers',
+  path: '/containers',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecurityDependenciesRoute = SecurityDependenciesRouteImport.update({
+  id: '/dependencies',
+  path: '/dependencies',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecurityEvidenceRoute = SecurityEvidenceRouteImport.update({
+  id: '/evidence',
+  path: '/evidence',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecurityExceptionsRoute = SecurityExceptionsRouteImport.update({
+  id: '/exceptions',
+  path: '/exceptions',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecurityNetworkRoute = SecurityNetworkRouteImport.update({
+  id: '/network',
+  path: '/network',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecurityPoliciesRoute = SecurityPoliciesRouteImport.update({
+  id: '/policies',
+  path: '/policies',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecurityRemediationRoute = SecurityRemediationRouteImport.update({
+  id: '/remediation',
+  path: '/remediation',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecurityReportsRoute = SecurityReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecurityScansRoute = SecurityScansRouteImport.update({
+  id: '/scans',
+  path: '/scans',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecuritySecretsRoute = SecuritySecretsRouteImport.update({
+  id: '/secrets',
+  path: '/secrets',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
+const SecurityWebRoute = SecurityWebRouteImport.update({
+  id: '/web',
+  path: '/web',
+  getParentRoute: () => SecurityRouteRoute,
+} as any)
 const AutomationCasesCaseIdRoute = AutomationCasesCaseIdRouteImport.update({
   id: '/$caseId',
   path: '/$caseId',
@@ -184,16 +306,28 @@ const AutomationRunsRunIdRoute = AutomationRunsRunIdRouteImport.update({
   path: '/$runId',
   getParentRoute: () => AutomationRunsRoute,
 } as any)
+const SecurityVulnerabilitiesIndexRoute =
+  SecurityVulnerabilitiesIndexRouteImport.update({
+    id: '/vulnerabilities/',
+    path: '/vulnerabilities/',
+    getParentRoute: () => SecurityRouteRoute,
+  } as any)
+const SecurityVulnerabilitiesFindingIdRoute =
+  SecurityVulnerabilitiesFindingIdRouteImport.update({
+    id: '/vulnerabilities/$findingId',
+    path: '/vulnerabilities/$findingId',
+    getParentRoute: () => SecurityRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/automation': typeof AutomationRouteRouteWithChildren
+  '/security': typeof SecurityRouteRouteWithChildren
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
   '/fix-center': typeof FixCenterRoute
   '/quality': typeof QualityRoute
   '/reports': typeof ReportsRoute
-  '/security': typeof SecurityRoute
   '/settings': typeof SettingsRoute
   '/team': typeof TeamRoute
   '/automation/ai-generator': typeof AutomationAiGeneratorRoute
@@ -211,10 +345,32 @@ export interface FileRoutesByFullPath {
   '/automation/suggestions': typeof AutomationSuggestionsRoute
   '/automation/suites': typeof AutomationSuitesRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/security/api': typeof SecurityApiRoute
+  '/security/assets': typeof SecurityAssetsRoute
+  '/security/attack-surface': typeof SecurityAttackSurfaceRoute
+  '/security/authentication': typeof SecurityAuthenticationRoute
+  '/security/authorization': typeof SecurityAuthorizationRoute
+  '/security/cloud': typeof SecurityCloudRoute
+  '/security/compliance': typeof SecurityComplianceRoute
+  '/security/configuration': typeof SecurityConfigurationRoute
+  '/security/containers': typeof SecurityContainersRoute
+  '/security/dependencies': typeof SecurityDependenciesRoute
+  '/security/evidence': typeof SecurityEvidenceRoute
+  '/security/exceptions': typeof SecurityExceptionsRoute
+  '/security/network': typeof SecurityNetworkRoute
+  '/security/policies': typeof SecurityPoliciesRoute
+  '/security/remediation': typeof SecurityRemediationRoute
+  '/security/reports': typeof SecurityReportsRoute
+  '/security/scans': typeof SecurityScansRoute
+  '/security/secrets': typeof SecuritySecretsRoute
+  '/security/web': typeof SecurityWebRoute
   '/automation/': typeof AutomationIndexRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/security/': typeof SecurityIndexRoute
   '/automation/cases/$caseId': typeof AutomationCasesCaseIdRoute
   '/automation/runs/$runId': typeof AutomationRunsRunIdRoute
+  '/security/vulnerabilities/$findingId': typeof SecurityVulnerabilitiesFindingIdRoute
+  '/security/vulnerabilities/': typeof SecurityVulnerabilitiesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -223,7 +379,6 @@ export interface FileRoutesByTo {
   '/fix-center': typeof FixCenterRoute
   '/quality': typeof QualityRoute
   '/reports': typeof ReportsRoute
-  '/security': typeof SecurityRoute
   '/settings': typeof SettingsRoute
   '/team': typeof TeamRoute
   '/automation/ai-generator': typeof AutomationAiGeneratorRoute
@@ -241,21 +396,43 @@ export interface FileRoutesByTo {
   '/automation/suggestions': typeof AutomationSuggestionsRoute
   '/automation/suites': typeof AutomationSuitesRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/security/api': typeof SecurityApiRoute
+  '/security/assets': typeof SecurityAssetsRoute
+  '/security/attack-surface': typeof SecurityAttackSurfaceRoute
+  '/security/authentication': typeof SecurityAuthenticationRoute
+  '/security/authorization': typeof SecurityAuthorizationRoute
+  '/security/cloud': typeof SecurityCloudRoute
+  '/security/compliance': typeof SecurityComplianceRoute
+  '/security/configuration': typeof SecurityConfigurationRoute
+  '/security/containers': typeof SecurityContainersRoute
+  '/security/dependencies': typeof SecurityDependenciesRoute
+  '/security/evidence': typeof SecurityEvidenceRoute
+  '/security/exceptions': typeof SecurityExceptionsRoute
+  '/security/network': typeof SecurityNetworkRoute
+  '/security/policies': typeof SecurityPoliciesRoute
+  '/security/remediation': typeof SecurityRemediationRoute
+  '/security/reports': typeof SecurityReportsRoute
+  '/security/scans': typeof SecurityScansRoute
+  '/security/secrets': typeof SecuritySecretsRoute
+  '/security/web': typeof SecurityWebRoute
   '/automation': typeof AutomationIndexRoute
   '/projects': typeof ProjectsIndexRoute
+  '/security': typeof SecurityIndexRoute
   '/automation/cases/$caseId': typeof AutomationCasesCaseIdRoute
   '/automation/runs/$runId': typeof AutomationRunsRunIdRoute
+  '/security/vulnerabilities/$findingId': typeof SecurityVulnerabilitiesFindingIdRoute
+  '/security/vulnerabilities': typeof SecurityVulnerabilitiesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/automation': typeof AutomationRouteRouteWithChildren
+  '/security': typeof SecurityRouteRouteWithChildren
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
   '/fix-center': typeof FixCenterRoute
   '/quality': typeof QualityRoute
   '/reports': typeof ReportsRoute
-  '/security': typeof SecurityRoute
   '/settings': typeof SettingsRoute
   '/team': typeof TeamRoute
   '/automation/ai-generator': typeof AutomationAiGeneratorRoute
@@ -273,22 +450,44 @@ export interface FileRoutesById {
   '/automation/suggestions': typeof AutomationSuggestionsRoute
   '/automation/suites': typeof AutomationSuitesRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/security/api': typeof SecurityApiRoute
+  '/security/assets': typeof SecurityAssetsRoute
+  '/security/attack-surface': typeof SecurityAttackSurfaceRoute
+  '/security/authentication': typeof SecurityAuthenticationRoute
+  '/security/authorization': typeof SecurityAuthorizationRoute
+  '/security/cloud': typeof SecurityCloudRoute
+  '/security/compliance': typeof SecurityComplianceRoute
+  '/security/configuration': typeof SecurityConfigurationRoute
+  '/security/containers': typeof SecurityContainersRoute
+  '/security/dependencies': typeof SecurityDependenciesRoute
+  '/security/evidence': typeof SecurityEvidenceRoute
+  '/security/exceptions': typeof SecurityExceptionsRoute
+  '/security/network': typeof SecurityNetworkRoute
+  '/security/policies': typeof SecurityPoliciesRoute
+  '/security/remediation': typeof SecurityRemediationRoute
+  '/security/reports': typeof SecurityReportsRoute
+  '/security/scans': typeof SecurityScansRoute
+  '/security/secrets': typeof SecuritySecretsRoute
+  '/security/web': typeof SecurityWebRoute
   '/automation/': typeof AutomationIndexRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/security/': typeof SecurityIndexRoute
   '/automation/cases/$caseId': typeof AutomationCasesCaseIdRoute
   '/automation/runs/$runId': typeof AutomationRunsRunIdRoute
+  '/security/vulnerabilities/$findingId': typeof SecurityVulnerabilitiesFindingIdRoute
+  '/security/vulnerabilities/': typeof SecurityVulnerabilitiesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/automation'
+    | '/security'
     | '/ai-analysis'
     | '/auth'
     | '/fix-center'
     | '/quality'
     | '/reports'
-    | '/security'
     | '/settings'
     | '/team'
     | '/automation/ai-generator'
@@ -306,10 +505,32 @@ export interface FileRouteTypes {
     | '/automation/suggestions'
     | '/automation/suites'
     | '/projects/$projectId'
+    | '/security/api'
+    | '/security/assets'
+    | '/security/attack-surface'
+    | '/security/authentication'
+    | '/security/authorization'
+    | '/security/cloud'
+    | '/security/compliance'
+    | '/security/configuration'
+    | '/security/containers'
+    | '/security/dependencies'
+    | '/security/evidence'
+    | '/security/exceptions'
+    | '/security/network'
+    | '/security/policies'
+    | '/security/remediation'
+    | '/security/reports'
+    | '/security/scans'
+    | '/security/secrets'
+    | '/security/web'
     | '/automation/'
     | '/projects/'
+    | '/security/'
     | '/automation/cases/$caseId'
     | '/automation/runs/$runId'
+    | '/security/vulnerabilities/$findingId'
+    | '/security/vulnerabilities/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -318,7 +539,6 @@ export interface FileRouteTypes {
     | '/fix-center'
     | '/quality'
     | '/reports'
-    | '/security'
     | '/settings'
     | '/team'
     | '/automation/ai-generator'
@@ -336,20 +556,42 @@ export interface FileRouteTypes {
     | '/automation/suggestions'
     | '/automation/suites'
     | '/projects/$projectId'
+    | '/security/api'
+    | '/security/assets'
+    | '/security/attack-surface'
+    | '/security/authentication'
+    | '/security/authorization'
+    | '/security/cloud'
+    | '/security/compliance'
+    | '/security/configuration'
+    | '/security/containers'
+    | '/security/dependencies'
+    | '/security/evidence'
+    | '/security/exceptions'
+    | '/security/network'
+    | '/security/policies'
+    | '/security/remediation'
+    | '/security/reports'
+    | '/security/scans'
+    | '/security/secrets'
+    | '/security/web'
     | '/automation'
     | '/projects'
+    | '/security'
     | '/automation/cases/$caseId'
     | '/automation/runs/$runId'
+    | '/security/vulnerabilities/$findingId'
+    | '/security/vulnerabilities'
   id:
     | '__root__'
     | '/'
     | '/automation'
+    | '/security'
     | '/ai-analysis'
     | '/auth'
     | '/fix-center'
     | '/quality'
     | '/reports'
-    | '/security'
     | '/settings'
     | '/team'
     | '/automation/ai-generator'
@@ -367,21 +609,43 @@ export interface FileRouteTypes {
     | '/automation/suggestions'
     | '/automation/suites'
     | '/projects/$projectId'
+    | '/security/api'
+    | '/security/assets'
+    | '/security/attack-surface'
+    | '/security/authentication'
+    | '/security/authorization'
+    | '/security/cloud'
+    | '/security/compliance'
+    | '/security/configuration'
+    | '/security/containers'
+    | '/security/dependencies'
+    | '/security/evidence'
+    | '/security/exceptions'
+    | '/security/network'
+    | '/security/policies'
+    | '/security/remediation'
+    | '/security/reports'
+    | '/security/scans'
+    | '/security/secrets'
+    | '/security/web'
     | '/automation/'
     | '/projects/'
+    | '/security/'
     | '/automation/cases/$caseId'
     | '/automation/runs/$runId'
+    | '/security/vulnerabilities/$findingId'
+    | '/security/vulnerabilities/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AutomationRouteRoute: typeof AutomationRouteRouteWithChildren
+  SecurityRouteRoute: typeof SecurityRouteRouteWithChildren
   AiAnalysisRoute: typeof AiAnalysisRoute
   AuthRoute: typeof AuthRoute
   FixCenterRoute: typeof FixCenterRoute
   QualityRoute: typeof QualityRoute
   ReportsRoute: typeof ReportsRoute
-  SecurityRoute: typeof SecurityRoute
   SettingsRoute: typeof SettingsRoute
   TeamRoute: typeof TeamRoute
   ProjectsProjectIdRoute: typeof ProjectsProjectIdRoute
@@ -443,7 +707,7 @@ declare module '@tanstack/react-router' {
       id: '/security'
       path: '/security'
       fullPath: '/security'
-      preLoaderRoute: typeof SecurityRouteImport
+      preLoaderRoute: typeof SecurityRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -579,6 +843,146 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/security/': {
+      id: '/security/'
+      path: '/'
+      fullPath: '/security/'
+      preLoaderRoute: typeof SecurityIndexRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/api': {
+      id: '/security/api'
+      path: '/api'
+      fullPath: '/security/api'
+      preLoaderRoute: typeof SecurityApiRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/assets': {
+      id: '/security/assets'
+      path: '/assets'
+      fullPath: '/security/assets'
+      preLoaderRoute: typeof SecurityAssetsRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/attack-surface': {
+      id: '/security/attack-surface'
+      path: '/attack-surface'
+      fullPath: '/security/attack-surface'
+      preLoaderRoute: typeof SecurityAttackSurfaceRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/authentication': {
+      id: '/security/authentication'
+      path: '/authentication'
+      fullPath: '/security/authentication'
+      preLoaderRoute: typeof SecurityAuthenticationRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/authorization': {
+      id: '/security/authorization'
+      path: '/authorization'
+      fullPath: '/security/authorization'
+      preLoaderRoute: typeof SecurityAuthorizationRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/cloud': {
+      id: '/security/cloud'
+      path: '/cloud'
+      fullPath: '/security/cloud'
+      preLoaderRoute: typeof SecurityCloudRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/compliance': {
+      id: '/security/compliance'
+      path: '/compliance'
+      fullPath: '/security/compliance'
+      preLoaderRoute: typeof SecurityComplianceRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/configuration': {
+      id: '/security/configuration'
+      path: '/configuration'
+      fullPath: '/security/configuration'
+      preLoaderRoute: typeof SecurityConfigurationRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/containers': {
+      id: '/security/containers'
+      path: '/containers'
+      fullPath: '/security/containers'
+      preLoaderRoute: typeof SecurityContainersRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/dependencies': {
+      id: '/security/dependencies'
+      path: '/dependencies'
+      fullPath: '/security/dependencies'
+      preLoaderRoute: typeof SecurityDependenciesRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/evidence': {
+      id: '/security/evidence'
+      path: '/evidence'
+      fullPath: '/security/evidence'
+      preLoaderRoute: typeof SecurityEvidenceRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/exceptions': {
+      id: '/security/exceptions'
+      path: '/exceptions'
+      fullPath: '/security/exceptions'
+      preLoaderRoute: typeof SecurityExceptionsRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/network': {
+      id: '/security/network'
+      path: '/network'
+      fullPath: '/security/network'
+      preLoaderRoute: typeof SecurityNetworkRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/policies': {
+      id: '/security/policies'
+      path: '/policies'
+      fullPath: '/security/policies'
+      preLoaderRoute: typeof SecurityPoliciesRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/remediation': {
+      id: '/security/remediation'
+      path: '/remediation'
+      fullPath: '/security/remediation'
+      preLoaderRoute: typeof SecurityRemediationRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/reports': {
+      id: '/security/reports'
+      path: '/reports'
+      fullPath: '/security/reports'
+      preLoaderRoute: typeof SecurityReportsRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/scans': {
+      id: '/security/scans'
+      path: '/scans'
+      fullPath: '/security/scans'
+      preLoaderRoute: typeof SecurityScansRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/secrets': {
+      id: '/security/secrets'
+      path: '/secrets'
+      fullPath: '/security/secrets'
+      preLoaderRoute: typeof SecuritySecretsRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/web': {
+      id: '/security/web'
+      path: '/web'
+      fullPath: '/security/web'
+      preLoaderRoute: typeof SecurityWebRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
     '/automation/cases/$caseId': {
       id: '/automation/cases/$caseId'
       path: '/$caseId'
@@ -592,6 +996,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/automation/runs/$runId'
       preLoaderRoute: typeof AutomationRunsRunIdRouteImport
       parentRoute: typeof AutomationRunsRoute
+    }
+    '/security/vulnerabilities/': {
+      id: '/security/vulnerabilities/'
+      path: '/vulnerabilities'
+      fullPath: '/security/vulnerabilities/'
+      preLoaderRoute: typeof SecurityVulnerabilitiesIndexRouteImport
+      parentRoute: typeof SecurityRouteRoute
+    }
+    '/security/vulnerabilities/$findingId': {
+      id: '/security/vulnerabilities/$findingId'
+      path: '/vulnerabilities/$findingId'
+      fullPath: '/security/vulnerabilities/$findingId'
+      preLoaderRoute: typeof SecurityVulnerabilitiesFindingIdRouteImport
+      parentRoute: typeof SecurityRouteRoute
     }
   }
 }
@@ -660,15 +1078,69 @@ const AutomationRouteRouteWithChildren = AutomationRouteRoute._addFileChildren(
   AutomationRouteRouteChildren,
 )
 
+interface SecurityRouteRouteChildren {
+  SecurityApiRoute: typeof SecurityApiRoute
+  SecurityAssetsRoute: typeof SecurityAssetsRoute
+  SecurityAttackSurfaceRoute: typeof SecurityAttackSurfaceRoute
+  SecurityAuthenticationRoute: typeof SecurityAuthenticationRoute
+  SecurityAuthorizationRoute: typeof SecurityAuthorizationRoute
+  SecurityCloudRoute: typeof SecurityCloudRoute
+  SecurityComplianceRoute: typeof SecurityComplianceRoute
+  SecurityConfigurationRoute: typeof SecurityConfigurationRoute
+  SecurityContainersRoute: typeof SecurityContainersRoute
+  SecurityDependenciesRoute: typeof SecurityDependenciesRoute
+  SecurityEvidenceRoute: typeof SecurityEvidenceRoute
+  SecurityExceptionsRoute: typeof SecurityExceptionsRoute
+  SecurityNetworkRoute: typeof SecurityNetworkRoute
+  SecurityPoliciesRoute: typeof SecurityPoliciesRoute
+  SecurityRemediationRoute: typeof SecurityRemediationRoute
+  SecurityReportsRoute: typeof SecurityReportsRoute
+  SecurityScansRoute: typeof SecurityScansRoute
+  SecuritySecretsRoute: typeof SecuritySecretsRoute
+  SecurityWebRoute: typeof SecurityWebRoute
+  SecurityIndexRoute: typeof SecurityIndexRoute
+  SecurityVulnerabilitiesFindingIdRoute: typeof SecurityVulnerabilitiesFindingIdRoute
+  SecurityVulnerabilitiesIndexRoute: typeof SecurityVulnerabilitiesIndexRoute
+}
+
+const SecurityRouteRouteChildren: SecurityRouteRouteChildren = {
+  SecurityApiRoute: SecurityApiRoute,
+  SecurityAssetsRoute: SecurityAssetsRoute,
+  SecurityAttackSurfaceRoute: SecurityAttackSurfaceRoute,
+  SecurityAuthenticationRoute: SecurityAuthenticationRoute,
+  SecurityAuthorizationRoute: SecurityAuthorizationRoute,
+  SecurityCloudRoute: SecurityCloudRoute,
+  SecurityComplianceRoute: SecurityComplianceRoute,
+  SecurityConfigurationRoute: SecurityConfigurationRoute,
+  SecurityContainersRoute: SecurityContainersRoute,
+  SecurityDependenciesRoute: SecurityDependenciesRoute,
+  SecurityEvidenceRoute: SecurityEvidenceRoute,
+  SecurityExceptionsRoute: SecurityExceptionsRoute,
+  SecurityNetworkRoute: SecurityNetworkRoute,
+  SecurityPoliciesRoute: SecurityPoliciesRoute,
+  SecurityRemediationRoute: SecurityRemediationRoute,
+  SecurityReportsRoute: SecurityReportsRoute,
+  SecurityScansRoute: SecurityScansRoute,
+  SecuritySecretsRoute: SecuritySecretsRoute,
+  SecurityWebRoute: SecurityWebRoute,
+  SecurityIndexRoute: SecurityIndexRoute,
+  SecurityVulnerabilitiesFindingIdRoute: SecurityVulnerabilitiesFindingIdRoute,
+  SecurityVulnerabilitiesIndexRoute: SecurityVulnerabilitiesIndexRoute,
+}
+
+const SecurityRouteRouteWithChildren = SecurityRouteRoute._addFileChildren(
+  SecurityRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AutomationRouteRoute: AutomationRouteRouteWithChildren,
+  SecurityRouteRoute: SecurityRouteRouteWithChildren,
   AiAnalysisRoute: AiAnalysisRoute,
   AuthRoute: AuthRoute,
   FixCenterRoute: FixCenterRoute,
   QualityRoute: QualityRoute,
   ReportsRoute: ReportsRoute,
-  SecurityRoute: SecurityRoute,
   SettingsRoute: SettingsRoute,
   TeamRoute: TeamRoute,
   ProjectsProjectIdRoute: ProjectsProjectIdRoute,
