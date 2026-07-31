@@ -134,3 +134,53 @@ export const memberActivity: Record<string, MemberActivityEntry[]> = Object.from
     })),
   ]),
 );
+
+/* ---------------------------------------------------------- collaboration */
+import type { Attachment, Comment } from "@/shared/types";
+
+const commentBodies = [
+  "Please review the updated access scope for this member.",
+  "Confirmed onboarding checklist is complete.",
+  "Escalated to security for MFA enrollment follow-up.",
+  "Role change approved by engineering lead.",
+  "Reached out regarding overdue security training.",
+];
+
+export const memberComments: Record<string, Comment[]> = Object.fromEntries(
+  teamMembers.slice(0, 20).map((member, i) => [
+    member.id,
+    Array.from({ length: int(0, 3) }, (_, j) => ({
+      id: `cmt-${member.id}-${j}`,
+      entityType: "team-member",
+      entityId: member.id,
+      authorId: `usr-${String(((i + j) % teamMembers.length) + 1).padStart(3, "0")}`,
+      authorName: pick(firstNames) + " " + pick(lastNames),
+      body: pick(commentBodies),
+      mentions: [],
+      attachmentIds: [],
+      resolved: j === 0 && i % 3 === 0,
+      createdAt: iso(int(0, 20), int(0, 20)),
+      updatedAt: iso(int(0, 20)),
+    })),
+  ]),
+);
+
+const attachmentNames = ["nda-signed.pdf", "id-verification.png", "offer-letter.pdf", "security-training.pdf", "equipment-agreement.pdf"];
+
+export const memberAttachments: Record<string, Attachment[]> = Object.fromEntries(
+  teamMembers.slice(0, 15).map((member) => [
+    member.id,
+    Array.from({ length: int(0, 2) }, (_, j) => ({
+      id: `att-${member.id}-${j}`,
+      entityType: "team-member",
+      entityId: member.id,
+      fileName: pick(attachmentNames),
+      contentType: "application/pdf",
+      sizeBytes: int(20_000, 900_000),
+      url: "#",
+      uploadedBy: "You",
+      createdAt: iso(int(1, 60)),
+      updatedAt: iso(int(1, 60)),
+    })),
+  ]),
+);

@@ -92,3 +92,72 @@ export const auditLog: AuditLog[] = Array.from({ length: 60 }, (_, i) => ({
   outcome: i % 13 === 0 ? "failure" : "success",
   createdAt: iso(i, (i * 3) % 24),
 }));
+
+/* -------------------------------------------------- control plane & governance */
+import type {
+  ApprovalRequest,
+  BackupRecord,
+  FeatureFlagSetting,
+  SecuritySettings,
+  SubscriptionPlan,
+  Tenant,
+  UsageQuota,
+} from "./types";
+
+export const securitySettings: SecuritySettings = {
+  ssoEnforced: true,
+  mfaRequired: true,
+  passwordMinLength: 12,
+  sessionTimeoutMinutes: 60,
+  ipAllowlist: ["10.0.0.0/8", "203.0.113.42"],
+  auditRetentionDays: 365,
+};
+
+export const subscriptionPlan: SubscriptionPlan = {
+  tier: "business",
+  status: "active",
+  seats: 120,
+  seatsUsed: 94,
+  pricePerSeat: 39,
+  billingCycle: "annual",
+  renewsAt: iso(-210),
+  trialEndsAt: undefined,
+};
+
+export const usageQuotas: UsageQuota[] = [
+  { id: "quota-executions", metric: "executions", label: "Monthly test executions", used: 84200, limit: 120000, unit: "runs" },
+  { id: "quota-storage", metric: "storage", label: "Artifact storage", used: 412, limit: 1000, unit: "GB" },
+  { id: "quota-seats", metric: "seats", label: "Licensed seats", used: 94, limit: 120, unit: "seats" },
+  { id: "quota-integrations", metric: "integrations", label: "Active integrations", used: 6, limit: 15, unit: "connections" },
+  { id: "quota-api-calls", metric: "api-calls", label: "API calls / day", used: 38500, limit: 50000, unit: "calls" },
+];
+
+export const featureFlags: FeatureFlagSetting[] = [
+  { id: "flag-ai-fix", key: "ai.auto-fix", label: "AI auto-fix suggestions", description: "Enable AI-generated remediation patches on security findings.", enabled: true, rolloutPercent: 100, audience: "all" },
+  { id: "flag-visual-diff", key: "release.visual-diff", label: "Visual regression diffing", description: "Pixel-level UI diffing on release evidence.", enabled: true, rolloutPercent: 60, audience: "beta" },
+  { id: "flag-predictive", key: "quality.predictive-risk", label: "Predictive risk scoring", description: "Machine-learning risk projections on the readiness score.", enabled: false, rolloutPercent: 10, audience: "internal" },
+  { id: "flag-new-nav", key: "platform.new-navigation", label: "Redesigned navigation shell", description: "Rolls out the updated left navigation and command palette.", enabled: true, rolloutPercent: 100, audience: "all" },
+  { id: "flag-cost-insights", key: "reports.cost-insights", label: "Cost insight reports", description: "Adds infra cost attribution to executive reports.", enabled: false, rolloutPercent: 0, audience: "internal" },
+];
+
+export const tenants: Tenant[] = [
+  { id: "ten-001", name: "Contoso Digital (Primary)", region: "EU West", plan: "business", status: "active", usersCount: 94, createdAt: iso(600) },
+  { id: "ten-002", name: "Contoso Sandbox", region: "EU West", plan: "team", status: "active", usersCount: 12, createdAt: iso(410) },
+  { id: "ten-003", name: "Contoso APAC", region: "AP Southeast", plan: "business", status: "provisioning", usersCount: 3, createdAt: iso(5) },
+  { id: "ten-004", name: "Contoso Legacy", region: "US East", plan: "trial", status: "suspended", usersCount: 8, createdAt: iso(720) },
+];
+
+export const backups: BackupRecord[] = [
+  { id: "bkp-1001", label: "Nightly automated backup", status: "completed", sizeBytes: 2_640_000_000, createdAt: iso(1), completedAt: iso(1, -6), triggeredBy: "System" },
+  { id: "bkp-1000", label: "Pre-migration snapshot", status: "completed", sizeBytes: 2_510_000_000, createdAt: iso(8), completedAt: iso(8, -6), triggeredBy: "A. Rahman" },
+  { id: "bkp-0999", label: "Weekly archive", status: "completed", sizeBytes: 2_480_000_000, createdAt: iso(15), completedAt: iso(15, -6), triggeredBy: "System" },
+  { id: "bkp-0998", label: "Compliance export", status: "failed", createdAt: iso(22), triggeredBy: "M. Dvorak" },
+];
+
+export const approvalRequests: ApprovalRequest[] = [
+  { id: "apr-401", area: "Security & Access", summary: "Enforce MFA for all workspace members", requestedBy: "L. Okafor", requestedAt: iso(1), status: "pending" },
+  { id: "apr-402", area: "SaaS Control Plane", summary: "Increase monthly execution quota to 150,000", requestedBy: "S. Iyer", requestedAt: iso(2), status: "pending" },
+  { id: "apr-403", area: "Integrations", summary: "Connect Datadog with production write scope", requestedBy: "M. Dvorak", requestedAt: iso(3), status: "pending" },
+  { id: "apr-404", area: "Organization", summary: "Rename organization to 'Contoso Digital Group'", requestedBy: "A. Rahman", requestedAt: iso(6), status: "approved", reviewedBy: "You", reviewedAt: iso(5), reason: "Legal entity name confirmed." },
+  { id: "apr-405", area: "API Keys", summary: "Grant 'execution:run' scope to Reporting Bot key", requestedBy: "System", requestedAt: iso(9), status: "rejected", reviewedBy: "You", reviewedAt: iso(8), reason: "Excess scope for read-only integration." },
+];

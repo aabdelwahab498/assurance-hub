@@ -3,7 +3,8 @@
  * INTERFACES ONLY. Shaped so an ASP.NET Core API can satisfy them verbatim.
  */
 import type { Permission, UserRole } from "@/shared/enums";
-import type { AuditLog, ID, ISODateString, Paginated, QueryParams } from "@/shared/types";
+import type { Attachment, AuditLog, Comment, ID, ISODateString, Paginated, QueryParams } from "@/shared/types";
+import type { ExportFormat } from "@/shared/enums";
 
 export type MemberStatus = "active" | "invited" | "suspended";
 
@@ -59,6 +60,12 @@ export interface MemberActivityEntry {
   createdAt: ISODateString;
 }
 
+export interface AttachmentDraft {
+  fileName: string;
+  sizeBytes: number;
+  contentType: string;
+}
+
 export interface TeamMemberService {
   list(params?: QueryParams): Promise<Paginated<TeamMember>>;
   getById(id: ID): Promise<TeamMember>;
@@ -67,6 +74,14 @@ export interface TeamMemberService {
   setStatus(ids: ID[], status: MemberStatus): Promise<void>;
   remove(ids: ID[]): Promise<void>;
   activity(id: ID): Promise<MemberActivityEntry[]>;
+  recentActivity(limit?: number): Promise<MemberActivityEntry[]>;
+  export(params: QueryParams, format: ExportFormat): Promise<Blob>;
+  comments(id: ID): Promise<Comment[]>;
+  addComment(id: ID, body: string): Promise<Comment>;
+  resolveComment(id: ID, commentId: ID, resolved: boolean): Promise<Comment>;
+  attachments(id: ID): Promise<Attachment[]>;
+  addAttachment(id: ID, draft: AttachmentDraft): Promise<Attachment>;
+  removeAttachment(id: ID, attachmentId: ID): Promise<void>;
 }
 
 export interface TeamGroupService {
@@ -78,6 +93,7 @@ export interface InvitationService {
   invite(draft: InviteDraft): Promise<PendingInvitation>;
   resend(id: ID): Promise<PendingInvitation>;
   revoke(id: ID): Promise<void>;
+  bulkRevoke(ids: ID[]): Promise<void>;
 }
 
 export interface PermissionMatrixService {

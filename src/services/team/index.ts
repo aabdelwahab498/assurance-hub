@@ -1,9 +1,10 @@
-import { paginateItems, applyQuery } from "../core/repository";
+import { paginateItems, applyQuery, toCsvBlob } from "../core/repository";
 import { request } from "../http";
-import type { Permission, UserRole } from "@/shared/enums";
-import type { ID, QueryParams } from "@/shared/types";
+import type { ExportFormat, Permission, UserRole } from "@/shared/enums";
+import type { Attachment, Comment, ID, QueryParams } from "@/shared/types";
 import * as db from "./dataset";
 import type {
+  AttachmentDraft,
   InvitationService,
   InviteDraft,
   MemberActivityEntry,
@@ -18,6 +19,12 @@ import type {
 } from "./types";
 
 let members: TeamMember[] = [...db.teamMembers];
+let comments: Record<string, Comment[]> = Object.fromEntries(
+  Object.entries(db.memberComments).map(([id, list]) => [id, [...list]]),
+);
+let attachments: Record<string, Attachment[]> = Object.fromEntries(
+  Object.entries(db.memberAttachments).map(([id, list]) => [id, [...list]]),
+);
 let invitations: PendingInvitation[] = [...db.pendingInvitations];
 let matrix: RolePermissionMatrixEntry[] = db.rolePermissionMatrix.map((e) => ({ ...e, permissions: [...e.permissions] }));
 
@@ -51,6 +58,81 @@ export const teamMemberService: TeamMemberService = {
       members = members.filter((m) => !ids.includes(m.id));
     }),
   activity: (id) => request(`/team/members/${id}/activity`, () => db.memberActivity[id] ?? []),
+  recentActivity: (limit = 20) =>
+    request("/team/members/activity/recent", () =>
+      Object.values(db.memberActivity)
+        .flat()
+        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+        .slice(0, limit),
+    ),
+  export: (params, format: ExportFormat) =>
+    request("/team/members/export", () => {
+      const rows = applyQuery(members, params, ["name", "email", "teamNames"], ["role", "status"]).map((m) => ({
+        name: m.name,
+        email: m.email,
+        role: m.role,
+        status: m.status,
+        teams: m.teamNames.join("; "),
+        title: m.title ?? "",
+        lastActiveAt: m.lastActiveAt ?? "",
+      }));
+      return format === "json" ? new Blob([JSON.stringify(rows, null, 2)], { type: "application/json" }) : toCsvBlob(rows);
+    }),
+  comments: (id) => request(`/team/members/${id}/comments`, () => comments[id] ?? []),
+  addComment: (id, body) =>
+    request(`/team/members/${id}/comments`, () => {
+      const entry: Comment = {
+        id: `cmt-${Date.now().toString(36)}`,
+        entityType: "team-member",
+        entityId: id,
+        authorId: "usr-me",
+        authorName: "You",
+        body,
+        mentions: [],
+        attachmentIds: [],
+        resolved: false,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
+      comments = { ...comments, [id]: [...(comments[id] ?? []), entry] };
+      return entry;
+    }),
+  resolveComment: (id, commentId, resolved) =>
+    request(`/team/members/${id}/comments/${commentId}`, () => {
+      let updated: Comment | undefined;
+      comments = {
+        ...comments,
+        [id]: (comments[id] ?? []).map((c) => {
+          if (c.id !== commentId) return c;
+          updated = { ...c, resolved, updatedAt: new Date().toISOString() };
+          return updated;
+        }),
+      };
+      if (!updated) throw new Error(`Comment "${commentId}" was not found.`);
+      return updated;
+    }),
+  attachments: (id) => request(`/team/members/${id}/attachments`, () => attachments[id] ?? []),
+  addAttachment: (id, draft: AttachmentDraft) =>
+    request(`/team/members/${id}/attachments`, () => {
+      const entry: Attachment = {
+        id: `att-${Date.now().toString(36)}`,
+        entityType: "team-member",
+        entityId: id,
+        fileName: draft.fileName,
+        contentType: draft.contentType,
+        sizeBytes: draft.sizeBytes,
+        url: "#",
+        uploadedBy: "You",
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
+      attachments = { ...attachments, [id]: [...(attachments[id] ?? []), entry] };
+      return entry;
+    }),
+  removeAttachment: (id, attachmentId) =>
+    request(`/team/members/${id}/attachments/${attachmentId}`, () => {
+      attachments = { ...attachments, [id]: (attachments[id] ?? []).filter((a) => a.id !== attachmentId) };
+    }),
 };
 
 export const teamGroupService: TeamGroupService = {
@@ -90,6 +172,11 @@ export const invitationService: InvitationService = {
   revoke: (id) =>
     request(`/team/invitations/${id}`, () => {
       invitations = invitations.filter((inv) => inv.id !== id);
+    }),
+  bulkRevoke: (ids) =>
+    request("/team/invitations/bulk-revoke", () => {
+      const set = new Set(ids);
+      invitations = invitations.filter((inv) => !set.has(inv.id));
     }),
 };
 
