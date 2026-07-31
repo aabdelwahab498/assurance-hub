@@ -70,7 +70,6 @@ internal sealed class JwtTokenService : ITokenService
             {
                 [JwtRegisteredClaimNames.Sub] = user.Id.ToString(),
                 [JwtRegisteredClaimNames.Jti] = Guid.NewGuid().ToString(),
-                [AsapClaimTypes.UserId] = user.Id.ToString(),
                 [AsapClaimTypes.Email] = user.Email,
                 [AsapClaimTypes.DisplayName] = user.DisplayName,
             },

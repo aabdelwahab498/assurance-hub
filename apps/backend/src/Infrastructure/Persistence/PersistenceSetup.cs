@@ -40,6 +40,8 @@ public static class PersistenceSetup
             builder.EnableSensitiveDataLogging(options.EnableSensitiveDataLogging);
         });
 
+        // Modules resolve the base DbContext so they never take a dependency on Infrastructure.
+        services.AddScoped<DbContext>(sp => sp.GetRequiredService<PlatformDbContext>());
         services.AddScoped<IUnitOfWork, EfUnitOfWork>();
 
         services.AddHealthChecks().AddCheck<DatabaseHealthCheck>(
