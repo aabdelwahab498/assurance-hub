@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   Rocket,
   Search,
+  Stethoscope,
   Settings,
   ShieldCheck,
   FileBarChart,

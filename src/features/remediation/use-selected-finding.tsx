@@ -17,7 +17,7 @@ const STORAGE_KEY = "asp.remediation.selectedFinding";
  * Root Cause → Diff → Fix → Verification keeps the same context.
  */
 export function useSelectedFinding() {
-  const [id, setId] = useLocalStorage<string | null>(STORAGE_KEY, null);
+  const { value: id, setValue: setId } = useLocalStorage<string | null>(STORAGE_KEY, null);
   const list = useQuery(remediationFindingsQuery({ page: 1, pageSize: 25, sortBy: "riskScore", sortDir: "desc" }));
   const fallbackId = list.data?.items[0]?.id;
 
