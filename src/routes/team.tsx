@@ -1,24 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/layout/app-shell";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { TeamModule } from "@/features/team/pages/team-module";
 
 export const Route = createFileRoute("/team")({
   head: () => ({
     meta: [
       { title: "Team Management — AI Software Assurance Platform" },
-      { name: "description", content: "Users, roles, permissions, organizations, workspaces and audit trails." },
+      { name: "description", content: "Manage members, teams, invitations, role permissions and activity across your organization." },
       { property: "og:title", content: "Team Management — AI Software Assurance Platform" },
-      { property: "og:description", content: "Users, roles, permissions, organizations, workspaces and audit trails." },
+      { property: "og:description", content: "Manage members, teams, invitations, role permissions and activity across your organization." },
     ],
   }),
   component: () => (
     <AppShell>
-      <ModulePlaceholder
-        title="Team Management"
-        description="Users, roles, permissions, organizations, workspaces and audit trails."
-        volume={5}
-        scope={["Users", "Roles", "Permissions", "Organizations", "Workspaces", "Activity", "Audit Log"]}
-      />
+      <TeamModule />
     </AppShell>
   ),
 });
