@@ -5,6 +5,18 @@
   <ItemGroup>
     <ProjectReference Include="..\Application\Asap.Application.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- Module adapters are internal; the unit suite verifies their behavioural contract. -->
+    <InternalsVisibleTo Include="Asap.Unit.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- A module owns its own persistence mapping and security adapters, so it references the ORM
+         and the token library directly. It must NEVER reference Asap.Infrastructure or Asap.Api. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="9.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="9.0.0" />
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.3.0" />
+  </ItemGroup>
   <!-- Bounded contexts live here as FOLDERS only (modular monolith).
        Each may later be extracted into its own project/service. -->
 </Project>
