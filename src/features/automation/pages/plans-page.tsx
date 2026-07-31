@@ -337,6 +337,7 @@ export function TestPlansPage() {
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
                         className="text-critical focus:text-critical"
+                        disabled={!canDeletePlan}
                         onClick={() => setDeleteTarget(selectedPlan)}
                       >
                         <Trash2 className="size-3.5" /> Delete

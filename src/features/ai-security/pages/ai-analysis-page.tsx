@@ -202,12 +202,12 @@ function InvestigationsTab() {
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">{rec.recommendedFix}</p>
                     <div className="mt-2 flex gap-2">
-                      <Button size="sm" onClick={() => accept(rec)} disabled={rec.approval === "approved"} aria-label={`Accept ${rec.title}`}>
+                      <ActionButton size="sm" permission={Permission.FixApprove} onAction={() => accept(rec)} disabled={rec.approval === "approved"} aria-label={`Accept ${rec.title}`}>
                         Accept
-                      </Button>
-                      <Button size="sm" variant="outline" onClick={() => dismiss(rec)} disabled={rec.approval === "rejected"} aria-label={`Dismiss ${rec.title}`}>
+                      </ActionButton>
+                      <ActionButton size="sm" variant="outline" permission={Permission.FixApprove} onAction={() => dismiss(rec)} disabled={rec.approval === "rejected"} aria-label={`Dismiss ${rec.title}`}>
                         Dismiss
-                      </Button>
+                      </ActionButton>
                     </div>
                   </article>
                 ))}
