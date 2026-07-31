@@ -57,7 +57,7 @@ export function RoadmapPage() {
             <StatisticCard label="Total phases" value={phases.length} />
             <StatisticCard label="Total effort" value={`${totalHours}h`} hint="Estimated engineering hours" />
             <StatisticCard label="Findings covered" value={totalFindings} />
-            <StatisticCard label="Critical phases" value={criticalPhases} tone={criticalPhases ? "critical" : "default"} />
+            <StatisticCard label="Critical phases" value={criticalPhases} tone={criticalPhases ? "danger" : "default"} />
           </section>
 
           <section className="panel p-4">
