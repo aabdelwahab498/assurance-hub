@@ -1,0 +1,36 @@
+# Local topology for the platform applications only.
+# Data services (PostgreSQL, Redis, RabbitMQ, object storage, search, vector DB) are
+# deliberately NOT declared in Volume 1 — see infrastructure/compose/README.md.
+name: asap
+
+services:
+  backend:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    env_file: [../environments/.env.local]
+    ports: ["5080:8080"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health/ready"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  ai-platform:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/ai-platform.Dockerfile
+    env_file: [../environments/.env.local]
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health/ready"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  workers:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/workers.Dockerfile
+    env_file: [../environments/.env.local]
+    restart: "no"

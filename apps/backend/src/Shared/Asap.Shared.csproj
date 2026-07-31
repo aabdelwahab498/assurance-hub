@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Asap.Shared</RootNamespace>
+  </PropertyGroup>
+  <!-- Layer rule: Shared references NOTHING inside the solution. -->
+</Project>
