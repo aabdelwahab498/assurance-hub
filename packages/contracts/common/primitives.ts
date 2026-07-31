@@ -3,7 +3,7 @@
  * Framework-free, backend-agnostic (an ASP.NET Core API can satisfy these verbatim).
  * Mirrors src/shared/types/core.ts.
  */
-import type { SortDirection } from "./enums";
+import type { IntegrationCategory, SortDirection } from "./enums";
 
 export type ID = string;
 export type ISODateString = string;

@@ -1,6 +1,6 @@
 /** Platform Settings — commands. */
 import type { Command, ID } from "../common";
-import type { NotificationChannel, PlanTier, SubscriptionPlan } from "./enums";
+import type { NotificationChannel, PlanTier } from "./enums";
 import type { OrganizationProfile, PreferencesSettings, SecuritySettings } from "./models";
 import type { ApiKeyDraft } from "./dtos";
 

@@ -1,7 +1,7 @@
 /** Release Readiness Center — commands. */
 import type { ApprovalStatus, Command, ExportFormat, ID } from "../common";
 import type { AssessmentDraft } from "./models";
-import type { CheckStatus, ReleaseDimension, ReleasePolicy } from "./enums";
+import type { CheckStatus, ReleaseDimension } from "./enums";
 import type { ReleasePolicy as ReleasePolicyModel } from "./models";
 
 export type CreateAssessmentCommand = Command<"release.assessment.create", { draft: AssessmentDraft }>;
