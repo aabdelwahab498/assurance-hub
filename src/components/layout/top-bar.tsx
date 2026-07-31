@@ -1,4 +1,4 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { Bell, Menu, Moon, Search, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -24,9 +24,16 @@ export function TopBar() {
   const setCommandOpen = useUiStore((s) => s.setCommandOpen);
   const { theme, toggleTheme } = useTheme();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const { items: notifications, unreadCount, markAllRead, isLoading } = useNotifications();
+  const { items: notifications, unreadCount, markRead, markAllRead, isLoading } = useNotifications();
   const { active: activeJobs } = useJobs();
+  const navigate = useNavigate();
   const current = navItems.find((n) => (n.to === "/" ? pathname === "/" : pathname.startsWith(n.to)));
+
+  /** A notification is an entry point: reading it marks it and jumps to source. */
+  const openNotification = (id: string, href?: string) => {
+    void markRead([id]);
+    if (href) navigate({ to: href } as never);
+  };
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-border bg-background/85 px-4 backdrop-blur">
