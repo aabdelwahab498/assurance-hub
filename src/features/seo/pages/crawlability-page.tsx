@@ -94,33 +94,28 @@ export function CrawlabilityPage() {
           onPageChange={setPage}
           rowActions={(row) => (
             <div className="flex items-center gap-1.5">
-              <Button
+              <ActionButton
                 size="sm"
                 variant="ghost"
                 className="h-7 px-2 text-[11px]"
-                onClick={async () => {
-                  toast.promise(searchVisibilityService.brokenLinks({ page: 1, pageSize: 1, search: row.targetUrl }), {
-                    loading: "Rechecking link…",
-                    success: "Recheck complete — status refreshed",
-                    error: "Recheck failed",
-                  });
-                  await searchVisibilityService.brokenLinks({ page: 1, pageSize: 1 });
+                onAction={async () => {
+                  await searchVisibilityService.brokenLinks({ page: 1, pageSize: 1, search: row.targetUrl });
                   invalidate();
                 }}
+                successMessage="Recheck complete — link status refreshed"
               >
                 Recheck
-              </Button>
+              </ActionButton>
               <ActionButton
                 size="sm"
                 variant="outline"
                 className="h-7 px-2 text-[11px]"
                 onAction={async () => {
-                  const found = issuesQuery.data?.items.find((i) => i.url === row.sourceUrl);
+                  const found = issuesQuery.data?.items.find((i) => i.url === row.sourceUrl || i.url === row.targetUrl);
                   if (found) {
                     await optimizationTaskService.createFromIssue(found.id);
                   } else {
-                    await optimizationTaskService.update;
-                    toast.info("No linked finding — logged as a standalone broken-link fix task.");
+                    toast.info("No linked finding for this broken link — track it via Optimization Tasks manually.");
                   }
                   invalidate();
                 }}

@@ -80,9 +80,13 @@ import { Route as SecurityScansRouteImport } from './routes/security/scans'
 import { Route as SecuritySecretsRouteImport } from './routes/security/secrets'
 import { Route as SecurityWebRouteImport } from './routes/security/web'
 import { Route as SeoIndexRouteImport } from './routes/seo/index'
+import { Route as SeoAccessibilityRouteImport } from './routes/seo/accessibility'
 import { Route as SeoAuditsRouteImport } from './routes/seo/audits'
+import { Route as SeoMediaRouteImport } from './routes/seo/media'
+import { Route as SeoPerformanceRouteImport } from './routes/seo/performance'
 import { Route as SeoReportsRouteImport } from './routes/seo/reports'
 import { Route as SeoTrendsRouteImport } from './routes/seo/trends'
+import { Route as SeoVitalsRouteImport } from './routes/seo/vitals'
 import { Route as AutomationCasesCaseIdRouteImport } from './routes/automation/cases.$caseId'
 import { Route as AutomationRunsRunIdRouteImport } from './routes/automation/runs.$runId'
 import { Route as SecurityVulnerabilitiesIndexRouteImport } from './routes/security/vulnerabilities.index'
@@ -443,9 +447,24 @@ const SeoIndexRoute = SeoIndexRouteImport.update({
   path: '/',
   getParentRoute: () => SeoRouteRoute,
 } as any)
+const SeoAccessibilityRoute = SeoAccessibilityRouteImport.update({
+  id: '/accessibility',
+  path: '/accessibility',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
 const SeoAuditsRoute = SeoAuditsRouteImport.update({
   id: '/audits',
   path: '/audits',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoMediaRoute = SeoMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoPerformanceRoute = SeoPerformanceRouteImport.update({
+  id: '/performance',
+  path: '/performance',
   getParentRoute: () => SeoRouteRoute,
 } as any)
 const SeoReportsRoute = SeoReportsRouteImport.update({
@@ -456,6 +475,11 @@ const SeoReportsRoute = SeoReportsRouteImport.update({
 const SeoTrendsRoute = SeoTrendsRouteImport.update({
   id: '/trends',
   path: '/trends',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoVitalsRoute = SeoVitalsRouteImport.update({
+  id: '/vitals',
+  path: '/vitals',
   getParentRoute: () => SeoRouteRoute,
 } as any)
 const AutomationCasesCaseIdRoute = AutomationCasesCaseIdRouteImport.update({
@@ -548,9 +572,13 @@ export interface FileRoutesByFullPath {
   '/security/scans': typeof SecurityScansRoute
   '/security/secrets': typeof SecuritySecretsRoute
   '/security/web': typeof SecurityWebRoute
+  '/seo/accessibility': typeof SeoAccessibilityRoute
   '/seo/audits': typeof SeoAuditsRoute
+  '/seo/media': typeof SeoMediaRoute
+  '/seo/performance': typeof SeoPerformanceRoute
   '/seo/reports': typeof SeoReportsRoute
   '/seo/trends': typeof SeoTrendsRoute
+  '/seo/vitals': typeof SeoVitalsRoute
   '/automation/': typeof AutomationIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/release/': typeof ReleaseIndexRoute
@@ -624,9 +652,13 @@ export interface FileRoutesByTo {
   '/security/scans': typeof SecurityScansRoute
   '/security/secrets': typeof SecuritySecretsRoute
   '/security/web': typeof SecurityWebRoute
+  '/seo/accessibility': typeof SeoAccessibilityRoute
   '/seo/audits': typeof SeoAuditsRoute
+  '/seo/media': typeof SeoMediaRoute
+  '/seo/performance': typeof SeoPerformanceRoute
   '/seo/reports': typeof SeoReportsRoute
   '/seo/trends': typeof SeoTrendsRoute
+  '/seo/vitals': typeof SeoVitalsRoute
   '/automation': typeof AutomationIndexRoute
   '/projects': typeof ProjectsIndexRoute
   '/release': typeof ReleaseIndexRoute
@@ -705,9 +737,13 @@ export interface FileRoutesById {
   '/security/scans': typeof SecurityScansRoute
   '/security/secrets': typeof SecuritySecretsRoute
   '/security/web': typeof SecurityWebRoute
+  '/seo/accessibility': typeof SeoAccessibilityRoute
   '/seo/audits': typeof SeoAuditsRoute
+  '/seo/media': typeof SeoMediaRoute
+  '/seo/performance': typeof SeoPerformanceRoute
   '/seo/reports': typeof SeoReportsRoute
   '/seo/trends': typeof SeoTrendsRoute
+  '/seo/vitals': typeof SeoVitalsRoute
   '/automation/': typeof AutomationIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/release/': typeof ReleaseIndexRoute
@@ -787,9 +823,13 @@ export interface FileRouteTypes {
     | '/security/scans'
     | '/security/secrets'
     | '/security/web'
+    | '/seo/accessibility'
     | '/seo/audits'
+    | '/seo/media'
+    | '/seo/performance'
     | '/seo/reports'
     | '/seo/trends'
+    | '/seo/vitals'
     | '/automation/'
     | '/projects/'
     | '/release/'
@@ -863,9 +903,13 @@ export interface FileRouteTypes {
     | '/security/scans'
     | '/security/secrets'
     | '/security/web'
+    | '/seo/accessibility'
     | '/seo/audits'
+    | '/seo/media'
+    | '/seo/performance'
     | '/seo/reports'
     | '/seo/trends'
+    | '/seo/vitals'
     | '/automation'
     | '/projects'
     | '/release'
@@ -943,9 +987,13 @@ export interface FileRouteTypes {
     | '/security/scans'
     | '/security/secrets'
     | '/security/web'
+    | '/seo/accessibility'
     | '/seo/audits'
+    | '/seo/media'
+    | '/seo/performance'
     | '/seo/reports'
     | '/seo/trends'
+    | '/seo/vitals'
     | '/automation/'
     | '/projects/'
     | '/release/'
@@ -1473,11 +1521,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeoIndexRouteImport
       parentRoute: typeof SeoRouteRoute
     }
+    '/seo/accessibility': {
+      id: '/seo/accessibility'
+      path: '/accessibility'
+      fullPath: '/seo/accessibility'
+      preLoaderRoute: typeof SeoAccessibilityRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
     '/seo/audits': {
       id: '/seo/audits'
       path: '/audits'
       fullPath: '/seo/audits'
       preLoaderRoute: typeof SeoAuditsRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/media': {
+      id: '/seo/media'
+      path: '/media'
+      fullPath: '/seo/media'
+      preLoaderRoute: typeof SeoMediaRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/performance': {
+      id: '/seo/performance'
+      path: '/performance'
+      fullPath: '/seo/performance'
+      preLoaderRoute: typeof SeoPerformanceRouteImport
       parentRoute: typeof SeoRouteRoute
     }
     '/seo/reports': {
@@ -1492,6 +1561,13 @@ declare module '@tanstack/react-router' {
       path: '/trends'
       fullPath: '/seo/trends'
       preLoaderRoute: typeof SeoTrendsRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/vitals': {
+      id: '/seo/vitals'
+      path: '/vitals'
+      fullPath: '/seo/vitals'
+      preLoaderRoute: typeof SeoVitalsRouteImport
       parentRoute: typeof SeoRouteRoute
     }
     '/automation/cases/$caseId': {
@@ -1696,16 +1772,24 @@ const SecurityRouteRouteWithChildren = SecurityRouteRoute._addFileChildren(
 )
 
 interface SeoRouteRouteChildren {
+  SeoAccessibilityRoute: typeof SeoAccessibilityRoute
   SeoAuditsRoute: typeof SeoAuditsRoute
+  SeoMediaRoute: typeof SeoMediaRoute
+  SeoPerformanceRoute: typeof SeoPerformanceRoute
   SeoReportsRoute: typeof SeoReportsRoute
   SeoTrendsRoute: typeof SeoTrendsRoute
+  SeoVitalsRoute: typeof SeoVitalsRoute
   SeoIndexRoute: typeof SeoIndexRoute
 }
 
 const SeoRouteRouteChildren: SeoRouteRouteChildren = {
+  SeoAccessibilityRoute: SeoAccessibilityRoute,
   SeoAuditsRoute: SeoAuditsRoute,
+  SeoMediaRoute: SeoMediaRoute,
+  SeoPerformanceRoute: SeoPerformanceRoute,
   SeoReportsRoute: SeoReportsRoute,
   SeoTrendsRoute: SeoTrendsRoute,
+  SeoVitalsRoute: SeoVitalsRoute,
   SeoIndexRoute: SeoIndexRoute,
 }
 
