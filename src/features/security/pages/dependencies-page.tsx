@@ -47,7 +47,7 @@ export function DependenciesPage() {
   // ASP.NET Core endpoint exists — optimistic update against the packages cache today.
   const upgradeSelected = async () => {
     queryClient.setQueryData(dependencyPackagesQuery(params).queryKey, (old: unknown) => {
-      const data = old as { items: DependencyPackage[]; total: number } | undefined;
+      const data = old as { items: DependencyPackage[]; total: number; page: number; pageSize: number } | undefined;
       if (!data) return data;
       return {
         ...data,

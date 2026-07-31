@@ -40,7 +40,7 @@ export function DomainFindingsGrid({ domain, title = "Findings" }: { domain: Sec
   // ASP.NET Core endpoint exists — optimistic update against the domain findings cache today.
   const bulkStatus = async (status: Parameters<typeof vulnerabilityService.bulkUpdateStatus>[1]) => {
     queryClient.setQueryData(domainFindingsQuery(domain, params).queryKey, (old: unknown) => {
-      const data = old as { items: Vulnerability[]; total: number } | undefined;
+      const data = old as { items: Vulnerability[]; total: number; page: number; pageSize: number } | undefined;
       if (!data) return data;
       return { ...data, items: data.items.map((v) => (selected.includes(v.id) ? { ...v, status } : v)) };
     });
@@ -55,7 +55,7 @@ export function DomainFindingsGrid({ domain, title = "Findings" }: { domain: Sec
     const assignee = window.prompt("Assign selected findings to:");
     if (!assignee) return;
     queryClient.setQueryData(domainFindingsQuery(domain, params).queryKey, (old: unknown) => {
-      const data = old as { items: Vulnerability[]; total: number } | undefined;
+      const data = old as { items: Vulnerability[]; total: number; page: number; pageSize: number } | undefined;
       if (!data) return data;
       return { ...data, items: data.items.map((v) => (selected.includes(v.id) ? { ...v, assignee } : v)) };
     });

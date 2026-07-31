@@ -38,7 +38,7 @@ export function SecretsPage() {
   const applyAction = async (action: "revoke" | "rotate" | "false-positive", label: string) => {
     const status = action === "false-positive" ? "ignored" : "resolved";
     queryClient.setQueryData(secretsQuery(params).queryKey, (old: unknown) => {
-      const data = old as { items: SecretFinding[]; total: number } | undefined;
+      const data = old as { items: SecretFinding[]; total: number; page: number; pageSize: number } | undefined;
       if (!data) return data;
       return { ...data, items: data.items.map((s) => (selected.includes(s.id) ? { ...s, status } : s)) };
     });
