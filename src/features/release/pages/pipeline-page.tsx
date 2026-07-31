@@ -53,7 +53,20 @@ export function PipelinePage() {
             />
           </div>
           <div className="min-h-0 overflow-hidden p-3">
-            <LogViewer lines={log.data ?? []} title="Stage output" />
+            <LogViewer
+              logs={(log.data ?? []).map((line, index) => ({
+                id: `${activeStageId}-${index}`,
+                timestamp: new Date().toISOString(),
+                level: line.toLowerCase().includes("error")
+                  ? ("error" as const)
+                  : line.toLowerCase().includes("warn")
+                    ? ("warn" as const)
+                    : ("info" as const),
+                source: "pipeline",
+                message: line,
+              }))}
+              height={560}
+            />
           </div>
         </div>
       )}
