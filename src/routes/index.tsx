@@ -1,26 +1,28 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/layout/app-shell";
-import { DashboardPage } from "@/features/dashboard/dashboard-page";
+import { HomePage } from "@/features/home/home-page";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Executive Dashboard — AI Software Assurance Platform" },
+      { title: "AI Copilot Home — AI Software Assurance Platform" },
       {
         name: "description",
         content:
-          "Real-time quality, automation and security posture across every connected repository.",
+          "Analyze websites, applications and APIs with AI-powered testing, security, SEO, performance and automated remediation.",
       },
-      { property: "og:title", content: "Executive Dashboard — AI Software Assurance Platform" },
+      { property: "og:title", content: "AI Copilot Home — AI Software Assurance Platform" },
       {
         property: "og:description",
-        content: "Real-time quality, automation and security posture across all repositories.",
+        content: "Your AI engineering assistant for testing, security, SEO and release readiness.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (
     <AppShell>
-      <DashboardPage />
+      <HomePage />
     </AppShell>
   ),
 });
