@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { ArrowRight, LayoutDashboard, ShieldHalf } from "lucide-react";
@@ -8,30 +8,31 @@ import { PageState } from "@/shared/components";
 import { useLocalStorage } from "@/shared/hooks";
 import { usePlatformOptional } from "@/shared/contexts";
 import { UserRole } from "@/shared/enums";
-import { homeService, type HomePersona, type QuickPrompt, type RecentWorkItem } from "@/services/home";
+import { actionDispatcherService, homeService, type HomePersona, type RecentWorkItem } from "@/services/home";
 import {
   homeContextQuery,
   learningQuery,
   missionCardsQuery,
   missionQuery,
   productHealthQuery,
-  quickPromptsQuery,
   recentWorkQuery,
   recommendationsQuery,
+  suggestedActionsQuery,
 } from "./queries";
 import { HomeHero } from "./components/hero";
 import { MissionControl } from "./components/mission-control";
+import { ActionLauncher } from "./components/action-launcher";
 import {
   CardsSkeleton,
   CopilotPanel,
   HealthSnapshot,
   LearningCards,
   MissionCards,
-  QuickPrompts,
   RecentWork,
   Recommendations,
   SectionHeading,
 } from "./components/sections";
+
 
 const VISITS_KEY = "asap.home.visits";
 
@@ -60,7 +61,9 @@ export function HomePage() {
   const client = useQueryClient();
   const platform = usePlatformOptional();
   const { value: visits, setValue: setVisits, hydrated } = useLocalStorage<number>(VISITS_KEY, 0);
+  const navigate = useNavigate();
   const [missionId, setMissionId] = useState<string | null>(null);
+  const [pendingActionId, setPendingActionId] = useState<string | null>(null);
 
   const persona = useMemo(
     () => personaForRole(platform?.role, hydrated && visits === 0),
@@ -68,7 +71,7 @@ export function HomePage() {
   );
 
   const contextQuery = useQuery(homeContextQuery(persona));
-  const promptsQuery = useQuery(quickPromptsQuery());
+  const actionsQuery = useQuery(suggestedActionsQuery());
   const cardsQuery = useQuery(missionCardsQuery());
   const recsQuery = useQuery(recommendationsQuery());
   const healthQuery = useQuery(productHealthQuery());
@@ -104,11 +107,21 @@ export function HomePage() {
     onError: () => toast.error("Could not update the pinned state."),
   });
 
-  const onPrompt = (prompt: QuickPrompt) => {
-    if (prompt.comingSoon) {
-      toast.info(`${prompt.label} arrives with the next connector release.`);
-    }
-  };
+  const dispatchMutation = useMutation({
+    mutationFn: (actionId: string) => actionDispatcherService.dispatch(actionId),
+    onSuccess: (outcome) => {
+      const toneToast = outcome.mode === "wizard" ? toast.info : toast.success;
+      toneToast(outcome.title, { description: outcome.message });
+      client.invalidateQueries({ queryKey: ["home", "actions"] });
+      navigate({
+        to: outcome.target.href,
+        search: outcome.target.search,
+      } as never);
+    },
+    onError: (error: Error) => toast.error(error.message),
+    onSettled: () => setPendingActionId(null),
+  });
+
 
   if (missionId && mission.data) {
     return (
@@ -145,13 +158,24 @@ export function HomePage() {
       </PageState>
 
       <section>
-        <SectionHeading title="Quick actions" description="Jump straight into the workflow you need." />
-        {promptsQuery.isLoading ? (
-          <CardsSkeleton count={8} height={72} />
+        <SectionHeading
+          title="AI Suggested Actions"
+          description="Context-aware launchers — each one resolves your workspace state and runs the right workflow."
+        />
+        {actionsQuery.isLoading ? (
+          <CardsSkeleton count={8} height={112} />
         ) : (
-          <QuickPrompts prompts={promptsQuery.data ?? []} onSelect={onPrompt} />
+          <ActionLauncher
+            actions={actionsQuery.data ?? []}
+            pendingId={dispatchMutation.isPending ? pendingActionId : null}
+            onExecute={(action) => {
+              setPendingActionId(action.id);
+              dispatchMutation.mutate(action.id);
+            }}
+          />
         )}
       </section>
+
 
       <section>
         <SectionHeading

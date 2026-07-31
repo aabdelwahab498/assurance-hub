@@ -144,3 +144,67 @@ export interface HomeService {
   getMission(id: string): Promise<Mission>;
   cancelMission(id: string): Promise<Mission>;
 }
+
+/* ------------------------------------------------------------------ */
+/* AI Suggested Actions — Action Launcher contracts                    */
+/* ------------------------------------------------------------------ */
+
+/** Live badge state rendered on every suggested-action card. */
+export type ActionStatus = "ready" | "running" | "attention" | "completed";
+
+export type ActionMode = "wizard" | "launch" | "resume" | "navigate";
+
+/** Where an executed action lands, including tab/filter context. */
+export interface ActionTarget {
+  href: string;
+  search?: Record<string, string>;
+}
+
+export interface ActionOutcome {
+  actionId: string;
+  mode: ActionMode;
+  title: string;
+  message: string;
+  target: ActionTarget;
+}
+
+export interface SuggestedAction {
+  id: string;
+  label: string;
+  description: string;
+  icon: string;
+  category: QuickPrompt["category"];
+  status: ActionStatus;
+  statusDetail: string;
+  contextLabel: string;
+  /** Lower sorts first. */
+  priority: number;
+  /** False when the action first requires a connector or import step. */
+  available: boolean;
+}
+
+/** Projection of the user's workspace the dispatcher reasons over. */
+export interface WorkspaceState {
+  hasProject: boolean;
+  projectCount: number;
+  activeProjectId: string | null;
+  activeProjectName: string | null;
+  activeScan: { id: string; module: string; label: string; progress: number } | null;
+  runningAutomationRunId: string | null;
+  criticalFindings: number;
+  highFindings: number;
+  accessibilityIssues: number;
+  seoIssues: number;
+  performanceIssues: number;
+  remediationProgress: number;
+  releaseReadiness: number;
+  lastReportAt: string | null;
+  latestReportReady: boolean;
+}
+
+export interface ActionDispatcherService {
+  getWorkspaceState(): Promise<WorkspaceState>;
+  getSuggestedActions(): Promise<SuggestedAction[]>;
+  /** Resolves the action against live workspace state and returns the outcome. */
+  dispatch(actionId: string): Promise<ActionOutcome>;
+}
