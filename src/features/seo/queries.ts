@@ -4,7 +4,7 @@
  */
 import { queryOptions } from "@tanstack/react-query";
 import type { ID, QueryParams } from "@/shared/types";
-import type { SchemaTypeName, TechnicalCheckGroup } from "@/services/seo/types";
+import type { SchemaTypeName, TechnicalCheckGroup, TrendSeries } from "@/services/seo/types";
 import {
   accessibilityService,
   aiSeoAdvisorService,
@@ -33,7 +33,7 @@ export const seoOverviewQuery = (range: TimeRange = "30d") =>
 export const seoScoresQuery = (auditId?: ID) =>
   queryOptions({ queryKey: key("scores", auditId ?? "current"), queryFn: () => seoDashboardService.getScoreSet(auditId) });
 
-export const seoTrendsQuery = (metrics: string[], range: TimeRange = "30d") =>
+export const seoTrendsQuery = (metrics: TrendSeries["metric"][], range: TimeRange = "30d") =>
   queryOptions({ queryKey: key("trends", metrics, range), queryFn: () => seoDashboardService.getTrends(metrics, range) });
 
 /* audits */
@@ -62,17 +62,17 @@ export const seoAuditComparisonQuery = (baselineId: ID, candidateId: ID) =>
   });
 
 /* technical */
-export const technicalChecksQuery = () =>
-  queryOptions({ queryKey: key("technical", "checks"), queryFn: () => technicalSeoService.checks() });
+export const technicalChecksQuery = (auditId: ID) =>
+  queryOptions({ queryKey: key("technical", "checks", auditId), queryFn: () => technicalSeoService.checks(auditId) });
 
 export const technicalGroupQuery = (auditId: ID, group: TechnicalCheckGroup, params: QueryParams) =>
   queryOptions({ queryKey: key("technical", group, params), queryFn: () => technicalSeoService.group(auditId, group, params) });
 
-export const redirectChainsQuery = () =>
-  queryOptions({ queryKey: key("technical", "redirects"), queryFn: () => technicalSeoService.redirectChains() });
+export const redirectChainsQuery = (auditId: ID) =>
+  queryOptions({ queryKey: key("technical", "redirects", auditId), queryFn: () => technicalSeoService.redirectChains(auditId) });
 
-export const duplicateUrlsQuery = () =>
-  queryOptions({ queryKey: key("technical", "duplicates"), queryFn: () => technicalSeoService.duplicates() });
+export const duplicateUrlsQuery = (auditId: ID) =>
+  queryOptions({ queryKey: key("technical", "duplicates", auditId), queryFn: () => technicalSeoService.duplicates(auditId) });
 
 /* content */
 export const contentAnalysesQuery = (auditId: ID, params: QueryParams) =>
@@ -81,11 +81,11 @@ export const contentAnalysesQuery = (auditId: ID, params: QueryParams) =>
 export const contentAnalysisQuery = (pageId: ID) =>
   queryOptions({ queryKey: key("content", pageId), queryFn: () => contentIntelligenceService.getByPage(pageId), enabled: Boolean(pageId) });
 
-export const keywordIntentsQuery = () =>
-  queryOptions({ queryKey: key("content", "keywords"), queryFn: () => contentIntelligenceService.keywordIntents() });
+export const keywordIntentsQuery = (auditId: ID) =>
+  queryOptions({ queryKey: key("content", "keywords", auditId), queryFn: () => contentIntelligenceService.keywordIntents(auditId) });
 
-export const contentDuplicatesQuery = () =>
-  queryOptions({ queryKey: key("content", "duplicates"), queryFn: () => contentIntelligenceService.duplicates() });
+export const contentDuplicatesQuery = (auditId: ID) =>
+  queryOptions({ queryKey: key("content", "duplicates", auditId), queryFn: () => contentIntelligenceService.duplicates(auditId) });
 
 /* advisor */
 export const advisorSuggestionsQuery = (params: QueryParams) =>
