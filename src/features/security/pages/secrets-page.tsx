@@ -3,8 +3,9 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Ban, CheckCircle2, KeyRound, RefreshCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { DataGrid, FilterBar, InspectorPanel, PropertyPanel, SeverityBadge, StatusBadge, ToneBadge, type DataGridColumn } from "@/shared/components";
+import { ActionButton, DataGrid, FilterBar, InspectorPanel, PropertyPanel, SeverityBadge, StatusBadge, ToneBadge, type DataGridColumn } from "@/shared/components";
 import { ManagementLayout } from "@/shared/layouts";
+import { Permission } from "@/shared/enums";
 import { useQueryParams } from "@/shared/hooks";
 import { relativeTime, titleCase } from "@/shared/utils/format";
 import type { SecretFinding } from "@/services/security/types";
@@ -137,15 +138,15 @@ export function SecretsPage() {
           onSelectedChange={setSelected}
           bulkActions={(ids) => (
             <>
-              <Button variant="outline" size="sm" className="h-7 text-xs text-critical" onClick={() => applyAction("revoke", "revoked")} aria-label="Revoke selected secrets">
+              <ActionButton variant="outline" size="sm" className="h-7 text-xs text-critical" permission={Permission.SecurityTriage} confirm={{ title: "Revoke selected secrets?", description: "Applications using these credentials will lose access immediately.", actionLabel: "Revoke", destructive: true }} onAction={() => applyAction("revoke", "revoked")} aria-label="Revoke selected secrets">
                 <Ban className="size-3.5" /> Revoke
-              </Button>
-              <Button variant="outline" size="sm" className="h-7 text-xs" onClick={() => applyAction("rotate", "rotated")} aria-label="Rotate selected secrets">
+              </ActionButton>
+              <ActionButton variant="outline" size="sm" className="h-7 text-xs" permission={Permission.SecurityTriage} onAction={() => applyAction("rotate", "rotated")} aria-label="Rotate selected secrets">
                 <RefreshCcw className="size-3.5" /> Rotate
-              </Button>
-              <Button variant="outline" size="sm" className="h-7 text-xs text-muted-foreground" onClick={() => applyAction("false-positive", "marked as false positive")} aria-label="Mark selected secrets as false positive">
+              </ActionButton>
+              <ActionButton variant="outline" size="sm" className="h-7 text-xs text-muted-foreground" permission={Permission.SecurityTriage} onAction={() => applyAction("false-positive", "marked as false positive")} aria-label="Mark selected secrets as false positive">
                 <CheckCircle2 className="size-3.5" /> False positive
-              </Button>
+              </ActionButton>
               <span className="text-[11px] text-muted-foreground">{ids.length} selected</span>
             </>
           )}

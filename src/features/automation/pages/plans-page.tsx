@@ -47,6 +47,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ConfirmationDialog } from "@/shared/components/confirmation-dialog";
+import { usePlatformOptional } from "@/shared/contexts";
+import { Permission } from "@/shared/enums";
 import { CommentThread } from "@/shared/components/collaboration";
 import { ExecutionTimeline } from "../components/timeline";
 import { plansQuery, suitesQuery, environmentsQuery, browsersQuery, devicesQuery } from "../queries";
@@ -90,6 +92,8 @@ function PlanStatusBadge({ status }: { status: TestPlan["status"] }) {
 const PLANS_QUERY_KEY = ["automation", "plans"] as const;
 
 export function TestPlansPage() {
+  const platform = usePlatformOptional();
+  const canDeletePlan = platform ? platform.can(Permission.ProjectDelete) : true;
   const qc = useQueryClient();
   const { data: plans, isPending, isError, refetch } = useQuery(plansQuery());
   const { data: suitesData } = useQuery(suitesQuery({ page: 1, pageSize: 100 }));
@@ -337,6 +341,7 @@ export function TestPlansPage() {
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
                         className="text-critical focus:text-critical"
+                        disabled={!canDeletePlan}
                         onClick={() => setDeleteTarget(selectedPlan)}
                       >
                         <Trash2 className="size-3.5" /> Delete

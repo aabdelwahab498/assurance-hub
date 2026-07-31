@@ -7,6 +7,7 @@ import {
   DataGrid,
   Drawer,
   FilterBar,
+  PromptDialog,
   PropertyPanel,
   SeverityBadge,
   StatusBadge,
@@ -91,6 +92,7 @@ export function FindingsPage() {
   };
 
   const [selected, setSelected] = useState<string[]>([]);
+  const [assignOpen, setAssignOpen] = useState(false);
 
   const bulkUpdateStatus = (status: string) => {
     findingExplorerService
@@ -103,9 +105,7 @@ export function FindingsPage() {
       .catch(() => toast.error("Could not update finding status."));
   };
 
-  const bulkAssign = () => {
-    const owner = window.prompt("Assign selected findings to:");
-    if (!owner) return;
+  const bulkAssign = (owner: string) => {
     findingExplorerService
       .assign(selected, owner)
       .then((updated) => {
@@ -310,7 +310,7 @@ export function FindingsPage() {
                 ))}
               </SelectContent>
             </Select>
-            <Button size="sm" variant="outline" className="h-7 text-xs" onClick={bulkAssign}>
+            <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => setAssignOpen(true)}>
               Assign owner
             </Button>
           </>
@@ -408,6 +408,16 @@ export function FindingsPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <PromptDialog
+        open={assignOpen}
+        onOpenChange={setAssignOpen}
+        title="Assign findings"
+        description={`${selected.length} finding(s) will be assigned to the owner you enter.`}
+        label="Owner"
+        placeholder="e.g. omar.fathy@northwind.io"
+        confirmLabel="Assign"
+        onSubmit={(v) => bulkAssign(v)}
+      />
     </ManagementLayout>
   );
 }

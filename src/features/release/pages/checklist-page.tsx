@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ManagementLayout } from "@/shared/layouts";
 import { Progress } from "@/components/ui/progress";
+import { PageState } from "@/shared/components";
 import { DeploymentChecklist } from "@/shared/components/release";
 import { deploymentChecklistService } from "@/services/release";
 import { checklistProgressQuery, checklistQuery, currentAssessmentQuery } from "../queries";
@@ -33,14 +34,24 @@ export function ChecklistPage() {
         </div>
       }
     >
-      <DeploymentChecklist
-        items={items.data ?? []}
-        onToggle={(item, checked) =>
-          deploymentChecklistService
-            .toggle(item.id, checked ? "pass" : "pending")
-            .then(() => client.invalidateQueries({ queryKey: ["release", "checklist", id] }))
-        }
-      />
+      <PageState
+        isLoading={items.isLoading}
+        isError={items.isError}
+        error={items.error}
+        onRetry={() => items.refetch()}
+        isEmpty={(items.data?.length ?? 0) === 0}
+        emptyTitle="No checklist items"
+        emptyDescription="No deployment checklist items are defined for this assessment yet."
+      >
+        <DeploymentChecklist
+          items={items.data ?? []}
+          onToggle={(item, checked) =>
+            deploymentChecklistService
+              .toggle(item.id, checked ? "pass" : "pending")
+              .then(() => client.invalidateQueries({ queryKey: ["release", "checklist", id] }))
+          }
+        />
+      </PageState>
     </ManagementLayout>
   );
 }

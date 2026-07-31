@@ -19,6 +19,8 @@ import {
   PropertyPanel,
   ToneBadge,
 } from "@/shared/components";
+import { ActionButton } from "@/shared/components";
+import { Permission } from "@/shared/enums";
 import { ManagementLayout } from "@/shared/layouts";
 import { useEntityTable } from "@/shared/hooks";
 import { relativeTime, titleCase } from "@/shared/utils/format";
@@ -95,15 +97,15 @@ function PlanDetail({ id }: { id: string }) {
           <ToneBadge tone={approvalStatusTone[plan.approval]}>{titleCase(plan.approval)}</ToneBadge>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Button size="sm" onClick={() => setApproval("approved")} disabled={plan.approval === "approved"} aria-label="Apply fix">
+          <ActionButton size="sm" permission={Permission.FixApply} confirm={{ title: "Apply this fix?", description: "The remediation plan is marked approved and handed to the delivery pipeline.", actionLabel: "Apply fix" }} onAction={() => setApproval("approved")} disabled={plan.approval === "approved"} aria-label="Apply fix">
             <CheckCircle2 className="size-3.5" /> Apply fix
-          </Button>
+          </ActionButton>
           <Button size="sm" variant="outline" onClick={() => setApproval("pending")} disabled={plan.approval === "pending"} aria-label="Request review">
             <ShieldOff className="size-3.5" /> Request review
           </Button>
-          <Button size="sm" variant="outline" onClick={() => setApproval("rejected")} disabled={plan.approval === "rejected"} aria-label="Dismiss fix">
+          <ActionButton size="sm" variant="outline" permission={Permission.FixApprove} onAction={() => setApproval("rejected")} disabled={plan.approval === "rejected"} aria-label="Dismiss fix">
             <XCircle className="size-3.5" /> Dismiss
-          </Button>
+          </ActionButton>
           <Button size="sm" variant="ghost" onClick={() => assignOwner(plan.recommendedActions[0]?.owner ?? "You")} aria-label="Assign owner">
             <UserPlus className="size-3.5" /> Assign owner
           </Button>

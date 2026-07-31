@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { WorkspaceLayout } from "@/shared/layouts";
 import { ErrorState } from "@/shared/components";
+import { usePlatformOptional } from "@/shared/contexts";
+import { Permission } from "@/shared/enums";
 import { ApprovalTimeline } from "@/shared/components/release";
 import { formatDateTime } from "@/shared/utils/format";
 import { approvalService } from "@/services/release";
@@ -14,6 +16,8 @@ import { approvalsQuery, currentAssessmentQuery, releaseCommentsQuery } from "..
 
 export function ApprovalsPage() {
   const client = useQueryClient();
+  const platform = usePlatformOptional();
+  const canApprove = platform ? platform.can(Permission.FixApprove) : true;
   const assessment = useQuery(currentAssessmentQuery());
   const id = assessment.data?.id ?? "";
   const approvals = useQuery({ ...approvalsQuery(id), enabled: Boolean(id) });
@@ -76,7 +80,7 @@ export function ApprovalsPage() {
       ) : (
         <ApprovalTimeline
           approvals={approvals.data ?? []}
-          onDecide={(approval, decision) => decide(approval.id, decision)}
+          onDecide={canApprove ? (approval, decision) => decide(approval.id, decision) : undefined}
         />
       )}
     </WorkspaceLayout>

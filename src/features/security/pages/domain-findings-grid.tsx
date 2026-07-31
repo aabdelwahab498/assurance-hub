@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { CheckCircle2, Download, ExternalLink, ShieldOff, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { DataGrid, FilterBar, SeverityBadge, StatusBadge, type DataGridColumn } from "@/shared/components";
+import { DataGrid, FilterBar, PromptDialog, SeverityBadge, StatusBadge, type DataGridColumn } from "@/shared/components";
 import { useQueryParams } from "@/shared/hooks";
 import { relativeTime } from "@/shared/utils/format";
 import { vulnerabilityService } from "@/services/security";
@@ -22,6 +22,7 @@ const statusOptions = ["open", "triaged", "in-progress", "resolved", "ignored"].
 export function DomainFindingsGrid({ domain, title = "Findings" }: { domain: SecurityDomain; title?: string }) {
   const queryClient = useQueryClient();
   const [selected, setSelected] = useState<string[]>([]);
+  const [assignOpen, setAssignOpen] = useState(false);
   const { params, search, filters, sorting, pagination } = useQueryParams({
     initialFilters: { severity: "all", status: "all", environment: "all" },
     defaultSortBy: "cvssScore",
@@ -51,9 +52,7 @@ export function DomainFindingsGrid({ domain, title = "Findings" }: { domain: Sec
   };
 
   // TODO(api): replace with POST /api/security/{domain}/findings/assign once available.
-  const assign = async () => {
-    const assignee = window.prompt("Assign selected findings to:");
-    if (!assignee) return;
+  const assign = async (assignee: string) => {
     queryClient.setQueryData(domainFindingsQuery(domain, params).queryKey, (old: unknown) => {
       const data = old as { items: Vulnerability[]; total: number; page: number; pageSize: number } | undefined;
       if (!data) return data;
@@ -152,6 +151,7 @@ export function DomainFindingsGrid({ domain, title = "Findings" }: { domain: Sec
   );
 
   return (
+    <>
     <DataGrid
       columns={columns}
       rows={query.data?.items}
@@ -190,7 +190,7 @@ export function DomainFindingsGrid({ domain, title = "Findings" }: { domain: Sec
       onSelectedChange={setSelected}
       bulkActions={(ids) => (
         <>
-          <Button variant="outline" size="sm" className="h-7 text-xs" onClick={assign} aria-label="Assign selected findings">
+          <Button variant="outline" size="sm" className="h-7 text-xs" onClick={() => setAssignOpen(true)} aria-label="Assign selected findings">
             <UserPlus className="size-3.5" /> Assign
           </Button>
           <Button variant="outline" size="sm" className="h-7 text-xs" onClick={() => bulkStatus("in-progress")} aria-label="Move selected findings to in progress">
@@ -213,5 +213,16 @@ export function DomainFindingsGrid({ domain, title = "Findings" }: { domain: Sec
         </Button>
       )}
     />
+  <PromptDialog
+      open={assignOpen}
+      onOpenChange={setAssignOpen}
+      title="Assign findings"
+      description={`${selected.length} finding(s) will be assigned to the owner you enter.`}
+      label="Assignee"
+      placeholder="e.g. sara.hassan@northwind.io"
+      confirmLabel="Assign"
+      onSubmit={(v) => assign(v)}
+    />
+    </>
   );
 }

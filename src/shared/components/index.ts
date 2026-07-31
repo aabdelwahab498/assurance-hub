@@ -41,3 +41,4 @@ export {
 } from "@/components/ui/accordion";
 export { PageHeader } from "@/components/common/page-header";
 export * from "./seo";
+export * from "./prompt-dialog";
