@@ -16,6 +16,7 @@ import { Route as AutomationRouteRouteImport } from './routes/automation/route'
 import { Route as FixCenterRouteImport } from './routes/fix-center'
 import { Route as QualityRouteImport } from './routes/quality'
 import { Route as ReleaseRouteRouteImport } from './routes/release/route'
+import { Route as RemediationRouteRouteImport } from './routes/remediation/route'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as SecurityRouteRouteImport } from './routes/security/route'
 import { Route as SeoRouteRouteImport } from './routes/seo/route'
@@ -59,6 +60,21 @@ import { Route as ReleaseRisksRouteImport } from './routes/release/risks'
 import { Route as ReleaseScoreRouteImport } from './routes/release/score'
 import { Route as ReleaseSeoRouteImport } from './routes/release/seo'
 import { Route as ReleaseSettingsRouteImport } from './routes/release/settings'
+import { Route as RemediationIndexRouteImport } from './routes/remediation/index'
+import { Route as RemediationDiffRouteImport } from './routes/remediation/diff'
+import { Route as RemediationExplanationsRouteImport } from './routes/remediation/explanations'
+import { Route as RemediationExplorerRouteImport } from './routes/remediation/explorer'
+import { Route as RemediationFindingsRouteImport } from './routes/remediation/findings'
+import { Route as RemediationFixRouteImport } from './routes/remediation/fix'
+import { Route as RemediationImpactRouteImport } from './routes/remediation/impact'
+import { Route as RemediationPatchRouteImport } from './routes/remediation/patch'
+import { Route as RemediationRegressionRouteImport } from './routes/remediation/regression'
+import { Route as RemediationRelatedRouteImport } from './routes/remediation/related'
+import { Route as RemediationRiskRouteImport } from './routes/remediation/risk'
+import { Route as RemediationRoadmapRouteImport } from './routes/remediation/roadmap'
+import { Route as RemediationRootCauseRouteImport } from './routes/remediation/root-cause'
+import { Route as RemediationSourceRouteImport } from './routes/remediation/source'
+import { Route as RemediationVerificationRouteImport } from './routes/remediation/verification'
 import { Route as SecurityIndexRouteImport } from './routes/security/index'
 import { Route as SecurityApiRouteImport } from './routes/security/api'
 import { Route as SecurityAssetsRouteImport } from './routes/security/assets'
@@ -137,6 +153,11 @@ const QualityRoute = QualityRouteImport.update({
 const ReleaseRouteRoute = ReleaseRouteRouteImport.update({
   id: '/release',
   path: '/release',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RemediationRouteRoute = RemediationRouteRouteImport.update({
+  id: '/remediation',
+  path: '/remediation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReportsRoute = ReportsRouteImport.update({
@@ -353,6 +374,81 @@ const ReleaseSettingsRoute = ReleaseSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const RemediationIndexRoute = RemediationIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
+const RemediationDiffRoute = RemediationDiffRouteImport.update({
+  id: '/diff',
+  path: '/diff',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
+const RemediationExplanationsRoute = RemediationExplanationsRouteImport.update({
+  id: '/explanations',
+  path: '/explanations',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
+const RemediationExplorerRoute = RemediationExplorerRouteImport.update({
+  id: '/explorer',
+  path: '/explorer',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
+const RemediationFindingsRoute = RemediationFindingsRouteImport.update({
+  id: '/findings',
+  path: '/findings',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
+const RemediationFixRoute = RemediationFixRouteImport.update({
+  id: '/fix',
+  path: '/fix',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
+const RemediationImpactRoute = RemediationImpactRouteImport.update({
+  id: '/impact',
+  path: '/impact',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
+const RemediationPatchRoute = RemediationPatchRouteImport.update({
+  id: '/patch',
+  path: '/patch',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
+const RemediationRegressionRoute = RemediationRegressionRouteImport.update({
+  id: '/regression',
+  path: '/regression',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
+const RemediationRelatedRoute = RemediationRelatedRouteImport.update({
+  id: '/related',
+  path: '/related',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
+const RemediationRiskRoute = RemediationRiskRouteImport.update({
+  id: '/risk',
+  path: '/risk',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
+const RemediationRoadmapRoute = RemediationRoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
+const RemediationRootCauseRoute = RemediationRootCauseRouteImport.update({
+  id: '/root-cause',
+  path: '/root-cause',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
+const RemediationSourceRoute = RemediationSourceRouteImport.update({
+  id: '/source',
+  path: '/source',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
+const RemediationVerificationRoute = RemediationVerificationRouteImport.update({
+  id: '/verification',
+  path: '/verification',
+  getParentRoute: () => RemediationRouteRoute,
 } as any)
 const SecurityIndexRoute = SecurityIndexRouteImport.update({
   id: '/',
@@ -581,6 +677,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/automation': typeof AutomationRouteRouteWithChildren
   '/release': typeof ReleaseRouteRouteWithChildren
+  '/remediation': typeof RemediationRouteRouteWithChildren
   '/security': typeof SecurityRouteRouteWithChildren
   '/seo': typeof SeoRouteRouteWithChildren
   '/ai-analysis': typeof AiAnalysisRoute
@@ -625,6 +722,20 @@ export interface FileRoutesByFullPath {
   '/release/score': typeof ReleaseScoreRoute
   '/release/seo': typeof ReleaseSeoRoute
   '/release/settings': typeof ReleaseSettingsRoute
+  '/remediation/diff': typeof RemediationDiffRoute
+  '/remediation/explanations': typeof RemediationExplanationsRoute
+  '/remediation/explorer': typeof RemediationExplorerRoute
+  '/remediation/findings': typeof RemediationFindingsRoute
+  '/remediation/fix': typeof RemediationFixRoute
+  '/remediation/impact': typeof RemediationImpactRoute
+  '/remediation/patch': typeof RemediationPatchRoute
+  '/remediation/regression': typeof RemediationRegressionRoute
+  '/remediation/related': typeof RemediationRelatedRoute
+  '/remediation/risk': typeof RemediationRiskRoute
+  '/remediation/roadmap': typeof RemediationRoadmapRoute
+  '/remediation/root-cause': typeof RemediationRootCauseRoute
+  '/remediation/source': typeof RemediationSourceRoute
+  '/remediation/verification': typeof RemediationVerificationRoute
   '/security/api': typeof SecurityApiRoute
   '/security/assets': typeof SecurityAssetsRoute
   '/security/attack-surface': typeof SecurityAttackSurfaceRoute
@@ -666,6 +777,7 @@ export interface FileRoutesByFullPath {
   '/automation/': typeof AutomationIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/release/': typeof ReleaseIndexRoute
+  '/remediation/': typeof RemediationIndexRoute
   '/security/': typeof SecurityIndexRoute
   '/seo/': typeof SeoIndexRoute
   '/automation/cases/$caseId': typeof AutomationCasesCaseIdRoute
@@ -717,6 +829,20 @@ export interface FileRoutesByTo {
   '/release/score': typeof ReleaseScoreRoute
   '/release/seo': typeof ReleaseSeoRoute
   '/release/settings': typeof ReleaseSettingsRoute
+  '/remediation/diff': typeof RemediationDiffRoute
+  '/remediation/explanations': typeof RemediationExplanationsRoute
+  '/remediation/explorer': typeof RemediationExplorerRoute
+  '/remediation/findings': typeof RemediationFindingsRoute
+  '/remediation/fix': typeof RemediationFixRoute
+  '/remediation/impact': typeof RemediationImpactRoute
+  '/remediation/patch': typeof RemediationPatchRoute
+  '/remediation/regression': typeof RemediationRegressionRoute
+  '/remediation/related': typeof RemediationRelatedRoute
+  '/remediation/risk': typeof RemediationRiskRoute
+  '/remediation/roadmap': typeof RemediationRoadmapRoute
+  '/remediation/root-cause': typeof RemediationRootCauseRoute
+  '/remediation/source': typeof RemediationSourceRoute
+  '/remediation/verification': typeof RemediationVerificationRoute
   '/security/api': typeof SecurityApiRoute
   '/security/assets': typeof SecurityAssetsRoute
   '/security/attack-surface': typeof SecurityAttackSurfaceRoute
@@ -758,6 +884,7 @@ export interface FileRoutesByTo {
   '/automation': typeof AutomationIndexRoute
   '/projects': typeof ProjectsIndexRoute
   '/release': typeof ReleaseIndexRoute
+  '/remediation': typeof RemediationIndexRoute
   '/security': typeof SecurityIndexRoute
   '/seo': typeof SeoIndexRoute
   '/automation/cases/$caseId': typeof AutomationCasesCaseIdRoute
@@ -770,6 +897,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/automation': typeof AutomationRouteRouteWithChildren
   '/release': typeof ReleaseRouteRouteWithChildren
+  '/remediation': typeof RemediationRouteRouteWithChildren
   '/security': typeof SecurityRouteRouteWithChildren
   '/seo': typeof SeoRouteRouteWithChildren
   '/ai-analysis': typeof AiAnalysisRoute
@@ -814,6 +942,20 @@ export interface FileRoutesById {
   '/release/score': typeof ReleaseScoreRoute
   '/release/seo': typeof ReleaseSeoRoute
   '/release/settings': typeof ReleaseSettingsRoute
+  '/remediation/diff': typeof RemediationDiffRoute
+  '/remediation/explanations': typeof RemediationExplanationsRoute
+  '/remediation/explorer': typeof RemediationExplorerRoute
+  '/remediation/findings': typeof RemediationFindingsRoute
+  '/remediation/fix': typeof RemediationFixRoute
+  '/remediation/impact': typeof RemediationImpactRoute
+  '/remediation/patch': typeof RemediationPatchRoute
+  '/remediation/regression': typeof RemediationRegressionRoute
+  '/remediation/related': typeof RemediationRelatedRoute
+  '/remediation/risk': typeof RemediationRiskRoute
+  '/remediation/roadmap': typeof RemediationRoadmapRoute
+  '/remediation/root-cause': typeof RemediationRootCauseRoute
+  '/remediation/source': typeof RemediationSourceRoute
+  '/remediation/verification': typeof RemediationVerificationRoute
   '/security/api': typeof SecurityApiRoute
   '/security/assets': typeof SecurityAssetsRoute
   '/security/attack-surface': typeof SecurityAttackSurfaceRoute
@@ -855,6 +997,7 @@ export interface FileRoutesById {
   '/automation/': typeof AutomationIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/release/': typeof ReleaseIndexRoute
+  '/remediation/': typeof RemediationIndexRoute
   '/security/': typeof SecurityIndexRoute
   '/seo/': typeof SeoIndexRoute
   '/automation/cases/$caseId': typeof AutomationCasesCaseIdRoute
@@ -868,6 +1011,7 @@ export interface FileRouteTypes {
     | '/'
     | '/automation'
     | '/release'
+    | '/remediation'
     | '/security'
     | '/seo'
     | '/ai-analysis'
@@ -912,6 +1056,20 @@ export interface FileRouteTypes {
     | '/release/score'
     | '/release/seo'
     | '/release/settings'
+    | '/remediation/diff'
+    | '/remediation/explanations'
+    | '/remediation/explorer'
+    | '/remediation/findings'
+    | '/remediation/fix'
+    | '/remediation/impact'
+    | '/remediation/patch'
+    | '/remediation/regression'
+    | '/remediation/related'
+    | '/remediation/risk'
+    | '/remediation/roadmap'
+    | '/remediation/root-cause'
+    | '/remediation/source'
+    | '/remediation/verification'
     | '/security/api'
     | '/security/assets'
     | '/security/attack-surface'
@@ -953,6 +1111,7 @@ export interface FileRouteTypes {
     | '/automation/'
     | '/projects/'
     | '/release/'
+    | '/remediation/'
     | '/security/'
     | '/seo/'
     | '/automation/cases/$caseId'
@@ -1004,6 +1163,20 @@ export interface FileRouteTypes {
     | '/release/score'
     | '/release/seo'
     | '/release/settings'
+    | '/remediation/diff'
+    | '/remediation/explanations'
+    | '/remediation/explorer'
+    | '/remediation/findings'
+    | '/remediation/fix'
+    | '/remediation/impact'
+    | '/remediation/patch'
+    | '/remediation/regression'
+    | '/remediation/related'
+    | '/remediation/risk'
+    | '/remediation/roadmap'
+    | '/remediation/root-cause'
+    | '/remediation/source'
+    | '/remediation/verification'
     | '/security/api'
     | '/security/assets'
     | '/security/attack-surface'
@@ -1045,6 +1218,7 @@ export interface FileRouteTypes {
     | '/automation'
     | '/projects'
     | '/release'
+    | '/remediation'
     | '/security'
     | '/seo'
     | '/automation/cases/$caseId'
@@ -1056,6 +1230,7 @@ export interface FileRouteTypes {
     | '/'
     | '/automation'
     | '/release'
+    | '/remediation'
     | '/security'
     | '/seo'
     | '/ai-analysis'
@@ -1100,6 +1275,20 @@ export interface FileRouteTypes {
     | '/release/score'
     | '/release/seo'
     | '/release/settings'
+    | '/remediation/diff'
+    | '/remediation/explanations'
+    | '/remediation/explorer'
+    | '/remediation/findings'
+    | '/remediation/fix'
+    | '/remediation/impact'
+    | '/remediation/patch'
+    | '/remediation/regression'
+    | '/remediation/related'
+    | '/remediation/risk'
+    | '/remediation/roadmap'
+    | '/remediation/root-cause'
+    | '/remediation/source'
+    | '/remediation/verification'
     | '/security/api'
     | '/security/assets'
     | '/security/attack-surface'
@@ -1141,6 +1330,7 @@ export interface FileRouteTypes {
     | '/automation/'
     | '/projects/'
     | '/release/'
+    | '/remediation/'
     | '/security/'
     | '/seo/'
     | '/automation/cases/$caseId'
@@ -1153,6 +1343,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AutomationRouteRoute: typeof AutomationRouteRouteWithChildren
   ReleaseRouteRoute: typeof ReleaseRouteRouteWithChildren
+  RemediationRouteRoute: typeof RemediationRouteRouteWithChildren
   SecurityRouteRoute: typeof SecurityRouteRouteWithChildren
   SeoRouteRoute: typeof SeoRouteRouteWithChildren
   AiAnalysisRoute: typeof AiAnalysisRoute
@@ -1215,6 +1406,13 @@ declare module '@tanstack/react-router' {
       path: '/release'
       fullPath: '/release'
       preLoaderRoute: typeof ReleaseRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/remediation': {
+      id: '/remediation'
+      path: '/remediation'
+      fullPath: '/remediation'
+      preLoaderRoute: typeof RemediationRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reports': {
@@ -1517,6 +1715,111 @@ declare module '@tanstack/react-router' {
       fullPath: '/release/settings'
       preLoaderRoute: typeof ReleaseSettingsRouteImport
       parentRoute: typeof ReleaseRouteRoute
+    }
+    '/remediation/': {
+      id: '/remediation/'
+      path: '/'
+      fullPath: '/remediation/'
+      preLoaderRoute: typeof RemediationIndexRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
+    '/remediation/diff': {
+      id: '/remediation/diff'
+      path: '/diff'
+      fullPath: '/remediation/diff'
+      preLoaderRoute: typeof RemediationDiffRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
+    '/remediation/explanations': {
+      id: '/remediation/explanations'
+      path: '/explanations'
+      fullPath: '/remediation/explanations'
+      preLoaderRoute: typeof RemediationExplanationsRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
+    '/remediation/explorer': {
+      id: '/remediation/explorer'
+      path: '/explorer'
+      fullPath: '/remediation/explorer'
+      preLoaderRoute: typeof RemediationExplorerRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
+    '/remediation/findings': {
+      id: '/remediation/findings'
+      path: '/findings'
+      fullPath: '/remediation/findings'
+      preLoaderRoute: typeof RemediationFindingsRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
+    '/remediation/fix': {
+      id: '/remediation/fix'
+      path: '/fix'
+      fullPath: '/remediation/fix'
+      preLoaderRoute: typeof RemediationFixRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
+    '/remediation/impact': {
+      id: '/remediation/impact'
+      path: '/impact'
+      fullPath: '/remediation/impact'
+      preLoaderRoute: typeof RemediationImpactRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
+    '/remediation/patch': {
+      id: '/remediation/patch'
+      path: '/patch'
+      fullPath: '/remediation/patch'
+      preLoaderRoute: typeof RemediationPatchRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
+    '/remediation/regression': {
+      id: '/remediation/regression'
+      path: '/regression'
+      fullPath: '/remediation/regression'
+      preLoaderRoute: typeof RemediationRegressionRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
+    '/remediation/related': {
+      id: '/remediation/related'
+      path: '/related'
+      fullPath: '/remediation/related'
+      preLoaderRoute: typeof RemediationRelatedRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
+    '/remediation/risk': {
+      id: '/remediation/risk'
+      path: '/risk'
+      fullPath: '/remediation/risk'
+      preLoaderRoute: typeof RemediationRiskRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
+    '/remediation/roadmap': {
+      id: '/remediation/roadmap'
+      path: '/roadmap'
+      fullPath: '/remediation/roadmap'
+      preLoaderRoute: typeof RemediationRoadmapRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
+    '/remediation/root-cause': {
+      id: '/remediation/root-cause'
+      path: '/root-cause'
+      fullPath: '/remediation/root-cause'
+      preLoaderRoute: typeof RemediationRootCauseRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
+    '/remediation/source': {
+      id: '/remediation/source'
+      path: '/source'
+      fullPath: '/remediation/source'
+      preLoaderRoute: typeof RemediationSourceRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
+    '/remediation/verification': {
+      id: '/remediation/verification'
+      path: '/verification'
+      fullPath: '/remediation/verification'
+      preLoaderRoute: typeof RemediationVerificationRouteImport
+      parentRoute: typeof RemediationRouteRoute
     }
     '/security/': {
       id: '/security/'
@@ -1945,6 +2248,45 @@ const ReleaseRouteRouteWithChildren = ReleaseRouteRoute._addFileChildren(
   ReleaseRouteRouteChildren,
 )
 
+interface RemediationRouteRouteChildren {
+  RemediationDiffRoute: typeof RemediationDiffRoute
+  RemediationExplanationsRoute: typeof RemediationExplanationsRoute
+  RemediationExplorerRoute: typeof RemediationExplorerRoute
+  RemediationFindingsRoute: typeof RemediationFindingsRoute
+  RemediationFixRoute: typeof RemediationFixRoute
+  RemediationImpactRoute: typeof RemediationImpactRoute
+  RemediationPatchRoute: typeof RemediationPatchRoute
+  RemediationRegressionRoute: typeof RemediationRegressionRoute
+  RemediationRelatedRoute: typeof RemediationRelatedRoute
+  RemediationRiskRoute: typeof RemediationRiskRoute
+  RemediationRoadmapRoute: typeof RemediationRoadmapRoute
+  RemediationRootCauseRoute: typeof RemediationRootCauseRoute
+  RemediationSourceRoute: typeof RemediationSourceRoute
+  RemediationVerificationRoute: typeof RemediationVerificationRoute
+  RemediationIndexRoute: typeof RemediationIndexRoute
+}
+
+const RemediationRouteRouteChildren: RemediationRouteRouteChildren = {
+  RemediationDiffRoute: RemediationDiffRoute,
+  RemediationExplanationsRoute: RemediationExplanationsRoute,
+  RemediationExplorerRoute: RemediationExplorerRoute,
+  RemediationFindingsRoute: RemediationFindingsRoute,
+  RemediationFixRoute: RemediationFixRoute,
+  RemediationImpactRoute: RemediationImpactRoute,
+  RemediationPatchRoute: RemediationPatchRoute,
+  RemediationRegressionRoute: RemediationRegressionRoute,
+  RemediationRelatedRoute: RemediationRelatedRoute,
+  RemediationRiskRoute: RemediationRiskRoute,
+  RemediationRoadmapRoute: RemediationRoadmapRoute,
+  RemediationRootCauseRoute: RemediationRootCauseRoute,
+  RemediationSourceRoute: RemediationSourceRoute,
+  RemediationVerificationRoute: RemediationVerificationRoute,
+  RemediationIndexRoute: RemediationIndexRoute,
+}
+
+const RemediationRouteRouteWithChildren =
+  RemediationRouteRoute._addFileChildren(RemediationRouteRouteChildren)
+
 interface SecurityRouteRouteChildren {
   SecurityApiRoute: typeof SecurityApiRoute
   SecurityAssetsRoute: typeof SecurityAssetsRoute
@@ -2053,6 +2395,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AutomationRouteRoute: AutomationRouteRouteWithChildren,
   ReleaseRouteRoute: ReleaseRouteRouteWithChildren,
+  RemediationRouteRoute: RemediationRouteRouteWithChildren,
   SecurityRouteRoute: SecurityRouteRouteWithChildren,
   SeoRouteRoute: SeoRouteRouteWithChildren,
   AiAnalysisRoute: AiAnalysisRoute,
