@@ -24,7 +24,8 @@ import { useEntityTable } from "@/shared/hooks";
 import { relativeTime, titleCase } from "@/shared/utils/format";
 import { approvalStatusTone } from "@/shared/utils/mappings";
 import { aiRemediationService } from "@/services/ai-security";
-import type { ApprovalStatus, RemediationPlan } from "@/services/ai-security/types";
+import type { RemediationPlan } from "@/services/ai-security/types";
+import type { ApprovalStatus } from "@/shared/enums";
 import type { Comment } from "@/shared/types";
 import { aiOverviewQuery, remediationPlanQuery, remediationPlansQuery } from "../queries";
 
@@ -179,7 +180,19 @@ function PlanDetail({ id }: { id: string }) {
             // TODO: replace with POST /ai-security/remediation/{id}/comments once ASP.NET Core API is available.
             setComments((prev) => [
               ...prev,
-              { id: `c-${Date.now()}`, authorName: "You", body, createdAt: new Date().toISOString(), resolved: false },
+              {
+                id: `c-${Date.now()}`,
+                entityType: "remediation-plan",
+                entityId: plan.id,
+                authorId: "current-user",
+                authorName: "You",
+                body,
+                mentions: [],
+                attachmentIds: [],
+                resolved: false,
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString(),
+              },
             ]);
           }}
         />
@@ -193,7 +206,7 @@ export function FixCenterPage() {
   const overview = useQuery(aiOverviewQuery());
   const table = useEntityTable<RemediationPlan>({
     key: "ai-security.remediation",
-    fetcher: (params) => remediationPlansQuery(params).queryFn(),
+    fetcher: (params) => aiRemediationService.list(params),
     identify: (row) => row.id,
     columns: ["title", "approval", "verificationStatus"],
     defaultPageSize: 10,

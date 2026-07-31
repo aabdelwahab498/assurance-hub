@@ -64,7 +64,7 @@ function InvestigationsTab() {
   const [selectedId, setSelectedId] = useState<string | undefined>();
   const table = useEntityTable<AiInvestigation>({
     key: "ai-security.investigations",
-    fetcher: (params) => investigationsQuery(params).queryFn(),
+    fetcher: (params) => investigationService.list(params),
     identify: (row) => row.id,
     columns: ["title", "status", "risk", "confidence"],
     defaultPageSize: 10,
