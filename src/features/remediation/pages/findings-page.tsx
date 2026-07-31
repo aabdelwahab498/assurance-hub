@@ -36,7 +36,7 @@ import { useQueryParams } from "@/shared/hooks";
 import { formatDateTime, relativeTime, titleCase } from "@/shared/utils/format";
 import { downloadBlob, exportFileName } from "@/shared/utils/file";
 import { IssueStatus, ExportFormat } from "@/shared/enums";
-import type { RemediationFinding } from "@/services/remediation/types";
+import type { FindingFacets, RemediationFinding } from "@/services/remediation/types";
 import { findingExplorerService } from "@/services/remediation";
 import {
   remediationFacetsQuery,
