@@ -247,7 +247,9 @@ export function MemberDetailPanel({ member, onClose }: { member: TeamMember; onC
               <CommentThread
                 comments={comments.data ?? []}
                 currentUserName="You"
-                onSubmit={(body) => commentMutation.mutateAsync(body)}
+                onSubmit={async (body) => {
+                  await commentMutation.mutateAsync(body);
+                }}
                 onResolve={(id, resolved) => resolveMutation.mutate({ commentId: id, resolved })}
               />
             </PageState>
@@ -257,7 +259,9 @@ export function MemberDetailPanel({ member, onClose }: { member: TeamMember; onC
             <PageState isLoading={attachments.isLoading} isError={attachments.isError} onRetry={() => attachments.refetch()} skeleton="spinner">
               <AttachmentUploader
                 attachments={attachments.data ?? []}
-                onUpload={(files) => uploadMutation.mutateAsync(files)}
+                onUpload={async (files) => {
+                  await uploadMutation.mutateAsync(files);
+                }}
                 onRemove={(id) => removeAttachmentMutation.mutate(id)}
               />
             </PageState>

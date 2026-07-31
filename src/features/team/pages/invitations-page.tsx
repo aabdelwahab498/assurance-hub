@@ -22,7 +22,7 @@ import { roleOptions } from "../member-status";
 const inviteSchema = z.object({
   email: z.string().email("Enter a valid email address."),
   role: z.string().min(1, "Select a role."),
-  teamIds: z.array(z.string()).default([]),
+  teamIds: z.array(z.string()),
 });
 type InviteFormValues = z.infer<typeof inviteSchema>;
 
