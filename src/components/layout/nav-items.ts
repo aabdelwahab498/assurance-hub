@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   Rocket,
   Search,
+  Sparkle,
   Stethoscope,
   Settings,
   ShieldCheck,
