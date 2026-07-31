@@ -18,6 +18,7 @@ import { Route as QualityRouteImport } from './routes/quality'
 import { Route as ReleaseRouteRouteImport } from './routes/release/route'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as SecurityRouteRouteImport } from './routes/security/route'
+import { Route as SeoRouteRouteImport } from './routes/seo/route'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as AutomationIndexRouteImport } from './routes/automation/index'
@@ -78,6 +79,26 @@ import { Route as SecurityReportsRouteImport } from './routes/security/reports'
 import { Route as SecurityScansRouteImport } from './routes/security/scans'
 import { Route as SecuritySecretsRouteImport } from './routes/security/secrets'
 import { Route as SecurityWebRouteImport } from './routes/security/web'
+import { Route as SeoIndexRouteImport } from './routes/seo/index'
+import { Route as SeoAccessibilityRouteImport } from './routes/seo/accessibility'
+import { Route as SeoAdvisorRouteImport } from './routes/seo/advisor'
+import { Route as SeoAiReadinessRouteImport } from './routes/seo/ai-readiness'
+import { Route as SeoAuditsRouteImport } from './routes/seo/audits'
+import { Route as SeoCompetitorsRouteImport } from './routes/seo/competitors'
+import { Route as SeoContentRouteImport } from './routes/seo/content'
+import { Route as SeoCrawlabilityRouteImport } from './routes/seo/crawlability'
+import { Route as SeoIndexabilityRouteImport } from './routes/seo/indexability'
+import { Route as SeoLinkingRouteImport } from './routes/seo/linking'
+import { Route as SeoMediaRouteImport } from './routes/seo/media'
+import { Route as SeoPerformanceRouteImport } from './routes/seo/performance'
+import { Route as SeoReportsRouteImport } from './routes/seo/reports'
+import { Route as SeoSchemaRouteImport } from './routes/seo/schema'
+import { Route as SeoSettingsRouteImport } from './routes/seo/settings'
+import { Route as SeoTasksRouteImport } from './routes/seo/tasks'
+import { Route as SeoTechnicalRouteImport } from './routes/seo/technical'
+import { Route as SeoTrendsRouteImport } from './routes/seo/trends'
+import { Route as SeoVisibilityRouteImport } from './routes/seo/visibility'
+import { Route as SeoVitalsRouteImport } from './routes/seo/vitals'
 import { Route as AutomationCasesCaseIdRouteImport } from './routes/automation/cases.$caseId'
 import { Route as AutomationRunsRunIdRouteImport } from './routes/automation/runs.$runId'
 import { Route as SecurityVulnerabilitiesIndexRouteImport } from './routes/security/vulnerabilities.index'
@@ -126,6 +147,11 @@ const ReportsRoute = ReportsRouteImport.update({
 const SecurityRouteRoute = SecurityRouteRouteImport.update({
   id: '/security',
   path: '/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeoRouteRoute = SeoRouteRouteImport.update({
+  id: '/seo',
+  path: '/seo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoute = SettingsRouteImport.update({
@@ -428,6 +454,106 @@ const SecurityWebRoute = SecurityWebRouteImport.update({
   path: '/web',
   getParentRoute: () => SecurityRouteRoute,
 } as any)
+const SeoIndexRoute = SeoIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoAccessibilityRoute = SeoAccessibilityRouteImport.update({
+  id: '/accessibility',
+  path: '/accessibility',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoAdvisorRoute = SeoAdvisorRouteImport.update({
+  id: '/advisor',
+  path: '/advisor',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoAiReadinessRoute = SeoAiReadinessRouteImport.update({
+  id: '/ai-readiness',
+  path: '/ai-readiness',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoAuditsRoute = SeoAuditsRouteImport.update({
+  id: '/audits',
+  path: '/audits',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoCompetitorsRoute = SeoCompetitorsRouteImport.update({
+  id: '/competitors',
+  path: '/competitors',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoContentRoute = SeoContentRouteImport.update({
+  id: '/content',
+  path: '/content',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoCrawlabilityRoute = SeoCrawlabilityRouteImport.update({
+  id: '/crawlability',
+  path: '/crawlability',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoIndexabilityRoute = SeoIndexabilityRouteImport.update({
+  id: '/indexability',
+  path: '/indexability',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoLinkingRoute = SeoLinkingRouteImport.update({
+  id: '/linking',
+  path: '/linking',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoMediaRoute = SeoMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoPerformanceRoute = SeoPerformanceRouteImport.update({
+  id: '/performance',
+  path: '/performance',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoReportsRoute = SeoReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoSchemaRoute = SeoSchemaRouteImport.update({
+  id: '/schema',
+  path: '/schema',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoSettingsRoute = SeoSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoTasksRoute = SeoTasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoTechnicalRoute = SeoTechnicalRouteImport.update({
+  id: '/technical',
+  path: '/technical',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoTrendsRoute = SeoTrendsRouteImport.update({
+  id: '/trends',
+  path: '/trends',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoVisibilityRoute = SeoVisibilityRouteImport.update({
+  id: '/visibility',
+  path: '/visibility',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoVitalsRoute = SeoVitalsRouteImport.update({
+  id: '/vitals',
+  path: '/vitals',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
 const AutomationCasesCaseIdRoute = AutomationCasesCaseIdRouteImport.update({
   id: '/$caseId',
   path: '/$caseId',
@@ -456,6 +582,7 @@ export interface FileRoutesByFullPath {
   '/automation': typeof AutomationRouteRouteWithChildren
   '/release': typeof ReleaseRouteRouteWithChildren
   '/security': typeof SecurityRouteRouteWithChildren
+  '/seo': typeof SeoRouteRouteWithChildren
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
   '/fix-center': typeof FixCenterRoute
@@ -517,10 +644,30 @@ export interface FileRoutesByFullPath {
   '/security/scans': typeof SecurityScansRoute
   '/security/secrets': typeof SecuritySecretsRoute
   '/security/web': typeof SecurityWebRoute
+  '/seo/accessibility': typeof SeoAccessibilityRoute
+  '/seo/advisor': typeof SeoAdvisorRoute
+  '/seo/ai-readiness': typeof SeoAiReadinessRoute
+  '/seo/audits': typeof SeoAuditsRoute
+  '/seo/competitors': typeof SeoCompetitorsRoute
+  '/seo/content': typeof SeoContentRoute
+  '/seo/crawlability': typeof SeoCrawlabilityRoute
+  '/seo/indexability': typeof SeoIndexabilityRoute
+  '/seo/linking': typeof SeoLinkingRoute
+  '/seo/media': typeof SeoMediaRoute
+  '/seo/performance': typeof SeoPerformanceRoute
+  '/seo/reports': typeof SeoReportsRoute
+  '/seo/schema': typeof SeoSchemaRoute
+  '/seo/settings': typeof SeoSettingsRoute
+  '/seo/tasks': typeof SeoTasksRoute
+  '/seo/technical': typeof SeoTechnicalRoute
+  '/seo/trends': typeof SeoTrendsRoute
+  '/seo/visibility': typeof SeoVisibilityRoute
+  '/seo/vitals': typeof SeoVitalsRoute
   '/automation/': typeof AutomationIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/release/': typeof ReleaseIndexRoute
   '/security/': typeof SecurityIndexRoute
+  '/seo/': typeof SeoIndexRoute
   '/automation/cases/$caseId': typeof AutomationCasesCaseIdRoute
   '/automation/runs/$runId': typeof AutomationRunsRunIdRoute
   '/security/vulnerabilities/$findingId': typeof SecurityVulnerabilitiesFindingIdRoute
@@ -589,10 +736,30 @@ export interface FileRoutesByTo {
   '/security/scans': typeof SecurityScansRoute
   '/security/secrets': typeof SecuritySecretsRoute
   '/security/web': typeof SecurityWebRoute
+  '/seo/accessibility': typeof SeoAccessibilityRoute
+  '/seo/advisor': typeof SeoAdvisorRoute
+  '/seo/ai-readiness': typeof SeoAiReadinessRoute
+  '/seo/audits': typeof SeoAuditsRoute
+  '/seo/competitors': typeof SeoCompetitorsRoute
+  '/seo/content': typeof SeoContentRoute
+  '/seo/crawlability': typeof SeoCrawlabilityRoute
+  '/seo/indexability': typeof SeoIndexabilityRoute
+  '/seo/linking': typeof SeoLinkingRoute
+  '/seo/media': typeof SeoMediaRoute
+  '/seo/performance': typeof SeoPerformanceRoute
+  '/seo/reports': typeof SeoReportsRoute
+  '/seo/schema': typeof SeoSchemaRoute
+  '/seo/settings': typeof SeoSettingsRoute
+  '/seo/tasks': typeof SeoTasksRoute
+  '/seo/technical': typeof SeoTechnicalRoute
+  '/seo/trends': typeof SeoTrendsRoute
+  '/seo/visibility': typeof SeoVisibilityRoute
+  '/seo/vitals': typeof SeoVitalsRoute
   '/automation': typeof AutomationIndexRoute
   '/projects': typeof ProjectsIndexRoute
   '/release': typeof ReleaseIndexRoute
   '/security': typeof SecurityIndexRoute
+  '/seo': typeof SeoIndexRoute
   '/automation/cases/$caseId': typeof AutomationCasesCaseIdRoute
   '/automation/runs/$runId': typeof AutomationRunsRunIdRoute
   '/security/vulnerabilities/$findingId': typeof SecurityVulnerabilitiesFindingIdRoute
@@ -604,6 +771,7 @@ export interface FileRoutesById {
   '/automation': typeof AutomationRouteRouteWithChildren
   '/release': typeof ReleaseRouteRouteWithChildren
   '/security': typeof SecurityRouteRouteWithChildren
+  '/seo': typeof SeoRouteRouteWithChildren
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
   '/fix-center': typeof FixCenterRoute
@@ -665,10 +833,30 @@ export interface FileRoutesById {
   '/security/scans': typeof SecurityScansRoute
   '/security/secrets': typeof SecuritySecretsRoute
   '/security/web': typeof SecurityWebRoute
+  '/seo/accessibility': typeof SeoAccessibilityRoute
+  '/seo/advisor': typeof SeoAdvisorRoute
+  '/seo/ai-readiness': typeof SeoAiReadinessRoute
+  '/seo/audits': typeof SeoAuditsRoute
+  '/seo/competitors': typeof SeoCompetitorsRoute
+  '/seo/content': typeof SeoContentRoute
+  '/seo/crawlability': typeof SeoCrawlabilityRoute
+  '/seo/indexability': typeof SeoIndexabilityRoute
+  '/seo/linking': typeof SeoLinkingRoute
+  '/seo/media': typeof SeoMediaRoute
+  '/seo/performance': typeof SeoPerformanceRoute
+  '/seo/reports': typeof SeoReportsRoute
+  '/seo/schema': typeof SeoSchemaRoute
+  '/seo/settings': typeof SeoSettingsRoute
+  '/seo/tasks': typeof SeoTasksRoute
+  '/seo/technical': typeof SeoTechnicalRoute
+  '/seo/trends': typeof SeoTrendsRoute
+  '/seo/visibility': typeof SeoVisibilityRoute
+  '/seo/vitals': typeof SeoVitalsRoute
   '/automation/': typeof AutomationIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/release/': typeof ReleaseIndexRoute
   '/security/': typeof SecurityIndexRoute
+  '/seo/': typeof SeoIndexRoute
   '/automation/cases/$caseId': typeof AutomationCasesCaseIdRoute
   '/automation/runs/$runId': typeof AutomationRunsRunIdRoute
   '/security/vulnerabilities/$findingId': typeof SecurityVulnerabilitiesFindingIdRoute
@@ -681,6 +869,7 @@ export interface FileRouteTypes {
     | '/automation'
     | '/release'
     | '/security'
+    | '/seo'
     | '/ai-analysis'
     | '/auth'
     | '/fix-center'
@@ -742,10 +931,30 @@ export interface FileRouteTypes {
     | '/security/scans'
     | '/security/secrets'
     | '/security/web'
+    | '/seo/accessibility'
+    | '/seo/advisor'
+    | '/seo/ai-readiness'
+    | '/seo/audits'
+    | '/seo/competitors'
+    | '/seo/content'
+    | '/seo/crawlability'
+    | '/seo/indexability'
+    | '/seo/linking'
+    | '/seo/media'
+    | '/seo/performance'
+    | '/seo/reports'
+    | '/seo/schema'
+    | '/seo/settings'
+    | '/seo/tasks'
+    | '/seo/technical'
+    | '/seo/trends'
+    | '/seo/visibility'
+    | '/seo/vitals'
     | '/automation/'
     | '/projects/'
     | '/release/'
     | '/security/'
+    | '/seo/'
     | '/automation/cases/$caseId'
     | '/automation/runs/$runId'
     | '/security/vulnerabilities/$findingId'
@@ -814,10 +1023,30 @@ export interface FileRouteTypes {
     | '/security/scans'
     | '/security/secrets'
     | '/security/web'
+    | '/seo/accessibility'
+    | '/seo/advisor'
+    | '/seo/ai-readiness'
+    | '/seo/audits'
+    | '/seo/competitors'
+    | '/seo/content'
+    | '/seo/crawlability'
+    | '/seo/indexability'
+    | '/seo/linking'
+    | '/seo/media'
+    | '/seo/performance'
+    | '/seo/reports'
+    | '/seo/schema'
+    | '/seo/settings'
+    | '/seo/tasks'
+    | '/seo/technical'
+    | '/seo/trends'
+    | '/seo/visibility'
+    | '/seo/vitals'
     | '/automation'
     | '/projects'
     | '/release'
     | '/security'
+    | '/seo'
     | '/automation/cases/$caseId'
     | '/automation/runs/$runId'
     | '/security/vulnerabilities/$findingId'
@@ -828,6 +1057,7 @@ export interface FileRouteTypes {
     | '/automation'
     | '/release'
     | '/security'
+    | '/seo'
     | '/ai-analysis'
     | '/auth'
     | '/fix-center'
@@ -889,10 +1119,30 @@ export interface FileRouteTypes {
     | '/security/scans'
     | '/security/secrets'
     | '/security/web'
+    | '/seo/accessibility'
+    | '/seo/advisor'
+    | '/seo/ai-readiness'
+    | '/seo/audits'
+    | '/seo/competitors'
+    | '/seo/content'
+    | '/seo/crawlability'
+    | '/seo/indexability'
+    | '/seo/linking'
+    | '/seo/media'
+    | '/seo/performance'
+    | '/seo/reports'
+    | '/seo/schema'
+    | '/seo/settings'
+    | '/seo/tasks'
+    | '/seo/technical'
+    | '/seo/trends'
+    | '/seo/visibility'
+    | '/seo/vitals'
     | '/automation/'
     | '/projects/'
     | '/release/'
     | '/security/'
+    | '/seo/'
     | '/automation/cases/$caseId'
     | '/automation/runs/$runId'
     | '/security/vulnerabilities/$findingId'
@@ -904,6 +1154,7 @@ export interface RootRouteChildren {
   AutomationRouteRoute: typeof AutomationRouteRouteWithChildren
   ReleaseRouteRoute: typeof ReleaseRouteRouteWithChildren
   SecurityRouteRoute: typeof SecurityRouteRouteWithChildren
+  SeoRouteRoute: typeof SeoRouteRouteWithChildren
   AiAnalysisRoute: typeof AiAnalysisRoute
   AuthRoute: typeof AuthRoute
   FixCenterRoute: typeof FixCenterRoute
@@ -978,6 +1229,13 @@ declare module '@tanstack/react-router' {
       path: '/security'
       fullPath: '/security'
       preLoaderRoute: typeof SecurityRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seo': {
+      id: '/seo'
+      path: '/seo'
+      fullPath: '/seo'
+      preLoaderRoute: typeof SeoRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -1400,6 +1658,146 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SecurityWebRouteImport
       parentRoute: typeof SecurityRouteRoute
     }
+    '/seo/': {
+      id: '/seo/'
+      path: '/'
+      fullPath: '/seo/'
+      preLoaderRoute: typeof SeoIndexRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/accessibility': {
+      id: '/seo/accessibility'
+      path: '/accessibility'
+      fullPath: '/seo/accessibility'
+      preLoaderRoute: typeof SeoAccessibilityRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/advisor': {
+      id: '/seo/advisor'
+      path: '/advisor'
+      fullPath: '/seo/advisor'
+      preLoaderRoute: typeof SeoAdvisorRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/ai-readiness': {
+      id: '/seo/ai-readiness'
+      path: '/ai-readiness'
+      fullPath: '/seo/ai-readiness'
+      preLoaderRoute: typeof SeoAiReadinessRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/audits': {
+      id: '/seo/audits'
+      path: '/audits'
+      fullPath: '/seo/audits'
+      preLoaderRoute: typeof SeoAuditsRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/competitors': {
+      id: '/seo/competitors'
+      path: '/competitors'
+      fullPath: '/seo/competitors'
+      preLoaderRoute: typeof SeoCompetitorsRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/content': {
+      id: '/seo/content'
+      path: '/content'
+      fullPath: '/seo/content'
+      preLoaderRoute: typeof SeoContentRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/crawlability': {
+      id: '/seo/crawlability'
+      path: '/crawlability'
+      fullPath: '/seo/crawlability'
+      preLoaderRoute: typeof SeoCrawlabilityRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/indexability': {
+      id: '/seo/indexability'
+      path: '/indexability'
+      fullPath: '/seo/indexability'
+      preLoaderRoute: typeof SeoIndexabilityRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/linking': {
+      id: '/seo/linking'
+      path: '/linking'
+      fullPath: '/seo/linking'
+      preLoaderRoute: typeof SeoLinkingRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/media': {
+      id: '/seo/media'
+      path: '/media'
+      fullPath: '/seo/media'
+      preLoaderRoute: typeof SeoMediaRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/performance': {
+      id: '/seo/performance'
+      path: '/performance'
+      fullPath: '/seo/performance'
+      preLoaderRoute: typeof SeoPerformanceRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/reports': {
+      id: '/seo/reports'
+      path: '/reports'
+      fullPath: '/seo/reports'
+      preLoaderRoute: typeof SeoReportsRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/schema': {
+      id: '/seo/schema'
+      path: '/schema'
+      fullPath: '/seo/schema'
+      preLoaderRoute: typeof SeoSchemaRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/settings': {
+      id: '/seo/settings'
+      path: '/settings'
+      fullPath: '/seo/settings'
+      preLoaderRoute: typeof SeoSettingsRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/tasks': {
+      id: '/seo/tasks'
+      path: '/tasks'
+      fullPath: '/seo/tasks'
+      preLoaderRoute: typeof SeoTasksRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/technical': {
+      id: '/seo/technical'
+      path: '/technical'
+      fullPath: '/seo/technical'
+      preLoaderRoute: typeof SeoTechnicalRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/trends': {
+      id: '/seo/trends'
+      path: '/trends'
+      fullPath: '/seo/trends'
+      preLoaderRoute: typeof SeoTrendsRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/visibility': {
+      id: '/seo/visibility'
+      path: '/visibility'
+      fullPath: '/seo/visibility'
+      preLoaderRoute: typeof SeoVisibilityRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/vitals': {
+      id: '/seo/vitals'
+      path: '/vitals'
+      fullPath: '/seo/vitals'
+      preLoaderRoute: typeof SeoVitalsRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
     '/automation/cases/$caseId': {
       id: '/automation/cases/$caseId'
       path: '/$caseId'
@@ -1601,11 +1999,62 @@ const SecurityRouteRouteWithChildren = SecurityRouteRoute._addFileChildren(
   SecurityRouteRouteChildren,
 )
 
+interface SeoRouteRouteChildren {
+  SeoAccessibilityRoute: typeof SeoAccessibilityRoute
+  SeoAdvisorRoute: typeof SeoAdvisorRoute
+  SeoAiReadinessRoute: typeof SeoAiReadinessRoute
+  SeoAuditsRoute: typeof SeoAuditsRoute
+  SeoCompetitorsRoute: typeof SeoCompetitorsRoute
+  SeoContentRoute: typeof SeoContentRoute
+  SeoCrawlabilityRoute: typeof SeoCrawlabilityRoute
+  SeoIndexabilityRoute: typeof SeoIndexabilityRoute
+  SeoLinkingRoute: typeof SeoLinkingRoute
+  SeoMediaRoute: typeof SeoMediaRoute
+  SeoPerformanceRoute: typeof SeoPerformanceRoute
+  SeoReportsRoute: typeof SeoReportsRoute
+  SeoSchemaRoute: typeof SeoSchemaRoute
+  SeoSettingsRoute: typeof SeoSettingsRoute
+  SeoTasksRoute: typeof SeoTasksRoute
+  SeoTechnicalRoute: typeof SeoTechnicalRoute
+  SeoTrendsRoute: typeof SeoTrendsRoute
+  SeoVisibilityRoute: typeof SeoVisibilityRoute
+  SeoVitalsRoute: typeof SeoVitalsRoute
+  SeoIndexRoute: typeof SeoIndexRoute
+}
+
+const SeoRouteRouteChildren: SeoRouteRouteChildren = {
+  SeoAccessibilityRoute: SeoAccessibilityRoute,
+  SeoAdvisorRoute: SeoAdvisorRoute,
+  SeoAiReadinessRoute: SeoAiReadinessRoute,
+  SeoAuditsRoute: SeoAuditsRoute,
+  SeoCompetitorsRoute: SeoCompetitorsRoute,
+  SeoContentRoute: SeoContentRoute,
+  SeoCrawlabilityRoute: SeoCrawlabilityRoute,
+  SeoIndexabilityRoute: SeoIndexabilityRoute,
+  SeoLinkingRoute: SeoLinkingRoute,
+  SeoMediaRoute: SeoMediaRoute,
+  SeoPerformanceRoute: SeoPerformanceRoute,
+  SeoReportsRoute: SeoReportsRoute,
+  SeoSchemaRoute: SeoSchemaRoute,
+  SeoSettingsRoute: SeoSettingsRoute,
+  SeoTasksRoute: SeoTasksRoute,
+  SeoTechnicalRoute: SeoTechnicalRoute,
+  SeoTrendsRoute: SeoTrendsRoute,
+  SeoVisibilityRoute: SeoVisibilityRoute,
+  SeoVitalsRoute: SeoVitalsRoute,
+  SeoIndexRoute: SeoIndexRoute,
+}
+
+const SeoRouteRouteWithChildren = SeoRouteRoute._addFileChildren(
+  SeoRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AutomationRouteRoute: AutomationRouteRouteWithChildren,
   ReleaseRouteRoute: ReleaseRouteRouteWithChildren,
   SecurityRouteRoute: SecurityRouteRouteWithChildren,
+  SeoRouteRoute: SeoRouteRouteWithChildren,
   AiAnalysisRoute: AiAnalysisRoute,
   AuthRoute: AuthRoute,
   FixCenterRoute: FixCenterRoute,
