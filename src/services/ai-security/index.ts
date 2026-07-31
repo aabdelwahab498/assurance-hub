@@ -191,9 +191,9 @@ function buildMetrics() {
     { id: "critical", label: "Critical risk", value: investigations.filter((i) => i.risk === "critical").length, delta: 2.1, trend: "up" as const, intent: "danger" as const },
     { id: "confidence", label: "Mean model confidence", value: avgConfidence, unit: "percent" as const, delta: 3.8, trend: "up" as const, intent: "success" as const },
     { id: "fp", label: "False positives suppressed", value: falsePositives, delta: 12.5, trend: "up" as const, intent: "success" as const },
-    { id: "chains", label: "Attack chains mapped", value: db.attackChains.length, delta: 9.0, trend: "up" as const, intent: "neutral" as const },
+    { id: "chains", label: "Attack chains mapped", value: db.attackChains.length, delta: 9.0, trend: "up" as const, intent: "default" as const },
     { id: "recs", label: "Recommendations approved", value: approved, delta: 5.2, trend: "up" as const, intent: "success" as const },
-    { id: "plans", label: "Remediation plans", value: plans.length, delta: 1.4, trend: "flat" as const, intent: "neutral" as const },
+    { id: "plans", label: "Remediation plans", value: plans.length, delta: 1.4, trend: "flat" as const, intent: "default" as const },
     { id: "review", label: "Awaiting human review", value: investigations.filter((i) => i.status === "awaiting-review").length, delta: 4.4, trend: "down" as const, intent: "warning" as const },
   ];
 }
