@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Asap.Modules</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Application\Asap.Application.csproj" />
+  </ItemGroup>
+  <!-- Bounded contexts live here as FOLDERS only (modular monolith).
+       Each may later be extracted into its own project/service. -->
+</Project>
