@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { AiGeneratorPage } from "@/features/automation/pages/ai-generator-page";
 
 export const Route = createFileRoute("/automation/ai-generator")({
   head: () => ({
@@ -10,12 +10,5 @@ export const Route = createFileRoute("/automation/ai-generator")({
       { property: "og:description", content: "Generate test cases from requirements, URLs, or API specifications." },
     ],
   }),
-  component: () => (
-    <ModulePlaceholder
-      title="AI Test Generator"
-      description="Generate test cases from requirements, URLs, or API specifications."
-      volume={2}
-      scope={["Requirement Input", "Spec Import", "Generated Steps", "Review & Accept"]}
-    />
-  ),
+  component: AiGeneratorPage,
 });

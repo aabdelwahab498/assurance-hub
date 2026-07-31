@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { SchedulesPage } from "@/features/automation/pages/schedules-page";
 
 export const Route = createFileRoute("/automation/schedules")({
   head: () => ({
@@ -10,12 +10,5 @@ export const Route = createFileRoute("/automation/schedules")({
       { property: "og:description", content: "Cron based and event driven execution scheduling." },
     ],
   }),
-  component: () => (
-    <ModulePlaceholder
-      title="Schedules"
-      description="Cron based and event driven execution scheduling."
-      volume={2}
-      scope={["Cron Builder", "Triggers", "Notifications", "Windows"]}
-    />
-  ),
+  component: SchedulesPage,
 });

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { PoliciesPage } from "@/features/security/pages/policies-page";
 
 export const Route = createFileRoute("/security/policies")({
   head: () => ({
@@ -10,7 +10,5 @@ export const Route = createFileRoute("/security/policies")({
       { property: "og:description", content: "Policies security operations workspace." },
     ],
   }),
-  component: () => (
-    <ModulePlaceholder title="Policies" description="Policies security operations workspace." volume={3} scope={["Policies"]} />
-  ),
+  component: PoliciesPage,
 });

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { ExecutionQueuePage } from "@/features/automation/pages/execution-queue-page";
 
 export const Route = createFileRoute("/automation/queue")({
   head: () => ({
@@ -10,12 +10,5 @@ export const Route = createFileRoute("/automation/queue")({
       { property: "og:description", content: "Live queue, concurrency limits and worker allocation." },
     ],
   }),
-  component: () => (
-    <ModulePlaceholder
-      title="Execution Queue"
-      description="Live queue, concurrency limits and worker allocation."
-      volume={2}
-      scope={["Queue Depth", "Concurrency", "Workers", "Priorities"]}
-    />
-  ),
+  component: ExecutionQueuePage,
 });

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/layout/app-shell";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { FixCenterPage } from "@/features/ai-security/pages/fix-center-page";
 
 export const Route = createFileRoute("/fix-center")({
   head: () => ({
@@ -13,12 +13,7 @@ export const Route = createFileRoute("/fix-center")({
   }),
   component: () => (
     <AppShell>
-      <ModulePlaceholder
-        title="Fix Center"
-        description="Patch management with diff review, approvals and pull request creation."
-        volume={4}
-        scope={["Current Code", "Suggested Patch", "Diff Viewer", "Before / After", "Explanation", "Approve / Reject", "Apply Later", "Create Pull Request"]}
-      />
+      <FixCenterPage />
     </AppShell>
   ),
 });

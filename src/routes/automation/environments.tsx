@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { EnvironmentsPage } from "@/features/automation/pages/environments-page";
 
 export const Route = createFileRoute("/automation/environments")({
   head: () => ({
@@ -10,12 +10,5 @@ export const Route = createFileRoute("/automation/environments")({
       { property: "og:description", content: "Environment configuration, variables and secrets." },
     ],
   }),
-  component: () => (
-    <ModulePlaceholder
-      title="Environments"
-      description="Environment configuration, variables and secrets."
-      volume={2}
-      scope={["Variables", "Secrets", "Base URLs", "Health"]}
-    />
-  ),
+  component: EnvironmentsPage,
 });

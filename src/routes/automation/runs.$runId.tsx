@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { RunDetailPage } from "@/features/automation/pages/run-detail-page";
 
 export const Route = createFileRoute("/automation/runs/$runId")({
   head: () => ({
@@ -10,12 +10,8 @@ export const Route = createFileRoute("/automation/runs/$runId")({
       { property: "og:description", content: "Live console, step timeline, logs, screenshots and video for a single run." },
     ],
   }),
-  component: () => (
-    <ModulePlaceholder
-      title="Execution Console"
-      description="Live console, step timeline, logs, screenshots and video for a single run."
-      volume={2}
-      scope={["Terminal Viewer", "Step Timeline", "Logs", "Screenshots", "Video"]}
-    />
-  ),
+  component: () => {
+    const { runId } = Route.useParams();
+    return <RunDetailPage runId={runId} />;
+  },
 });
