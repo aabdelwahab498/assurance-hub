@@ -49,12 +49,15 @@ export function useEntityTable<T>(options: EntityTableOptions<T>) {
   const [selected, setSelected] = useState<string[]>([]);
   const [autoRefresh, setAutoRefresh] = useState(refreshInterval > 0);
 
-  const [hiddenColumns, setHiddenColumns] = useLocalStorage<string[]>(`table.${key}.hidden`, []);
-  const [columnWidths, setColumnWidths] = useLocalStorage<Record<string, number>>(
+  const { value: hiddenColumns, setValue: setHiddenColumns } = useLocalStorage<string[]>(
+    `table.${key}.hidden`,
+    [],
+  );
+  const { value: columnWidths, setValue: setColumnWidths } = useLocalStorage<Record<string, number>>(
     `table.${key}.widths`,
     {},
   );
-  const [savedFilters, setSavedFilters] = useLocalStorage<SavedTableFilter[]>(
+  const { value: savedFilters, setValue: setSavedFilters } = useLocalStorage<SavedTableFilter[]>(
     `table.${key}.filters`,
     [],
   );
