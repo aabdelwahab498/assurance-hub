@@ -126,7 +126,7 @@ export function CriteriaPage({
         selectable
         selected={selected}
         onSelectedChange={setSelected}
-        bulkActions={
+        bulkActions={(ids) => (
           <Button
             size="sm"
             variant="outline"
