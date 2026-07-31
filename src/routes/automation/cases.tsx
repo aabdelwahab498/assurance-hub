@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { TestCasesPage } from "@/features/automation/pages/cases-page";
 
 export const Route = createFileRoute("/automation/cases")({
-  validateSearch: (search: Record<string, unknown>) => ({
+  validateSearch: (search: Record<string, unknown>): { suiteId?: string } => ({
     suiteId: typeof search.suiteId === "string" ? search.suiteId : undefined,
   }),
   head: () => ({
