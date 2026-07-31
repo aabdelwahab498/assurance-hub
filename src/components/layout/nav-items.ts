@@ -5,6 +5,7 @@ import {
   Gauge,
   LayoutDashboard,
   Rocket,
+  Search,
   Settings,
   ShieldCheck,
   FileBarChart,
