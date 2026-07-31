@@ -79,6 +79,10 @@ import { Route as SecurityReportsRouteImport } from './routes/security/reports'
 import { Route as SecurityScansRouteImport } from './routes/security/scans'
 import { Route as SecuritySecretsRouteImport } from './routes/security/secrets'
 import { Route as SecurityWebRouteImport } from './routes/security/web'
+import { Route as SeoIndexRouteImport } from './routes/seo/index'
+import { Route as SeoAuditsRouteImport } from './routes/seo/audits'
+import { Route as SeoReportsRouteImport } from './routes/seo/reports'
+import { Route as SeoTrendsRouteImport } from './routes/seo/trends'
 import { Route as AutomationCasesCaseIdRouteImport } from './routes/automation/cases.$caseId'
 import { Route as AutomationRunsRunIdRouteImport } from './routes/automation/runs.$runId'
 import { Route as SecurityVulnerabilitiesIndexRouteImport } from './routes/security/vulnerabilities.index'
@@ -434,6 +438,26 @@ const SecurityWebRoute = SecurityWebRouteImport.update({
   path: '/web',
   getParentRoute: () => SecurityRouteRoute,
 } as any)
+const SeoIndexRoute = SeoIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoAuditsRoute = SeoAuditsRouteImport.update({
+  id: '/audits',
+  path: '/audits',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoReportsRoute = SeoReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
+const SeoTrendsRoute = SeoTrendsRouteImport.update({
+  id: '/trends',
+  path: '/trends',
+  getParentRoute: () => SeoRouteRoute,
+} as any)
 const AutomationCasesCaseIdRoute = AutomationCasesCaseIdRouteImport.update({
   id: '/$caseId',
   path: '/$caseId',
@@ -462,7 +486,7 @@ export interface FileRoutesByFullPath {
   '/automation': typeof AutomationRouteRouteWithChildren
   '/release': typeof ReleaseRouteRouteWithChildren
   '/security': typeof SecurityRouteRouteWithChildren
-  '/seo': typeof SeoRouteRoute
+  '/seo': typeof SeoRouteRouteWithChildren
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
   '/fix-center': typeof FixCenterRoute
@@ -524,10 +548,14 @@ export interface FileRoutesByFullPath {
   '/security/scans': typeof SecurityScansRoute
   '/security/secrets': typeof SecuritySecretsRoute
   '/security/web': typeof SecurityWebRoute
+  '/seo/audits': typeof SeoAuditsRoute
+  '/seo/reports': typeof SeoReportsRoute
+  '/seo/trends': typeof SeoTrendsRoute
   '/automation/': typeof AutomationIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/release/': typeof ReleaseIndexRoute
   '/security/': typeof SecurityIndexRoute
+  '/seo/': typeof SeoIndexRoute
   '/automation/cases/$caseId': typeof AutomationCasesCaseIdRoute
   '/automation/runs/$runId': typeof AutomationRunsRunIdRoute
   '/security/vulnerabilities/$findingId': typeof SecurityVulnerabilitiesFindingIdRoute
@@ -535,7 +563,6 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/seo': typeof SeoRouteRoute
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
   '/fix-center': typeof FixCenterRoute
@@ -597,10 +624,14 @@ export interface FileRoutesByTo {
   '/security/scans': typeof SecurityScansRoute
   '/security/secrets': typeof SecuritySecretsRoute
   '/security/web': typeof SecurityWebRoute
+  '/seo/audits': typeof SeoAuditsRoute
+  '/seo/reports': typeof SeoReportsRoute
+  '/seo/trends': typeof SeoTrendsRoute
   '/automation': typeof AutomationIndexRoute
   '/projects': typeof ProjectsIndexRoute
   '/release': typeof ReleaseIndexRoute
   '/security': typeof SecurityIndexRoute
+  '/seo': typeof SeoIndexRoute
   '/automation/cases/$caseId': typeof AutomationCasesCaseIdRoute
   '/automation/runs/$runId': typeof AutomationRunsRunIdRoute
   '/security/vulnerabilities/$findingId': typeof SecurityVulnerabilitiesFindingIdRoute
@@ -612,7 +643,7 @@ export interface FileRoutesById {
   '/automation': typeof AutomationRouteRouteWithChildren
   '/release': typeof ReleaseRouteRouteWithChildren
   '/security': typeof SecurityRouteRouteWithChildren
-  '/seo': typeof SeoRouteRoute
+  '/seo': typeof SeoRouteRouteWithChildren
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
   '/fix-center': typeof FixCenterRoute
@@ -674,10 +705,14 @@ export interface FileRoutesById {
   '/security/scans': typeof SecurityScansRoute
   '/security/secrets': typeof SecuritySecretsRoute
   '/security/web': typeof SecurityWebRoute
+  '/seo/audits': typeof SeoAuditsRoute
+  '/seo/reports': typeof SeoReportsRoute
+  '/seo/trends': typeof SeoTrendsRoute
   '/automation/': typeof AutomationIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/release/': typeof ReleaseIndexRoute
   '/security/': typeof SecurityIndexRoute
+  '/seo/': typeof SeoIndexRoute
   '/automation/cases/$caseId': typeof AutomationCasesCaseIdRoute
   '/automation/runs/$runId': typeof AutomationRunsRunIdRoute
   '/security/vulnerabilities/$findingId': typeof SecurityVulnerabilitiesFindingIdRoute
@@ -752,10 +787,14 @@ export interface FileRouteTypes {
     | '/security/scans'
     | '/security/secrets'
     | '/security/web'
+    | '/seo/audits'
+    | '/seo/reports'
+    | '/seo/trends'
     | '/automation/'
     | '/projects/'
     | '/release/'
     | '/security/'
+    | '/seo/'
     | '/automation/cases/$caseId'
     | '/automation/runs/$runId'
     | '/security/vulnerabilities/$findingId'
@@ -763,7 +802,6 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/seo'
     | '/ai-analysis'
     | '/auth'
     | '/fix-center'
@@ -825,10 +863,14 @@ export interface FileRouteTypes {
     | '/security/scans'
     | '/security/secrets'
     | '/security/web'
+    | '/seo/audits'
+    | '/seo/reports'
+    | '/seo/trends'
     | '/automation'
     | '/projects'
     | '/release'
     | '/security'
+    | '/seo'
     | '/automation/cases/$caseId'
     | '/automation/runs/$runId'
     | '/security/vulnerabilities/$findingId'
@@ -901,10 +943,14 @@ export interface FileRouteTypes {
     | '/security/scans'
     | '/security/secrets'
     | '/security/web'
+    | '/seo/audits'
+    | '/seo/reports'
+    | '/seo/trends'
     | '/automation/'
     | '/projects/'
     | '/release/'
     | '/security/'
+    | '/seo/'
     | '/automation/cases/$caseId'
     | '/automation/runs/$runId'
     | '/security/vulnerabilities/$findingId'
@@ -916,7 +962,7 @@ export interface RootRouteChildren {
   AutomationRouteRoute: typeof AutomationRouteRouteWithChildren
   ReleaseRouteRoute: typeof ReleaseRouteRouteWithChildren
   SecurityRouteRoute: typeof SecurityRouteRouteWithChildren
-  SeoRouteRoute: typeof SeoRouteRoute
+  SeoRouteRoute: typeof SeoRouteRouteWithChildren
   AiAnalysisRoute: typeof AiAnalysisRoute
   AuthRoute: typeof AuthRoute
   FixCenterRoute: typeof FixCenterRoute
@@ -1420,6 +1466,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SecurityWebRouteImport
       parentRoute: typeof SecurityRouteRoute
     }
+    '/seo/': {
+      id: '/seo/'
+      path: '/'
+      fullPath: '/seo/'
+      preLoaderRoute: typeof SeoIndexRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/audits': {
+      id: '/seo/audits'
+      path: '/audits'
+      fullPath: '/seo/audits'
+      preLoaderRoute: typeof SeoAuditsRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/reports': {
+      id: '/seo/reports'
+      path: '/reports'
+      fullPath: '/seo/reports'
+      preLoaderRoute: typeof SeoReportsRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
+    '/seo/trends': {
+      id: '/seo/trends'
+      path: '/trends'
+      fullPath: '/seo/trends'
+      preLoaderRoute: typeof SeoTrendsRouteImport
+      parentRoute: typeof SeoRouteRoute
+    }
     '/automation/cases/$caseId': {
       id: '/automation/cases/$caseId'
       path: '/$caseId'
@@ -1621,12 +1695,30 @@ const SecurityRouteRouteWithChildren = SecurityRouteRoute._addFileChildren(
   SecurityRouteRouteChildren,
 )
 
+interface SeoRouteRouteChildren {
+  SeoAuditsRoute: typeof SeoAuditsRoute
+  SeoReportsRoute: typeof SeoReportsRoute
+  SeoTrendsRoute: typeof SeoTrendsRoute
+  SeoIndexRoute: typeof SeoIndexRoute
+}
+
+const SeoRouteRouteChildren: SeoRouteRouteChildren = {
+  SeoAuditsRoute: SeoAuditsRoute,
+  SeoReportsRoute: SeoReportsRoute,
+  SeoTrendsRoute: SeoTrendsRoute,
+  SeoIndexRoute: SeoIndexRoute,
+}
+
+const SeoRouteRouteWithChildren = SeoRouteRoute._addFileChildren(
+  SeoRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AutomationRouteRoute: AutomationRouteRouteWithChildren,
   ReleaseRouteRoute: ReleaseRouteRouteWithChildren,
   SecurityRouteRoute: SecurityRouteRouteWithChildren,
-  SeoRouteRoute: SeoRouteRoute,
+  SeoRouteRoute: SeoRouteRouteWithChildren,
   AiAnalysisRoute: AiAnalysisRoute,
   AuthRoute: AuthRoute,
   FixCenterRoute: FixCenterRoute,

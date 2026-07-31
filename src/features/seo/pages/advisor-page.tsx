@@ -17,9 +17,9 @@ import {
   RecommendationPanel,
 } from "@/shared/components";
 import { ManagementLayout } from "@/shared/layouts";
-import { aiSeoAdvisorService, optimizationTaskService, seoIssueService } from "@/services/seo";
+import { aiSeoAdvisorService, optimizationTaskService } from "@/services/seo";
 import type { AdvisorKind, AdvisorSuggestion, AiExplanation } from "@/services/seo/types";
-import { advisorSuggestionsQuery, seoAuditPagesQuery, seoAuditsQuery } from "../queries";
+import { advisorSuggestionsQuery, seoAuditPagesQuery, seoAuditsQuery, seoIssuesQuery } from "../queries";
 
 const kindOptions: { value: AdvisorKind; label: string }[] = [
   { value: "title", label: "Title" },
@@ -103,10 +103,8 @@ export function AdvisorPage() {
 
   const createTask = useMutation({
     mutationFn: async (suggestion: AdvisorSuggestion) => {
-      const related = await queryClient.fetchQuery(
-        seoIssueService.list ? { queryKey: ["seo", "advisor-task-lookup", suggestion.url], queryFn: () => seoIssueService.list({ page: 1, pageSize: 1, search: suggestion.url }) } : ({} as never),
-      );
-      const issueId = related?.items?.[0]?.id;
+      const related = await queryClient.fetchQuery(seoIssuesQuery({ page: 1, pageSize: 1, search: suggestion.url }));
+      const issueId = related.items[0]?.id;
       if (!issueId) throw new Error("No related issue found to create a task from");
       return optimizationTaskService.createFromIssue(issueId, { title: suggestion.title, description: suggestion.rationale });
     },
