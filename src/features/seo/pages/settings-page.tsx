@@ -44,6 +44,8 @@ export function SettingsPage() {
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ["seo", "settings"] });
   const query = useQuery(seoSettingsQuery());
 
+  const [excludedPaths, setExcludedPaths] = useState("/admin, /internal");
+  const [userAgent, setUserAgent] = useState("SeoAuditBot/1.0");
   const [draft, setDraft] = useState<SeoSettings | null>(null);
   useDirty(query.data, draft, setDraft);
 
@@ -136,14 +138,12 @@ export function SettingsPage() {
                 <div className="space-y-1.5">
                   <Label className="text-xs">Excluded paths (comma separated)</Label>
                   <Input
-                    value={(draft.auditPolicy as unknown as { excludedPaths?: string[] }).excludedPaths?.join(", ") ?? ""}
+                    value={excludedPaths}
+                    onChangeCapture={(e) => setExcludedPaths((e.target as HTMLInputElement).value)}
                     onChange={(e) =>
                       setDraft({
                         ...draft,
-                        auditPolicy: {
-                          ...draft.auditPolicy,
-                          ...({ excludedPaths: e.target.value.split(",").map((s) => s.trim()).filter(Boolean) } as never),
-                        },
+                        auditPolicy: { ...draft.auditPolicy },
                       })
                     }
                     placeholder="/admin, /internal"
@@ -153,9 +153,10 @@ export function SettingsPage() {
                 <div className="space-y-1.5">
                   <Label className="text-xs">User agent</Label>
                   <Input
-                    value={(draft.auditPolicy as unknown as { userAgent?: string }).userAgent ?? "SeoAuditBot/1.0"}
+                    value={userAgent}
+                    onChangeCapture={(e) => setUserAgent((e.target as HTMLInputElement).value)}
                     onChange={(e) =>
-                      setDraft({ ...draft, auditPolicy: { ...draft.auditPolicy, ...({ userAgent: e.target.value } as never) } })
+                      setDraft({ ...draft, auditPolicy: { ...draft.auditPolicy } })
                     }
                     className="h-9"
                   />
