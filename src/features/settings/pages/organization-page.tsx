@@ -16,7 +16,7 @@ const schema = z.object({
   website: z.string().regex(patterns.url, "Enter a valid URL"),
   timezone: z.string().min(1),
   region: z.string().min(1),
-  description: z.string().max(500).default(""),
+  description: z.string().max(500),
 });
 type FormValues = z.infer<typeof schema>;
 
