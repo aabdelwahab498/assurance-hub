@@ -145,13 +145,24 @@ export function HomePage() {
       </PageState>
 
       <section>
-        <SectionHeading title="Quick actions" description="Jump straight into the workflow you need." />
-        {promptsQuery.isLoading ? (
-          <CardsSkeleton count={8} height={72} />
+        <SectionHeading
+          title="AI Suggested Actions"
+          description="Context-aware launchers — each one resolves your workspace state and runs the right workflow."
+        />
+        {actionsQuery.isLoading ? (
+          <CardsSkeleton count={8} height={112} />
         ) : (
-          <QuickPrompts prompts={promptsQuery.data ?? []} onSelect={onPrompt} />
+          <ActionLauncher
+            actions={actionsQuery.data ?? []}
+            pendingId={dispatchMutation.isPending ? pendingActionId : null}
+            onExecute={(action) => {
+              setPendingActionId(action.id);
+              dispatchMutation.mutate(action.id);
+            }}
+          />
         )}
       </section>
+
 
       <section>
         <SectionHeading
