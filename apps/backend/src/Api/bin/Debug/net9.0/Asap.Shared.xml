@@ -4,6 +4,15 @@
         <name>Asap.Shared</name>
     </assembly>
     <members>
+        <member name="T:Asap.Shared.Abstractions.ICurrentUser">
+            <summary>
+            The authenticated principal for the current execution scope.
+            Volume 2 exposes the contract only; identity issuance arrives in Volume 3.
+            </summary>
+        </member>
+        <member name="T:Asap.Shared.Abstractions.AsapClaimTypes">
+            <summary>Claim type names shared by the API, the AI platform and the workers.</summary>
+        </member>
         <member name="T:Asap.Shared.Abstractions.IClock">
             <summary>Deterministic, testable clock. Never call DateTime.UtcNow directly.</summary>
         </member>
@@ -48,6 +57,9 @@
         </member>
         <member name="T:Asap.Shared.Results.Result`1">
             <summary>Result carrying a value on success.</summary>
+        </member>
+        <member name="T:Asap.Shared.Results.ResultExtensions">
+            <summary>Functional helpers so call sites never branch on <c>IsSuccess</c> by hand.</summary>
         </member>
         <member name="T:Asap.Shared.Validation.IValidator`1">
             <summary>Validation abstraction. Keeps the Application layer free of any validation library.</summary>

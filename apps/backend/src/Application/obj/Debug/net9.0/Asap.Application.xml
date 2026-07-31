@@ -4,6 +4,33 @@
         <name>Asap.Application</name>
     </assembly>
     <members>
+        <member name="T:Asap.Application.Abstractions.ICommandDispatcher">
+            <summary>Single entry point the API uses to execute a command; hides handler resolution.</summary>
+        </member>
+        <member name="T:Asap.Application.Abstractions.IQueryDispatcher">
+            <summary>Single entry point the API uses to execute a query.</summary>
+        </member>
+        <member name="T:Asap.Application.Abstractions.IApplicationService">
+            <summary>Marker for coarse-grained application services that orchestrate several use cases.</summary>
+        </member>
+        <member name="T:Asap.Application.Abstractions.RequestHandlerDelegate`1">
+            <summary>Delegate representing the remainder of the request pipeline.</summary>
+        </member>
+        <member name="T:Asap.Application.Abstractions.IPipelineBehavior`2">
+            <summary>
+            Cross-cutting concern wrapped around every handler (validation, logging, timing, transactions).
+            Behaviours execute in registration order, outermost first.
+            </summary>
+        </member>
+        <member name="T:Asap.Application.Abstractions.IMapper`2">
+            <summary>
+            Explicit DTO mapping contract. Deliberately hand-written rather than convention-based so the
+            wire shape stays identical to packages/contracts and cannot drift silently.
+            </summary>
+        </member>
+        <member name="T:Asap.Application.Abstractions.IMapperResolver">
+            <summary>Resolves a registered mapper at runtime when the pair is only known generically.</summary>
+        </member>
         <member name="T:Asap.Application.Abstractions.ICommand">
             <summary>Write intent. Mirrors packages/contracts/common/messaging.ts Command.</summary>
         </member>
@@ -13,8 +40,48 @@
         <member name="T:Asap.Application.Abstractions.IUnitOfWork">
             <summary>Transaction boundary abstraction. Implemented in Infrastructure.</summary>
         </member>
+        <member name="T:Asap.Application.Behaviors.LoggingBehavior`2">
+            <summary>Emits a structured start/stop log with elapsed milliseconds for every dispatched request.</summary>
+        </member>
+        <member name="M:Asap.Application.Behaviors.LoggingBehavior`2.#ctor(Asap.Shared.Abstractions.IAppLogger{Asap.Application.Behaviors.LoggingBehavior{`0,`1}},Asap.Shared.Abstractions.ICorrelationContext)">
+            <summary>Emits a structured start/stop log with elapsed milliseconds for every dispatched request.</summary>
+        </member>
+        <member name="T:Asap.Application.Behaviors.ValidationBehavior`2">
+            <summary>
+            Runs every registered validator for the request before the handler executes and converts the
+            first failure into a <see cref="F:Asap.Shared.Results.ErrorCode.ValidationFailed"/> result. No business rules live here.
+            </summary>
+        </member>
+        <member name="M:Asap.Application.Behaviors.ValidationBehavior`2.#ctor(System.Collections.Generic.IEnumerable{Asap.Shared.Validation.IValidator{`0}})">
+            <summary>
+            Runs every registered validator for the request before the handler executes and converts the
+            first failure into a <see cref="F:Asap.Shared.Results.ErrorCode.ValidationFailed"/> result. No business rules live here.
+            </summary>
+        </member>
         <member name="T:Asap.Application.DependencyInjection">
-            <summary>Composition root for the Application layer. No business registrations in Volume 1.</summary>
+            <summary>
+            Composition root for the Application layer. Registers the CQRS runtime and the cross-cutting
+            behaviour pipeline. No command, query, handler or validator exists yet — modules register their
+            own in later volumes via <see cref="M:Asap.Application.DependencyInjection.AddApplication(Microsoft.Extensions.DependencyInjection.IServiceCollection)"/>'s open-generic behaviour registrations.
+            </summary>
+        </member>
+        <member name="T:Asap.Application.Dispatching.Dispatcher">
+            <summary>
+            Container-backed dispatcher. Resolves the single handler registered for a request and wraps it in
+            the configured behaviour pipeline. Contains no business knowledge.
+            </summary>
+        </member>
+        <member name="M:Asap.Application.Dispatching.Dispatcher.#ctor(System.IServiceProvider)">
+            <summary>
+            Container-backed dispatcher. Resolves the single handler registered for a request and wraps it in
+            the configured behaviour pipeline. Contains no business knowledge.
+            </summary>
+        </member>
+        <member name="T:Asap.Application.Dispatching.Unit">
+            <summary>Void response placeholder so command and query pipelines share one implementation.</summary>
+        </member>
+        <member name="T:Asap.Application.Validation.ValidationFailures">
+            <summary>Accumulates field-level failures and converts them into the canonical error contract.</summary>
         </member>
     </members>
 </doc>

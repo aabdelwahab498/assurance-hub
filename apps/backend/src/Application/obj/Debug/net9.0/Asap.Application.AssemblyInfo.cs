@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Asap.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+47ba0df657d8fae61268f2c7cb315c0b98343f2a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2b2f332fd29feb4923e58fd58440edfcb387d476")]
 [assembly: System.Reflection.AssemblyProductAttribute("Asap.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Asap.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

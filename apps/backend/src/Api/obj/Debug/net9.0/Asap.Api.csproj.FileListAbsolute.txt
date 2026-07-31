@@ -47,3 +47,11 @@
 /dev-server/apps/backend/src/Api/obj/Debug/net9.0/Asap.Api.pdb
 /dev-server/apps/backend/src/Api/obj/Debug/net9.0/Asap.Api.genruntimeconfig.cache
 /dev-server/apps/backend/src/Api/obj/Debug/net9.0/ref/Asap.Api.dll
+/dev-server/apps/backend/src/Api/bin/Debug/net9.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
+/dev-server/apps/backend/src/Api/bin/Debug/net9.0/Microsoft.IdentityModel.Abstractions.dll
+/dev-server/apps/backend/src/Api/bin/Debug/net9.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/dev-server/apps/backend/src/Api/bin/Debug/net9.0/Microsoft.IdentityModel.Logging.dll
+/dev-server/apps/backend/src/Api/bin/Debug/net9.0/Microsoft.IdentityModel.Protocols.dll
+/dev-server/apps/backend/src/Api/bin/Debug/net9.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+/dev-server/apps/backend/src/Api/bin/Debug/net9.0/Microsoft.IdentityModel.Tokens.dll
+/dev-server/apps/backend/src/Api/bin/Debug/net9.0/System.IdentityModel.Tokens.Jwt.dll

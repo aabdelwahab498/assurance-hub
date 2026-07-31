@@ -124,3 +124,11 @@
 /dev-server/apps/backend/tests/Architecture.Tests/obj/Debug/net9.0/Asap.Architecture.Tests.pdb
 /dev-server/apps/backend/tests/Architecture.Tests/obj/Debug/net9.0/Asap.Architecture.Tests.genruntimeconfig.cache
 /dev-server/apps/backend/tests/Architecture.Tests/obj/Debug/net9.0/ref/Asap.Architecture.Tests.dll
+/dev-server/apps/backend/tests/Architecture.Tests/bin/Debug/net9.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
+/dev-server/apps/backend/tests/Architecture.Tests/bin/Debug/net9.0/Microsoft.IdentityModel.Abstractions.dll
+/dev-server/apps/backend/tests/Architecture.Tests/bin/Debug/net9.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/dev-server/apps/backend/tests/Architecture.Tests/bin/Debug/net9.0/Microsoft.IdentityModel.Logging.dll
+/dev-server/apps/backend/tests/Architecture.Tests/bin/Debug/net9.0/Microsoft.IdentityModel.Protocols.dll
+/dev-server/apps/backend/tests/Architecture.Tests/bin/Debug/net9.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+/dev-server/apps/backend/tests/Architecture.Tests/bin/Debug/net9.0/Microsoft.IdentityModel.Tokens.dll
+/dev-server/apps/backend/tests/Architecture.Tests/bin/Debug/net9.0/System.IdentityModel.Tokens.Jwt.dll
