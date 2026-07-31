@@ -13,12 +13,7 @@ export const Route = createFileRoute("/ai-analysis")({
   }),
   component: () => (
     <AppShell>
-      <ModulePlaceholder
-        title="AI Analysis"
-        description="AI reasoning over findings: root cause, exploitability and business impact."
-        volume={4}
-        scope={["Root Cause", "Risk Analysis", "Business Impact", "Attack Scenario", "Fix Recommendation", "AI Confidence", "False Positive Probability", "Related Issues"]}
-      />
+      <AiAnalysisPage />
     </AppShell>
   ),
 });
