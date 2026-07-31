@@ -836,3 +836,43 @@ export const performanceTrend: TimeSeriesPoint[] = Array.from({ length: 90 }, (_
   cls: Number((0.19 - i * 0.0006 + Math.cos(i / 6) * 0.01).toFixed(3)),
   score: clamp(58 + i * 0.14 + Math.sin(i / 7) * 3),
 }));
+
+/* ------------------------------------------------- derived lookup tables */
+
+/** Schema types the platform detects, in coverage-report order. */
+export const schemaTypeList: SchemaTypeName[] = schemaTypes;
+
+/** Expected entity count per schema type across the crawled surface. */
+export const schemaExpected: Record<SchemaTypeName, number> = {
+  Organization: 1,
+  LocalBusiness: 2,
+  Product: 6,
+  Article: 8,
+  FAQPage: 4,
+  BreadcrumbList: 12,
+  Review: 5,
+  VideoObject: 3,
+  Event: 2,
+  JobPosting: 4,
+  Custom: 2,
+};
+
+/** Issue codes belonging to each technical-SEO check group. */
+export const technicalGroupCodes: Record<TechnicalCheckGroup, string[]> = (
+  Object.keys(technicalLabels) as TechnicalCheckGroup[]
+).reduce(
+  (acc, group) => {
+    acc[group] = issueTemplates.filter((t) => t.group === group).map((t) => t.code);
+    return acc;
+  },
+  {} as Record<TechnicalCheckGroup, string[]>,
+);
+
+/** Issue counts per SEO category, for the dashboard distribution chart. */
+export function seoCategoriesDistribution(source: SeoIssue[] = issues) {
+  const counts = new Map<SeoCategory, number>();
+  for (const issue of source) counts.set(issue.category, (counts.get(issue.category) ?? 0) + 1);
+  return [...counts.entries()]
+    .map(([category, count]) => ({ category, count }))
+    .sort((a, b) => b.count - a.count);
+}
