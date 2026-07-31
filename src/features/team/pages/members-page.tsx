@@ -232,10 +232,7 @@ export function MembersPage() {
                   variant="outline"
                   size="sm"
                   className="h-9 text-xs"
-                  onClick={() => {
-                    const name = window.prompt("Save current filters as…");
-                    if (name) table.saveCurrentFilter(name);
-                  }}
+                  onClick={() => setSaveViewOpen(true)}
                 >
                   Save view
                 </Button>
@@ -281,11 +278,7 @@ export function MembersPage() {
                   size="sm"
                   variant="outline"
                   className="h-7 text-xs text-critical hover:text-critical"
-                  onClick={() => {
-                    if (window.confirm(`Remove ${selected.length} member(s)? This cannot be undone.`)) {
-                      bulkRemove.mutate(selected);
-                    }
-                  }}
+                  onClick={() => setRemoveTarget(selected)}
                 >
                   <Trash2 className="size-3.5" /> Remove
                 </Button>

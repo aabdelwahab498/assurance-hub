@@ -220,9 +220,7 @@ export function InvitationsPage() {
                 variant="ghost"
                 className="size-7 text-critical hover:text-critical"
                 aria-label="Revoke invitation"
-                onClick={() => {
-                  if (window.confirm(`Revoke invitation for ${row.email}?`)) revoke.mutate(row.id);
-                }}
+                onClick={() => setRevokeTarget(row)}
               >
                 <Trash2 className="size-3.5" />
               </Button>

@@ -92,6 +92,7 @@ export function FindingsPage() {
   };
 
   const [selected, setSelected] = useState<string[]>([]);
+  const [assignOpen, setAssignOpen] = useState(false);
 
   const bulkUpdateStatus = (status: string) => {
     findingExplorerService
@@ -407,6 +408,16 @@ export function FindingsPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <PromptDialog
+        open={assignOpen}
+        onOpenChange={setAssignOpen}
+        title="Assign findings"
+        description={`${selected.length} finding(s) will be assigned to the owner you enter.`}
+        label="Owner"
+        placeholder="e.g. omar.fathy@northwind.io"
+        confirmLabel="Assign"
+        onSubmit={(v) => bulkAssign(v)}
+      />
     </ManagementLayout>
   );
 }
