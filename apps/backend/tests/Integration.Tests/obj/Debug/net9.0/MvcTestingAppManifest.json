@@ -1,0 +1,8 @@
+{
+  "Asap.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/dev-server\/apps\/backend\/src\/Api",
+  "Asap.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/dev-server\/apps\/backend\/src\/Application",
+  "Asap.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/dev-server\/apps\/backend\/src\/Domain",
+  "Asap.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/dev-server\/apps\/backend\/src\/Infrastructure",
+  "Asap.Modules, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/dev-server\/apps\/backend\/src\/Modules",
+  "Asap.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/dev-server\/apps\/backend\/src\/Shared"
+}

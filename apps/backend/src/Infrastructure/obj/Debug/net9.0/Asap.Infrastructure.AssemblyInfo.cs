@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Asap.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2b2f332fd29feb4923e58fd58440edfcb387d476")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+112bc9ac92f36b4b94334907d279c535611cb71c")]
 [assembly: System.Reflection.AssemblyProductAttribute("Asap.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Asap.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

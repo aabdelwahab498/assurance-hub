@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Asap.Shared.TestKit</name>
+    </assembly>
+    <members>
+        <member name="T:Asap.Shared.TestKit.FixedClock">
+            <summary>Deterministic clock for tests. Never returns wall-clock time.</summary>
+        </member>
+        <member name="M:Asap.Shared.TestKit.FixedClock.#ctor(System.DateTimeOffset)">
+            <summary>Deterministic clock for tests. Never returns wall-clock time.</summary>
+        </member>
+        <member name="T:Asap.Shared.TestKit.FakeCorrelationContext">
+            <summary>Correlation scope with a stable id so log assertions are reproducible.</summary>
+        </member>
+        <member name="M:Asap.Shared.TestKit.FakeCorrelationContext.#ctor(System.Nullable{System.Guid})">
+            <summary>Correlation scope with a stable id so log assertions are reproducible.</summary>
+        </member>
+        <member name="T:Asap.Shared.TestKit.FakeTenantContext">
+            <summary>Tenant scope for unit tests.</summary>
+        </member>
+        <member name="M:Asap.Shared.TestKit.FakeTenantContext.#ctor(System.Nullable{System.Guid},System.Nullable{System.Guid})">
+            <summary>Tenant scope for unit tests.</summary>
+        </member>
+        <member name="T:Asap.Shared.TestKit.FakePermissionContext">
+            <summary>Permission scope seeded with an explicit permission set.</summary>
+        </member>
+        <member name="M:Asap.Shared.TestKit.FakePermissionContext.#ctor(System.String[])">
+            <summary>Permission scope seeded with an explicit permission set.</summary>
+        </member>
+        <member name="T:Asap.Shared.TestKit.RecordingLogger`1">
+            <summary>Collects log calls so behaviour tests can assert on them.</summary>
+        </member>
+        <member name="T:Asap.Shared.TestKit.UnitTestBase">
+            <summary>
+            Base class for unit tests. Supplies deterministic ambient contexts so no test depends on
+            wall-clock time, a real tenant, or an authenticated principal.
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,7 @@
+/dev-server/apps/backend/tests/Integration.Tests/bin/Debug/net9.0/.msCoverageSourceRootsMapping_Asap.Integration.Tests
+/dev-server/apps/backend/tests/Integration.Tests/obj/Debug/net9.0/Asap.Integration.Tests.csproj.AssemblyReference.cache
+/dev-server/apps/backend/tests/Integration.Tests/obj/Debug/net9.0/MvcTestingAppManifest.json
+/dev-server/apps/backend/tests/Integration.Tests/obj/Debug/net9.0/Asap.Integration.Tests.GeneratedMSBuildEditorConfig.editorconfig
+/dev-server/apps/backend/tests/Integration.Tests/obj/Debug/net9.0/Asap.Integration.Tests.AssemblyInfoInputs.cache
+/dev-server/apps/backend/tests/Integration.Tests/obj/Debug/net9.0/Asap.Integration.Tests.AssemblyInfo.cs
+/dev-server/apps/backend/tests/Integration.Tests/obj/Debug/net9.0/Asap.Integration.Tests.csproj.CoreCompileInputs.cache
