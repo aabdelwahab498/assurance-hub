@@ -84,3 +84,30 @@ export interface MetricCardModel {
   trend?: TrendDirection;
   intent?: "default" | "success" | "warning" | "danger";
 }
+
+/** Immutable audit-trail record emitted for every privileged platform action. */
+export interface AuditLog {
+  id: ID;
+  actorId: ID;
+  actorName: string;
+  action: string;
+  entityType: string;
+  entityId?: ID;
+  ipAddress?: string;
+  userAgent?: string;
+  outcome: "success" | "failure";
+  metadata?: Record<string, unknown>;
+  createdAt: ISODateString;
+}
+
+/** Third-party system connected to the workspace (SCM, CI, tracker, messaging…). */
+export interface Integration extends AuditableEntity {
+  name: string;
+  provider: string;
+  category: IntegrationCategory;
+  connected: boolean;
+  accountLabel?: string;
+  scopes: string[];
+  lastSyncAt?: ISODateString;
+  health: "healthy" | "degraded" | "error";
+}
