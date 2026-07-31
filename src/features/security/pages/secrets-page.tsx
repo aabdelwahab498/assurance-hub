@@ -36,7 +36,7 @@ export function SecretsPage() {
   // TODO(api): replace with POST /api/security/secrets/{id}/{revoke|rotate|false-positive}
   // once the ASP.NET Core endpoints exist — optimistic update against the secrets cache today.
   const applyAction = async (action: "revoke" | "rotate" | "false-positive", label: string) => {
-    const status = action === "false-positive" ? "ignored" : "resolved";
+    const status: SecretFinding["status"] = action === "false-positive" ? "ignored" : "resolved";
     queryClient.setQueryData(secretsQuery(params).queryKey, (old: unknown) => {
       const data = old as { items: SecretFinding[]; total: number; page: number; pageSize: number } | undefined;
       if (!data) return data;
