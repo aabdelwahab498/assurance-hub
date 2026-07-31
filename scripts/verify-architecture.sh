@@ -11,9 +11,14 @@ for d in apps/backend apps/ai-platform apps/workers packages/contracts packages/
   [ -d "$root/$d" ]; check $? "structure: $d"
 done
 
-# No business logic may exist in the backend bootstrap.
-! grep -rlE --include='*.cs' "class .*Controller|MapGet\(\"/api|DbContext|IRepository" "$root/apps/backend/src" >/dev/null 2>&1
-check $? "backend: no controllers, endpoints, repositories or DbContext"
+# No business logic may exist in the backend bootstrap. The infrastructure runtime owns exactly one
+# DbContext (PlatformDbContext) and it must declare no DbSet, i.e. no entity may exist yet.
+! grep -rlE --include='*.cs' "class .*Controller|MapGet\(\"/api|IRepository" "$root/apps/backend/src" >/dev/null 2>&1
+check $? "backend: no controllers, business endpoints or repositories"
+[ "$(grep -rlE --include='*.cs' ": DbContext" "$root/apps/backend/src" | wc -l)" -eq 1 ]
+check $? "backend: exactly one DbContext (the platform runtime context)"
+! grep -rE --include='*.cs' "DbSet<" "$root/apps/backend/src" >/dev/null 2>&1
+check $? "backend: no entities mapped (no DbSet declared)"
 
 # Clean Architecture dependency rule.
 ! grep -q "Asap.Infrastructure" "$root/apps/backend/src/Application/Asap.Application.csproj"
@@ -22,6 +27,14 @@ check $? "layers: Application does not reference Infrastructure"
 check $? "layers: Domain does not reference Application"
 ! grep -qE "ProjectReference" "$root/apps/backend/src/Shared/Asap.Shared.csproj"
 check $? "layers: Shared has no internal references"
+
+# Infrastructure runtime foundation (Volume 2.2).
+for f in infrastructure/compose/docker-compose.yml infrastructure/compose/docker-compose.prod.yml \
+         .github/workflows/backend.yml .github/workflows/python.yml; do
+  [ -f "$root/$f" ]; check $? "infrastructure: $f"
+done
+! grep -qiE "password: *[a-z0-9]" "$root/infrastructure/compose/docker-compose.prod.yml"
+check $? "infrastructure: production profile hardcodes no credential"
 
 python3 -c "import ast,sys,pathlib; [ast.parse(p.read_text()) for p in pathlib.Path('$root/apps/ai-platform/app').rglob('*.py')]"
 check $? "ai-platform: python sources parse"
