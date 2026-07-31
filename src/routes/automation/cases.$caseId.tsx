@@ -1,21 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { CaseDetailPage } from "@/features/automation/pages/case-detail-page";
 
 export const Route = createFileRoute("/automation/cases/$caseId")({
   head: () => ({
     meta: [
-      { title: "Test Case Builder — AI Software Assurance Platform" },
-      { name: "description", content: "Step-by-step test authoring with drag & drop, assertions, data binding and preview." },
-      { property: "og:title", content: "Test Case Builder — AI Software Assurance Platform" },
-      { property: "og:description", content: "Step-by-step test authoring with drag & drop, assertions, data binding and preview." },
+      { title: "Test Case Workspace — AI Software Assurance Platform" },
+      { name: "description", content: "Step-by-step test authoring with assertions, history, artifacts and comments." },
+      { property: "og:title", content: "Test Case Workspace — AI Software Assurance Platform" },
+      { property: "og:description", content: "Step-by-step test authoring with assertions, history, artifacts and comments." },
     ],
   }),
-  component: () => (
-    <ModulePlaceholder
-      title="Test Case Builder"
-      description="Step-by-step test authoring with drag & drop, assertions, data binding and preview."
-      volume={2}
-      scope={["Step Builder", "Assertions", "Data Binding", "Selectors", "Preview Runner"]}
-    />
-  ),
+  component: CaseDetailRoute,
 });
+
+function CaseDetailRoute() {
+  const { caseId } = Route.useParams();
+  return <CaseDetailPage caseId={caseId} />;
+}
