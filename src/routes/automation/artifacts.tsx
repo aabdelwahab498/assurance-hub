@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { ArtifactsPage } from "@/features/automation/pages/artifacts-page";
 
 export const Route = createFileRoute("/automation/artifacts")({
   head: () => ({
@@ -10,12 +10,5 @@ export const Route = createFileRoute("/automation/artifacts")({
       { property: "og:description", content: "Screenshots, videos, traces, HAR files and reports storage." },
     ],
   }),
-  component: () => (
-    <ModulePlaceholder
-      title="Artifacts"
-      description="Screenshots, videos, traces, HAR files and reports storage."
-      volume={2}
-      scope={["Screenshots", "Videos", "Traces", "HAR", "Retention"]}
-    />
-  ),
+  component: ArtifactsPage,
 });
