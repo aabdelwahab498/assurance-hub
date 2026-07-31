@@ -13,7 +13,7 @@ import type { RemediationHistoryEntry } from "@/services/remediation/types";
 
 const outcomeTone: Record<RemediationHistoryEntry["outcome"], TokenTone> = {
   success: "success",
-  reverted: "warning",
+  reverted: "medium",
   rejected: "critical",
 };
 
