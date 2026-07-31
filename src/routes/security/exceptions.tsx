@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { ExceptionsPage } from "@/features/security/pages/exceptions-page";
 
 export const Route = createFileRoute("/security/exceptions")({
   head: () => ({
@@ -10,7 +10,5 @@ export const Route = createFileRoute("/security/exceptions")({
       { property: "og:description", content: "Exceptions security operations workspace." },
     ],
   }),
-  component: () => (
-    <ModulePlaceholder title="Exceptions" description="Exceptions security operations workspace." volume={3} scope={["Exceptions"]} />
-  ),
+  component: ExceptionsPage,
 });

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { AuthorizationSecurityPage } from "@/features/security/pages/authorization-security-page";
 
 export const Route = createFileRoute("/security/authorization")({
   head: () => ({
@@ -10,7 +10,5 @@ export const Route = createFileRoute("/security/authorization")({
       { property: "og:description", content: "Authorization security operations workspace." },
     ],
   }),
-  component: () => (
-    <ModulePlaceholder title="Authorization" description="Authorization security operations workspace." volume={3} scope={["Authorization"]} />
-  ),
+  component: AuthorizationSecurityPage,
 });

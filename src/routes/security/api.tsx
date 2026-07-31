@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { ApiSecurityPage } from "@/features/security/pages/api-security-page";
 
 export const Route = createFileRoute("/security/api")({
   head: () => ({
@@ -10,7 +10,5 @@ export const Route = createFileRoute("/security/api")({
       { property: "og:description", content: "Api security operations workspace." },
     ],
   }),
-  component: () => (
-    <ModulePlaceholder title="Api" description="Api security operations workspace." volume={3} scope={["Api"]} />
-  ),
+  component: ApiSecurityPage,
 });
