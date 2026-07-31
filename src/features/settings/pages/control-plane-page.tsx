@@ -201,10 +201,10 @@ export function ControlPlanePage() {
           {subscription.data && (
             <div className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-4">
-                <MetricCard metric={{ label: "Plan tier", value: 0, unit: "count" }} footer={<span className="text-sm font-semibold text-foreground">{titleCase(subscription.data.tier)}</span>} />
-                <MetricCard metric={{ label: "Status", value: 0, unit: "count" }} footer={<ToneBadge tone={subscription.data.status === "active" ? "success" : "medium"}>{titleCase(subscription.data.status)}</ToneBadge>} />
-                <MetricCard metric={{ label: "Seats used", value: subscription.data.seatsUsed, unit: "count" }} footer={<span className="text-xs text-muted-foreground">of {subscription.data.seats} seats</span>} />
-                <MetricCard metric={{ label: "Renews", value: 0, unit: "count" }} footer={<span className="text-sm text-foreground">{formatDate(subscription.data.renewsAt)}</span>} />
+                <MetricCard metric={{ id: "plan-tier", label: "Plan tier", value: 0, unit: "count" }} footer={<span className="text-sm font-semibold text-foreground">{titleCase(subscription.data.tier)}</span>} />
+                <MetricCard metric={{ id: "plan-status", label: "Status", value: 0, unit: "count" }} footer={<ToneBadge tone={subscription.data.status === "active" ? "success" : "medium"}>{titleCase(subscription.data.status)}</ToneBadge>} />
+                <MetricCard metric={{ id: "plan-seats", label: "Seats used", value: subscription.data.seatsUsed, unit: "count" }} footer={<span className="text-xs text-muted-foreground">of {subscription.data.seats} seats</span>} />
+                <MetricCard metric={{ id: "plan-renews", label: "Renews", value: 0, unit: "count" }} footer={<span className="text-sm text-foreground">{formatDate(subscription.data.renewsAt)}</span>} />
               </div>
               <div className="panel flex flex-wrap items-end gap-4 p-4">
                 <div className="space-y-1.5">

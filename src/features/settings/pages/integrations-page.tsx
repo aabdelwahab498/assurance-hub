@@ -15,7 +15,7 @@ import { Permission } from "@/shared/enums";
 import { titleCase, relativeTime } from "@/shared/utils/format";
 import type { TokenTone } from "@/shared/utils/mappings";
 import { integrationSettingsService } from "@/services/platform-settings";
-import type { Integration } from "@/services/platform-settings";
+import type { Integration } from "@/shared/types";
 import { integrationsQuery } from "../queries";
 
 const healthTone: Record<Integration["health"], TokenTone> = {
