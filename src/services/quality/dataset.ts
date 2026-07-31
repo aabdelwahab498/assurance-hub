@@ -75,7 +75,12 @@ const ruleCatalog: { rule: string; type: QualityRuleType; message: string }[] = 
 
 export const issues: QualityIssue[] = Array.from({ length: 164 }, (_, i) => {
   const catalog = ruleCatalog[i % ruleCatalog.length];
-  const severity = catalog.type === "vulnerability" ? pick(["critical", "high"]) : catalog.type === "bug" ? pick(["high", "medium"]) : pick(severities);
+  const severity: Severity =
+    catalog.type === "vulnerability"
+      ? pick<Severity>(["critical", "high"])
+      : catalog.type === "bug"
+        ? pick<Severity>(["high", "medium"])
+        : pick(severities);
   return {
     id: `qi-${String(i + 1).padStart(4, "0")}`,
     rule: catalog.rule,
