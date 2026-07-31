@@ -1,17 +1,23 @@
 using Asap.Infrastructure.Authentication;
+using Asap.Infrastructure.Caching;
 using Asap.Infrastructure.Configuration;
 using Asap.Infrastructure.Logging;
+using Asap.Infrastructure.Messaging;
+using Asap.Infrastructure.Observability;
+using Asap.Infrastructure.Persistence;
 using Asap.Infrastructure.Time;
 using Asap.Shared.Abstractions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace Asap.Infrastructure;
 
 /// <summary>
-/// Composition root for adapters. Volume 2 wires only runtime primitives: clock, logging,
-/// configuration, claims-based contexts and the authentication scheme.
-/// Database, cache, broker, storage and search adapters arrive in Volume 2.2.
+/// Composition root for adapters. Volume 2.1 wired the runtime primitives (clock, logging,
+/// configuration, claims contexts, authentication). Volume 2.2 adds the infrastructure runtime:
+/// PostgreSQL, cache, message broker, telemetry and their readiness probes.
+/// No entity, repository or business adapter exists.
 /// </summary>
 public static class DependencyInjection
 {
@@ -30,7 +36,16 @@ public static class DependencyInjection
         services.AddScoped<IPermissionContext>(sp => sp.GetRequiredService<ClaimsContext>());
 
         services.AddPlatformAuthentication(configuration);
-        services.AddHealthChecks();
+
+        services.AddHealthChecks().AddCheck(
+            "application",
+            () => HealthCheckResult.Healthy("host running"),
+            tags: ["ready", "live"]);
+
+        services.AddPlatformPersistence(configuration);
+        services.AddPlatformCaching(configuration);
+        services.AddPlatformMessaging(configuration);
+        services.AddPlatformObservability(configuration);
 
         return services;
     }
