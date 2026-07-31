@@ -1,0 +1,25 @@
+[project]
+name = "asap-ai-platform"
+version = "1.0.0"
+description = "AI orchestration platform for the AI Software Assurance Platform (architecture bootstrap)."
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+]
+
+[dependency-groups]
+dev = ["ruff>=0.7", "pytest>=8.3"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
