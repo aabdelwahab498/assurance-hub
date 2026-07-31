@@ -19,6 +19,8 @@ import {
   PropertyPanel,
   ToneBadge,
 } from "@/shared/components";
+import { ActionButton } from "@/shared/components";
+import { Permission } from "@/shared/enums";
 import { ManagementLayout } from "@/shared/layouts";
 import { useEntityTable } from "@/shared/hooks";
 import { relativeTime, titleCase } from "@/shared/utils/format";
