@@ -2,6 +2,7 @@
   <PropertyGroup>
     <RootNamespace>Asap.Shared.TestKit</RootNamespace>
     <IsPackable>false</IsPackable>
+    <IsTestProject>false</IsTestProject>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="xunit" Version="2.9.2" />

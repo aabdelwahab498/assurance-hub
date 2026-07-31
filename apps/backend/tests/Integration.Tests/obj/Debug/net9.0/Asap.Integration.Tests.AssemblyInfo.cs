@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Asap.Integration.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bff88d83912296dcc82fe27b391f8d9c14e6da39")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f67e9a687e8ada71aeafbfe31eaee127a5842b48")]
 [assembly: System.Reflection.AssemblyProductAttribute("Asap.Integration.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Asap.Integration.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
