@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { ArrowRight, LayoutDashboard, ShieldHalf } from "lucide-react";
@@ -8,30 +8,31 @@ import { PageState } from "@/shared/components";
 import { useLocalStorage } from "@/shared/hooks";
 import { usePlatformOptional } from "@/shared/contexts";
 import { UserRole } from "@/shared/enums";
-import { homeService, type HomePersona, type QuickPrompt, type RecentWorkItem } from "@/services/home";
+import { actionDispatcherService, homeService, type HomePersona, type RecentWorkItem } from "@/services/home";
 import {
   homeContextQuery,
   learningQuery,
   missionCardsQuery,
   missionQuery,
   productHealthQuery,
-  quickPromptsQuery,
   recentWorkQuery,
   recommendationsQuery,
+  suggestedActionsQuery,
 } from "./queries";
 import { HomeHero } from "./components/hero";
 import { MissionControl } from "./components/mission-control";
+import { ActionLauncher } from "./components/action-launcher";
 import {
   CardsSkeleton,
   CopilotPanel,
   HealthSnapshot,
   LearningCards,
   MissionCards,
-  QuickPrompts,
   RecentWork,
   Recommendations,
   SectionHeading,
 } from "./components/sections";
+
 
 const VISITS_KEY = "asap.home.visits";
 
