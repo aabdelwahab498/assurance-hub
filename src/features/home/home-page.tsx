@@ -105,11 +105,21 @@ export function HomePage() {
     onError: () => toast.error("Could not update the pinned state."),
   });
 
-  const onPrompt = (prompt: QuickPrompt) => {
-    if (prompt.comingSoon) {
-      toast.info(`${prompt.label} arrives with the next connector release.`);
-    }
-  };
+  const dispatchMutation = useMutation({
+    mutationFn: (actionId: string) => actionDispatcherService.dispatch(actionId),
+    onSuccess: (outcome) => {
+      const toneToast = outcome.mode === "wizard" ? toast.info : toast.success;
+      toneToast(outcome.title, { description: outcome.message });
+      client.invalidateQueries({ queryKey: ["home", "actions"] });
+      navigate({
+        to: outcome.target.href,
+        search: outcome.target.search,
+      } as never);
+    },
+    onError: (error: Error) => toast.error(error.message),
+    onSettled: () => setPendingActionId(null),
+  });
+
 
   if (missionId && mission.data) {
     return (
