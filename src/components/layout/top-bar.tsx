@@ -15,17 +15,17 @@ import { useUiStore } from "@/stores/ui-store";
 import { useTheme } from "@/hooks/use-theme";
 import { navItems } from "./nav-items";
 import { cn } from "@/lib/utils";
-
-const notifications = [
-  { id: "n1", title: "Critical vulnerability detected", detail: "Vault IdP · CVE-2026-41821" },
-  { id: "n2", title: "Regression suite completed", detail: "Nimbus Console · 412 passed, 6 failed" },
-  { id: "n3", title: "Pipeline failing", detail: "Vault IdP · Azure Pipelines" },
-];
+import { useJobs, useNotifications } from "@/shared/hooks";
+import { JOB_PHASE_LABEL } from "@/services/core/jobs";
+import { Progress } from "@/components/ui/progress";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export function TopBar() {
   const setCommandOpen = useUiStore((s) => s.setCommandOpen);
   const { theme, toggleTheme } = useTheme();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { items: notifications, unreadCount, markAllRead, isLoading } = useNotifications();
+  const { active: activeJobs } = useJobs();
   const current = navItems.find((n) => (n.to === "/" ? pathname === "/" : pathname.startsWith(n.to)));
 
   return (
@@ -71,20 +71,70 @@ export function TopBar() {
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" className="relative">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="relative"
+            aria-label={`Notifications${unreadCount ? `, ${unreadCount} unread` : ""}`}
+          >
             <Bell className="size-4" />
-            <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-critical" />
+            {unreadCount > 0 && (
+              <span className="absolute right-1 top-1 min-w-4 rounded-full bg-critical px-1 font-mono text-[9px] leading-4 text-white">
+                {unreadCount > 9 ? "9+" : unreadCount}
+              </span>
+            )}
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-80">
-          <DropdownMenuLabel>Notification center</DropdownMenuLabel>
+        <DropdownMenuContent align="end" className="w-96">
+          <DropdownMenuLabel className="flex items-center justify-between">
+            <span>Notification center</span>
+            {unreadCount > 0 && (
+              <button
+                onClick={() => void markAllRead()}
+                className="text-xs font-normal text-muted-foreground hover:text-foreground"
+              >
+                Mark all read
+              </button>
+            )}
+          </DropdownMenuLabel>
           <DropdownMenuSeparator />
-          {notifications.map((n) => (
-            <DropdownMenuItem key={n.id} className="flex-col items-start gap-0.5 py-2">
-              <span className="text-sm font-medium">{n.title}</span>
-              <span className="text-xs text-muted-foreground">{n.detail}</span>
-            </DropdownMenuItem>
-          ))}
+          {activeJobs.length > 0 && (
+            <>
+              <div className="space-y-2 px-2 py-2">
+                {activeJobs.slice(0, 3).map((job) => (
+                  <div key={job.id} className="space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="truncate text-xs font-medium">{job.label}</span>
+                      <span className="font-mono text-[10px] text-muted-foreground">
+                        {JOB_PHASE_LABEL[job.phase]}
+                      </span>
+                    </div>
+                    <Progress value={job.progress} className="h-1" />
+                  </div>
+                ))}
+              </div>
+              <DropdownMenuSeparator />
+            </>
+          )}
+          <ScrollArea className="max-h-80">
+            {isLoading && notifications.length === 0 ? (
+              <p className="px-2 py-6 text-center text-xs text-muted-foreground">Loading activity…</p>
+            ) : notifications.length === 0 ? (
+              <p className="px-2 py-6 text-center text-xs text-muted-foreground">You are all caught up.</p>
+            ) : (
+              notifications.slice(0, 20).map((n) => (
+                <DropdownMenuItem key={n.id} className="flex-col items-start gap-0.5 py-2">
+                  <span className="flex w-full items-center gap-2">
+                    {!n.read && <span className="size-1.5 shrink-0 rounded-full bg-primary" />}
+                    <span className="truncate text-sm font-medium">{n.title}</span>
+                  </span>
+                  {n.body && (
+                    <span className="line-clamp-2 text-xs text-muted-foreground">{n.body}</span>
+                  )}
+                </DropdownMenuItem>
+              ))
+            )}
+          </ScrollArea>
         </DropdownMenuContent>
       </DropdownMenu>
 
