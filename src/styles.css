@@ -230,3 +230,25 @@
   background-size: 44px 44px;
   opacity: 0.35;
 }
+
+@utility home-aurora {
+  position: absolute;
+  inset: -40% -20% auto -20%;
+  height: 140%;
+  pointer-events: none;
+  background:
+    radial-gradient(45% 45% at 20% 30%, color-mix(in oklab, var(--color-primary) 22%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 80% 20%, color-mix(in oklab, var(--color-info) 18%, transparent), transparent 70%),
+    radial-gradient(35% 35% at 55% 80%, color-mix(in oklab, var(--color-success) 14%, transparent), transparent 70%);
+  filter: blur(28px);
+  animation: home-aurora-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes home-aurora-drift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(3%, 2%, 0) scale(1.08);
+  }
+}

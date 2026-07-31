@@ -27,7 +27,7 @@ export function HomeHero({
   return (
     <section className="panel relative overflow-hidden px-5 py-12 text-center sm:px-10 sm:py-16">
       <div aria-hidden className="home-aurora" />
-      <div aria-hidden className="grid-bg absolute inset-0 opacity-[0.35]" />
+      <div aria-hidden className="grid-backdrop absolute inset-0 opacity-[0.35]" />
       <div className="relative mx-auto max-w-3xl">
         <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground backdrop-blur">
           <Radar className="size-3 text-primary" /> AI Software Assurance Copilot
