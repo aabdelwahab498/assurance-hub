@@ -18,6 +18,7 @@ import { Route as QualityRouteImport } from './routes/quality'
 import { Route as ReleaseRouteRouteImport } from './routes/release/route'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as SecurityRouteRouteImport } from './routes/security/route'
+import { Route as SeoRouteRouteImport } from './routes/seo/route'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as AutomationIndexRouteImport } from './routes/automation/index'
@@ -126,6 +127,11 @@ const ReportsRoute = ReportsRouteImport.update({
 const SecurityRouteRoute = SecurityRouteRouteImport.update({
   id: '/security',
   path: '/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeoRouteRoute = SeoRouteRouteImport.update({
+  id: '/seo',
+  path: '/seo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoute = SettingsRouteImport.update({
@@ -456,6 +462,7 @@ export interface FileRoutesByFullPath {
   '/automation': typeof AutomationRouteRouteWithChildren
   '/release': typeof ReleaseRouteRouteWithChildren
   '/security': typeof SecurityRouteRouteWithChildren
+  '/seo': typeof SeoRouteRoute
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
   '/fix-center': typeof FixCenterRoute
@@ -528,6 +535,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/seo': typeof SeoRouteRoute
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
   '/fix-center': typeof FixCenterRoute
@@ -604,6 +612,7 @@ export interface FileRoutesById {
   '/automation': typeof AutomationRouteRouteWithChildren
   '/release': typeof ReleaseRouteRouteWithChildren
   '/security': typeof SecurityRouteRouteWithChildren
+  '/seo': typeof SeoRouteRoute
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
   '/fix-center': typeof FixCenterRoute
@@ -681,6 +690,7 @@ export interface FileRouteTypes {
     | '/automation'
     | '/release'
     | '/security'
+    | '/seo'
     | '/ai-analysis'
     | '/auth'
     | '/fix-center'
@@ -753,6 +763,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/seo'
     | '/ai-analysis'
     | '/auth'
     | '/fix-center'
@@ -828,6 +839,7 @@ export interface FileRouteTypes {
     | '/automation'
     | '/release'
     | '/security'
+    | '/seo'
     | '/ai-analysis'
     | '/auth'
     | '/fix-center'
@@ -904,6 +916,7 @@ export interface RootRouteChildren {
   AutomationRouteRoute: typeof AutomationRouteRouteWithChildren
   ReleaseRouteRoute: typeof ReleaseRouteRouteWithChildren
   SecurityRouteRoute: typeof SecurityRouteRouteWithChildren
+  SeoRouteRoute: typeof SeoRouteRoute
   AiAnalysisRoute: typeof AiAnalysisRoute
   AuthRoute: typeof AuthRoute
   FixCenterRoute: typeof FixCenterRoute
@@ -978,6 +991,13 @@ declare module '@tanstack/react-router' {
       path: '/security'
       fullPath: '/security'
       preLoaderRoute: typeof SecurityRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seo': {
+      id: '/seo'
+      path: '/seo'
+      fullPath: '/seo'
+      preLoaderRoute: typeof SeoRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -1606,6 +1626,7 @@ const rootRouteChildren: RootRouteChildren = {
   AutomationRouteRoute: AutomationRouteRouteWithChildren,
   ReleaseRouteRoute: ReleaseRouteRouteWithChildren,
   SecurityRouteRoute: SecurityRouteRouteWithChildren,
+  SeoRouteRoute: SeoRouteRoute,
   AiAnalysisRoute: AiAnalysisRoute,
   AuthRoute: AuthRoute,
   FixCenterRoute: FixCenterRoute,
