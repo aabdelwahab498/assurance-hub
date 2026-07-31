@@ -6,6 +6,10 @@
     <ProjectReference Include="..\Application\Asap.Application.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Infrastructure adapters are internal; the unit suite verifies their behavioural contract. -->
+    <InternalsVisibleTo Include="Asap.Unit.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>

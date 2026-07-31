@@ -4,5 +4,14 @@
         <name>Asap.Unit.Tests</name>
     </assembly>
     <members>
+        <member name="T:Asap.Unit.Tests.CacheServiceTests">
+            <summary>Behavioural contract every <see cref="T:Asap.Shared.Abstractions.ICacheService"/> adapter must satisfy.</summary>
+        </member>
+        <member name="T:Asap.Unit.Tests.CacheServiceTests.JsonPayloadSerializerProbe">
+            <summary>The production serializer is internal to Infrastructure; this mirrors its contract.</summary>
+        </member>
+        <member name="T:Asap.Unit.Tests.RetryPolicyTests">
+            <summary>The retry policy is a pure value type, so its backoff curve is verified exactly.</summary>
+        </member>
     </members>
 </doc>
