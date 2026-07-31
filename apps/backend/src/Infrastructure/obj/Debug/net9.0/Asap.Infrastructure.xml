@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Asap.Infrastructure</name>
+    </assembly>
+    <members>
+        <member name="T:Asap.Infrastructure.DependencyInjection">
+            <summary>
+            Composition root for adapters. Volume 1 registers only side-effect-free primitives.
+            Database, cache, broker, storage and search adapters are intentionally NOT wired yet.
+            </summary>
+        </member>
+    </members>
+</doc>

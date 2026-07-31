@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Asap.Application</name>
+    </assembly>
+    <members>
+        <member name="T:Asap.Application.Abstractions.ICommand">
+            <summary>Write intent. Mirrors packages/contracts/common/messaging.ts Command.</summary>
+        </member>
+        <member name="T:Asap.Application.Abstractions.IQuery`1">
+            <summary>Read intent. Mirrors packages/contracts/common/messaging.ts Query.</summary>
+        </member>
+        <member name="T:Asap.Application.Abstractions.IUnitOfWork">
+            <summary>Transaction boundary abstraction. Implemented in Infrastructure.</summary>
+        </member>
+        <member name="T:Asap.Application.DependencyInjection">
+            <summary>Composition root for the Application layer. No business registrations in Volume 1.</summary>
+        </member>
+    </members>
+</doc>

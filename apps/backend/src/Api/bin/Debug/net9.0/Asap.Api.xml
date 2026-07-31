@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Asap.Api</name>
+    </assembly>
+    <members>
+        <member name="T:Asap.Api.Configuration.ApiFoundation">
+            <summary>
+            Wires only cross-cutting platform concerns: OpenAPI, problem details, correlation,
+            health probes and logging. Module endpoints are registered in later volumes.
+            </summary>
+        </member>
+        <member name="M:Asap.Api.Configuration.ApiFoundation.MapPlatformEndpoints(Microsoft.AspNetCore.Builder.WebApplication)">
+            <summary>Infrastructure probes and the OpenAPI document. Not business endpoints.</summary>
+        </member>
+        <member name="T:Asap.Api.Configuration.CorrelationIdMiddleware">
+            <summary>Reads or mints the correlation id and echoes it back on every response.</summary>
+        </member>
+        <member name="M:Asap.Api.Configuration.CorrelationIdMiddleware.#ctor(Microsoft.AspNetCore.Http.RequestDelegate)">
+            <summary>Reads or mints the correlation id and echoes it back on every response.</summary>
+        </member>
+        <member name="T:Asap.Api.Configuration.HttpCorrelationContext">
+            <summary>HttpContext-backed implementation of the ambient correlation scope.</summary>
+        </member>
+        <member name="M:Asap.Api.Configuration.HttpCorrelationContext.#ctor(Microsoft.AspNetCore.Http.IHttpContextAccessor)">
+            <summary>HttpContext-backed implementation of the ambient correlation scope.</summary>
+        </member>
+        <member name="T:Program">
+            <summary>Exposed for integration/architecture tests.</summary>
+        </member>
+    </members>
+</doc>

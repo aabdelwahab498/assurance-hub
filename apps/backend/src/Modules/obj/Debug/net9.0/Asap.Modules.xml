@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Asap.Modules</name>
+    </assembly>
+    <members>
+        <member name="T:Asap.Modules.ModuleRegistry">
+            <summary>
+            Declares the bounded contexts of the modular monolith. Folders only in Volume 1:
+            each module owns Application/, Domain/, Infrastructure/ and Contracts/ subfolders and is
+            extractable into its own assembly (and later service) without moving code across layers.
+            </summary>
+        </member>
+    </members>
+</doc>
