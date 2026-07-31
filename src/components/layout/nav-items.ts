@@ -4,6 +4,7 @@ import {
   FlaskConical,
   Gauge,
   LayoutDashboard,
+  Rocket,
   Settings,
   ShieldCheck,
   FileBarChart,

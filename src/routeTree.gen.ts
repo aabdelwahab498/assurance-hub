@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AutomationRouteRouteImport } from './routes/automation/route'
 import { Route as FixCenterRouteImport } from './routes/fix-center'
 import { Route as QualityRouteImport } from './routes/quality'
+import { Route as ReleaseRouteRouteImport } from './routes/release/route'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as SecurityRouteRouteImport } from './routes/security/route'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -36,6 +37,27 @@ import { Route as AutomationSuggestionsRouteImport } from './routes/automation/s
 import { Route as AutomationSuitesRouteImport } from './routes/automation/suites'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
 import { Route as ProjectsProjectIdRouteImport } from './routes/projects/$projectId'
+import { Route as ReleaseIndexRouteImport } from './routes/release/index'
+import { Route as ReleaseAccessibilityRouteImport } from './routes/release/accessibility'
+import { Route as ReleaseApprovalsRouteImport } from './routes/release/approvals'
+import { Route as ReleaseAssessmentsRouteImport } from './routes/release/assessments'
+import { Route as ReleaseBlockingRouteImport } from './routes/release/blocking'
+import { Route as ReleaseBusinessRouteImport } from './routes/release/business'
+import { Route as ReleaseCertificateRouteImport } from './routes/release/certificate'
+import { Route as ReleaseChecklistRouteImport } from './routes/release/checklist'
+import { Route as ReleaseCompareRouteImport } from './routes/release/compare'
+import { Route as ReleaseComplianceRouteImport } from './routes/release/compliance'
+import { Route as ReleaseEvidenceRouteImport } from './routes/release/evidence'
+import { Route as ReleaseGatesRouteImport } from './routes/release/gates'
+import { Route as ReleaseHistoryRouteImport } from './routes/release/history'
+import { Route as ReleasePerformanceRouteImport } from './routes/release/performance'
+import { Route as ReleasePipelineRouteImport } from './routes/release/pipeline'
+import { Route as ReleasePoliciesRouteImport } from './routes/release/policies'
+import { Route as ReleaseReportsRouteImport } from './routes/release/reports'
+import { Route as ReleaseRisksRouteImport } from './routes/release/risks'
+import { Route as ReleaseScoreRouteImport } from './routes/release/score'
+import { Route as ReleaseSeoRouteImport } from './routes/release/seo'
+import { Route as ReleaseSettingsRouteImport } from './routes/release/settings'
 import { Route as SecurityIndexRouteImport } from './routes/security/index'
 import { Route as SecurityApiRouteImport } from './routes/security/api'
 import { Route as SecurityAssetsRouteImport } from './routes/security/assets'
@@ -89,6 +111,11 @@ const FixCenterRoute = FixCenterRouteImport.update({
 const QualityRoute = QualityRouteImport.update({
   id: '/quality',
   path: '/quality',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReleaseRouteRoute = ReleaseRouteRouteImport.update({
+  id: '/release',
+  path: '/release',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReportsRoute = ReportsRouteImport.update({
@@ -195,6 +222,111 @@ const ProjectsProjectIdRoute = ProjectsProjectIdRouteImport.update({
   id: '/projects/$projectId',
   path: '/projects/$projectId',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ReleaseIndexRoute = ReleaseIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleaseAccessibilityRoute = ReleaseAccessibilityRouteImport.update({
+  id: '/accessibility',
+  path: '/accessibility',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleaseApprovalsRoute = ReleaseApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleaseAssessmentsRoute = ReleaseAssessmentsRouteImport.update({
+  id: '/assessments',
+  path: '/assessments',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleaseBlockingRoute = ReleaseBlockingRouteImport.update({
+  id: '/blocking',
+  path: '/blocking',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleaseBusinessRoute = ReleaseBusinessRouteImport.update({
+  id: '/business',
+  path: '/business',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleaseCertificateRoute = ReleaseCertificateRouteImport.update({
+  id: '/certificate',
+  path: '/certificate',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleaseChecklistRoute = ReleaseChecklistRouteImport.update({
+  id: '/checklist',
+  path: '/checklist',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleaseCompareRoute = ReleaseCompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleaseComplianceRoute = ReleaseComplianceRouteImport.update({
+  id: '/compliance',
+  path: '/compliance',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleaseEvidenceRoute = ReleaseEvidenceRouteImport.update({
+  id: '/evidence',
+  path: '/evidence',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleaseGatesRoute = ReleaseGatesRouteImport.update({
+  id: '/gates',
+  path: '/gates',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleaseHistoryRoute = ReleaseHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleasePerformanceRoute = ReleasePerformanceRouteImport.update({
+  id: '/performance',
+  path: '/performance',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleasePipelineRoute = ReleasePipelineRouteImport.update({
+  id: '/pipeline',
+  path: '/pipeline',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleasePoliciesRoute = ReleasePoliciesRouteImport.update({
+  id: '/policies',
+  path: '/policies',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleaseReportsRoute = ReleaseReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleaseRisksRoute = ReleaseRisksRouteImport.update({
+  id: '/risks',
+  path: '/risks',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleaseScoreRoute = ReleaseScoreRouteImport.update({
+  id: '/score',
+  path: '/score',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleaseSeoRoute = ReleaseSeoRouteImport.update({
+  id: '/seo',
+  path: '/seo',
+  getParentRoute: () => ReleaseRouteRoute,
+} as any)
+const ReleaseSettingsRoute = ReleaseSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => ReleaseRouteRoute,
 } as any)
 const SecurityIndexRoute = SecurityIndexRouteImport.update({
   id: '/',
@@ -322,6 +454,7 @@ const SecurityVulnerabilitiesFindingIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/automation': typeof AutomationRouteRouteWithChildren
+  '/release': typeof ReleaseRouteRouteWithChildren
   '/security': typeof SecurityRouteRouteWithChildren
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
@@ -345,6 +478,26 @@ export interface FileRoutesByFullPath {
   '/automation/suggestions': typeof AutomationSuggestionsRoute
   '/automation/suites': typeof AutomationSuitesRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/release/accessibility': typeof ReleaseAccessibilityRoute
+  '/release/approvals': typeof ReleaseApprovalsRoute
+  '/release/assessments': typeof ReleaseAssessmentsRoute
+  '/release/blocking': typeof ReleaseBlockingRoute
+  '/release/business': typeof ReleaseBusinessRoute
+  '/release/certificate': typeof ReleaseCertificateRoute
+  '/release/checklist': typeof ReleaseChecklistRoute
+  '/release/compare': typeof ReleaseCompareRoute
+  '/release/compliance': typeof ReleaseComplianceRoute
+  '/release/evidence': typeof ReleaseEvidenceRoute
+  '/release/gates': typeof ReleaseGatesRoute
+  '/release/history': typeof ReleaseHistoryRoute
+  '/release/performance': typeof ReleasePerformanceRoute
+  '/release/pipeline': typeof ReleasePipelineRoute
+  '/release/policies': typeof ReleasePoliciesRoute
+  '/release/reports': typeof ReleaseReportsRoute
+  '/release/risks': typeof ReleaseRisksRoute
+  '/release/score': typeof ReleaseScoreRoute
+  '/release/seo': typeof ReleaseSeoRoute
+  '/release/settings': typeof ReleaseSettingsRoute
   '/security/api': typeof SecurityApiRoute
   '/security/assets': typeof SecurityAssetsRoute
   '/security/attack-surface': typeof SecurityAttackSurfaceRoute
@@ -366,6 +519,7 @@ export interface FileRoutesByFullPath {
   '/security/web': typeof SecurityWebRoute
   '/automation/': typeof AutomationIndexRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/release/': typeof ReleaseIndexRoute
   '/security/': typeof SecurityIndexRoute
   '/automation/cases/$caseId': typeof AutomationCasesCaseIdRoute
   '/automation/runs/$runId': typeof AutomationRunsRunIdRoute
@@ -396,6 +550,26 @@ export interface FileRoutesByTo {
   '/automation/suggestions': typeof AutomationSuggestionsRoute
   '/automation/suites': typeof AutomationSuitesRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/release/accessibility': typeof ReleaseAccessibilityRoute
+  '/release/approvals': typeof ReleaseApprovalsRoute
+  '/release/assessments': typeof ReleaseAssessmentsRoute
+  '/release/blocking': typeof ReleaseBlockingRoute
+  '/release/business': typeof ReleaseBusinessRoute
+  '/release/certificate': typeof ReleaseCertificateRoute
+  '/release/checklist': typeof ReleaseChecklistRoute
+  '/release/compare': typeof ReleaseCompareRoute
+  '/release/compliance': typeof ReleaseComplianceRoute
+  '/release/evidence': typeof ReleaseEvidenceRoute
+  '/release/gates': typeof ReleaseGatesRoute
+  '/release/history': typeof ReleaseHistoryRoute
+  '/release/performance': typeof ReleasePerformanceRoute
+  '/release/pipeline': typeof ReleasePipelineRoute
+  '/release/policies': typeof ReleasePoliciesRoute
+  '/release/reports': typeof ReleaseReportsRoute
+  '/release/risks': typeof ReleaseRisksRoute
+  '/release/score': typeof ReleaseScoreRoute
+  '/release/seo': typeof ReleaseSeoRoute
+  '/release/settings': typeof ReleaseSettingsRoute
   '/security/api': typeof SecurityApiRoute
   '/security/assets': typeof SecurityAssetsRoute
   '/security/attack-surface': typeof SecurityAttackSurfaceRoute
@@ -417,6 +591,7 @@ export interface FileRoutesByTo {
   '/security/web': typeof SecurityWebRoute
   '/automation': typeof AutomationIndexRoute
   '/projects': typeof ProjectsIndexRoute
+  '/release': typeof ReleaseIndexRoute
   '/security': typeof SecurityIndexRoute
   '/automation/cases/$caseId': typeof AutomationCasesCaseIdRoute
   '/automation/runs/$runId': typeof AutomationRunsRunIdRoute
@@ -427,6 +602,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/automation': typeof AutomationRouteRouteWithChildren
+  '/release': typeof ReleaseRouteRouteWithChildren
   '/security': typeof SecurityRouteRouteWithChildren
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
@@ -450,6 +626,26 @@ export interface FileRoutesById {
   '/automation/suggestions': typeof AutomationSuggestionsRoute
   '/automation/suites': typeof AutomationSuitesRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/release/accessibility': typeof ReleaseAccessibilityRoute
+  '/release/approvals': typeof ReleaseApprovalsRoute
+  '/release/assessments': typeof ReleaseAssessmentsRoute
+  '/release/blocking': typeof ReleaseBlockingRoute
+  '/release/business': typeof ReleaseBusinessRoute
+  '/release/certificate': typeof ReleaseCertificateRoute
+  '/release/checklist': typeof ReleaseChecklistRoute
+  '/release/compare': typeof ReleaseCompareRoute
+  '/release/compliance': typeof ReleaseComplianceRoute
+  '/release/evidence': typeof ReleaseEvidenceRoute
+  '/release/gates': typeof ReleaseGatesRoute
+  '/release/history': typeof ReleaseHistoryRoute
+  '/release/performance': typeof ReleasePerformanceRoute
+  '/release/pipeline': typeof ReleasePipelineRoute
+  '/release/policies': typeof ReleasePoliciesRoute
+  '/release/reports': typeof ReleaseReportsRoute
+  '/release/risks': typeof ReleaseRisksRoute
+  '/release/score': typeof ReleaseScoreRoute
+  '/release/seo': typeof ReleaseSeoRoute
+  '/release/settings': typeof ReleaseSettingsRoute
   '/security/api': typeof SecurityApiRoute
   '/security/assets': typeof SecurityAssetsRoute
   '/security/attack-surface': typeof SecurityAttackSurfaceRoute
@@ -471,6 +667,7 @@ export interface FileRoutesById {
   '/security/web': typeof SecurityWebRoute
   '/automation/': typeof AutomationIndexRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/release/': typeof ReleaseIndexRoute
   '/security/': typeof SecurityIndexRoute
   '/automation/cases/$caseId': typeof AutomationCasesCaseIdRoute
   '/automation/runs/$runId': typeof AutomationRunsRunIdRoute
@@ -482,6 +679,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/automation'
+    | '/release'
     | '/security'
     | '/ai-analysis'
     | '/auth'
@@ -505,6 +703,26 @@ export interface FileRouteTypes {
     | '/automation/suggestions'
     | '/automation/suites'
     | '/projects/$projectId'
+    | '/release/accessibility'
+    | '/release/approvals'
+    | '/release/assessments'
+    | '/release/blocking'
+    | '/release/business'
+    | '/release/certificate'
+    | '/release/checklist'
+    | '/release/compare'
+    | '/release/compliance'
+    | '/release/evidence'
+    | '/release/gates'
+    | '/release/history'
+    | '/release/performance'
+    | '/release/pipeline'
+    | '/release/policies'
+    | '/release/reports'
+    | '/release/risks'
+    | '/release/score'
+    | '/release/seo'
+    | '/release/settings'
     | '/security/api'
     | '/security/assets'
     | '/security/attack-surface'
@@ -526,6 +744,7 @@ export interface FileRouteTypes {
     | '/security/web'
     | '/automation/'
     | '/projects/'
+    | '/release/'
     | '/security/'
     | '/automation/cases/$caseId'
     | '/automation/runs/$runId'
@@ -556,6 +775,26 @@ export interface FileRouteTypes {
     | '/automation/suggestions'
     | '/automation/suites'
     | '/projects/$projectId'
+    | '/release/accessibility'
+    | '/release/approvals'
+    | '/release/assessments'
+    | '/release/blocking'
+    | '/release/business'
+    | '/release/certificate'
+    | '/release/checklist'
+    | '/release/compare'
+    | '/release/compliance'
+    | '/release/evidence'
+    | '/release/gates'
+    | '/release/history'
+    | '/release/performance'
+    | '/release/pipeline'
+    | '/release/policies'
+    | '/release/reports'
+    | '/release/risks'
+    | '/release/score'
+    | '/release/seo'
+    | '/release/settings'
     | '/security/api'
     | '/security/assets'
     | '/security/attack-surface'
@@ -577,6 +816,7 @@ export interface FileRouteTypes {
     | '/security/web'
     | '/automation'
     | '/projects'
+    | '/release'
     | '/security'
     | '/automation/cases/$caseId'
     | '/automation/runs/$runId'
@@ -586,6 +826,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/automation'
+    | '/release'
     | '/security'
     | '/ai-analysis'
     | '/auth'
@@ -609,6 +850,26 @@ export interface FileRouteTypes {
     | '/automation/suggestions'
     | '/automation/suites'
     | '/projects/$projectId'
+    | '/release/accessibility'
+    | '/release/approvals'
+    | '/release/assessments'
+    | '/release/blocking'
+    | '/release/business'
+    | '/release/certificate'
+    | '/release/checklist'
+    | '/release/compare'
+    | '/release/compliance'
+    | '/release/evidence'
+    | '/release/gates'
+    | '/release/history'
+    | '/release/performance'
+    | '/release/pipeline'
+    | '/release/policies'
+    | '/release/reports'
+    | '/release/risks'
+    | '/release/score'
+    | '/release/seo'
+    | '/release/settings'
     | '/security/api'
     | '/security/assets'
     | '/security/attack-surface'
@@ -630,6 +891,7 @@ export interface FileRouteTypes {
     | '/security/web'
     | '/automation/'
     | '/projects/'
+    | '/release/'
     | '/security/'
     | '/automation/cases/$caseId'
     | '/automation/runs/$runId'
@@ -640,6 +902,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AutomationRouteRoute: typeof AutomationRouteRouteWithChildren
+  ReleaseRouteRoute: typeof ReleaseRouteRouteWithChildren
   SecurityRouteRoute: typeof SecurityRouteRouteWithChildren
   AiAnalysisRoute: typeof AiAnalysisRoute
   AuthRoute: typeof AuthRoute
@@ -694,6 +957,13 @@ declare module '@tanstack/react-router' {
       path: '/quality'
       fullPath: '/quality'
       preLoaderRoute: typeof QualityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/release': {
+      id: '/release'
+      path: '/release'
+      fullPath: '/release'
+      preLoaderRoute: typeof ReleaseRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reports': {
@@ -842,6 +1112,153 @@ declare module '@tanstack/react-router' {
       fullPath: '/projects/$projectId'
       preLoaderRoute: typeof ProjectsProjectIdRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/release/': {
+      id: '/release/'
+      path: '/'
+      fullPath: '/release/'
+      preLoaderRoute: typeof ReleaseIndexRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/accessibility': {
+      id: '/release/accessibility'
+      path: '/accessibility'
+      fullPath: '/release/accessibility'
+      preLoaderRoute: typeof ReleaseAccessibilityRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/approvals': {
+      id: '/release/approvals'
+      path: '/approvals'
+      fullPath: '/release/approvals'
+      preLoaderRoute: typeof ReleaseApprovalsRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/assessments': {
+      id: '/release/assessments'
+      path: '/assessments'
+      fullPath: '/release/assessments'
+      preLoaderRoute: typeof ReleaseAssessmentsRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/blocking': {
+      id: '/release/blocking'
+      path: '/blocking'
+      fullPath: '/release/blocking'
+      preLoaderRoute: typeof ReleaseBlockingRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/business': {
+      id: '/release/business'
+      path: '/business'
+      fullPath: '/release/business'
+      preLoaderRoute: typeof ReleaseBusinessRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/certificate': {
+      id: '/release/certificate'
+      path: '/certificate'
+      fullPath: '/release/certificate'
+      preLoaderRoute: typeof ReleaseCertificateRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/checklist': {
+      id: '/release/checklist'
+      path: '/checklist'
+      fullPath: '/release/checklist'
+      preLoaderRoute: typeof ReleaseChecklistRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/compare': {
+      id: '/release/compare'
+      path: '/compare'
+      fullPath: '/release/compare'
+      preLoaderRoute: typeof ReleaseCompareRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/compliance': {
+      id: '/release/compliance'
+      path: '/compliance'
+      fullPath: '/release/compliance'
+      preLoaderRoute: typeof ReleaseComplianceRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/evidence': {
+      id: '/release/evidence'
+      path: '/evidence'
+      fullPath: '/release/evidence'
+      preLoaderRoute: typeof ReleaseEvidenceRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/gates': {
+      id: '/release/gates'
+      path: '/gates'
+      fullPath: '/release/gates'
+      preLoaderRoute: typeof ReleaseGatesRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/history': {
+      id: '/release/history'
+      path: '/history'
+      fullPath: '/release/history'
+      preLoaderRoute: typeof ReleaseHistoryRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/performance': {
+      id: '/release/performance'
+      path: '/performance'
+      fullPath: '/release/performance'
+      preLoaderRoute: typeof ReleasePerformanceRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/pipeline': {
+      id: '/release/pipeline'
+      path: '/pipeline'
+      fullPath: '/release/pipeline'
+      preLoaderRoute: typeof ReleasePipelineRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/policies': {
+      id: '/release/policies'
+      path: '/policies'
+      fullPath: '/release/policies'
+      preLoaderRoute: typeof ReleasePoliciesRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/reports': {
+      id: '/release/reports'
+      path: '/reports'
+      fullPath: '/release/reports'
+      preLoaderRoute: typeof ReleaseReportsRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/risks': {
+      id: '/release/risks'
+      path: '/risks'
+      fullPath: '/release/risks'
+      preLoaderRoute: typeof ReleaseRisksRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/score': {
+      id: '/release/score'
+      path: '/score'
+      fullPath: '/release/score'
+      preLoaderRoute: typeof ReleaseScoreRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/seo': {
+      id: '/release/seo'
+      path: '/seo'
+      fullPath: '/release/seo'
+      preLoaderRoute: typeof ReleaseSeoRouteImport
+      parentRoute: typeof ReleaseRouteRoute
+    }
+    '/release/settings': {
+      id: '/release/settings'
+      path: '/settings'
+      fullPath: '/release/settings'
+      preLoaderRoute: typeof ReleaseSettingsRouteImport
+      parentRoute: typeof ReleaseRouteRoute
     }
     '/security/': {
       id: '/security/'
@@ -1078,6 +1495,58 @@ const AutomationRouteRouteWithChildren = AutomationRouteRoute._addFileChildren(
   AutomationRouteRouteChildren,
 )
 
+interface ReleaseRouteRouteChildren {
+  ReleaseAccessibilityRoute: typeof ReleaseAccessibilityRoute
+  ReleaseApprovalsRoute: typeof ReleaseApprovalsRoute
+  ReleaseAssessmentsRoute: typeof ReleaseAssessmentsRoute
+  ReleaseBlockingRoute: typeof ReleaseBlockingRoute
+  ReleaseBusinessRoute: typeof ReleaseBusinessRoute
+  ReleaseCertificateRoute: typeof ReleaseCertificateRoute
+  ReleaseChecklistRoute: typeof ReleaseChecklistRoute
+  ReleaseCompareRoute: typeof ReleaseCompareRoute
+  ReleaseComplianceRoute: typeof ReleaseComplianceRoute
+  ReleaseEvidenceRoute: typeof ReleaseEvidenceRoute
+  ReleaseGatesRoute: typeof ReleaseGatesRoute
+  ReleaseHistoryRoute: typeof ReleaseHistoryRoute
+  ReleasePerformanceRoute: typeof ReleasePerformanceRoute
+  ReleasePipelineRoute: typeof ReleasePipelineRoute
+  ReleasePoliciesRoute: typeof ReleasePoliciesRoute
+  ReleaseReportsRoute: typeof ReleaseReportsRoute
+  ReleaseRisksRoute: typeof ReleaseRisksRoute
+  ReleaseScoreRoute: typeof ReleaseScoreRoute
+  ReleaseSeoRoute: typeof ReleaseSeoRoute
+  ReleaseSettingsRoute: typeof ReleaseSettingsRoute
+  ReleaseIndexRoute: typeof ReleaseIndexRoute
+}
+
+const ReleaseRouteRouteChildren: ReleaseRouteRouteChildren = {
+  ReleaseAccessibilityRoute: ReleaseAccessibilityRoute,
+  ReleaseApprovalsRoute: ReleaseApprovalsRoute,
+  ReleaseAssessmentsRoute: ReleaseAssessmentsRoute,
+  ReleaseBlockingRoute: ReleaseBlockingRoute,
+  ReleaseBusinessRoute: ReleaseBusinessRoute,
+  ReleaseCertificateRoute: ReleaseCertificateRoute,
+  ReleaseChecklistRoute: ReleaseChecklistRoute,
+  ReleaseCompareRoute: ReleaseCompareRoute,
+  ReleaseComplianceRoute: ReleaseComplianceRoute,
+  ReleaseEvidenceRoute: ReleaseEvidenceRoute,
+  ReleaseGatesRoute: ReleaseGatesRoute,
+  ReleaseHistoryRoute: ReleaseHistoryRoute,
+  ReleasePerformanceRoute: ReleasePerformanceRoute,
+  ReleasePipelineRoute: ReleasePipelineRoute,
+  ReleasePoliciesRoute: ReleasePoliciesRoute,
+  ReleaseReportsRoute: ReleaseReportsRoute,
+  ReleaseRisksRoute: ReleaseRisksRoute,
+  ReleaseScoreRoute: ReleaseScoreRoute,
+  ReleaseSeoRoute: ReleaseSeoRoute,
+  ReleaseSettingsRoute: ReleaseSettingsRoute,
+  ReleaseIndexRoute: ReleaseIndexRoute,
+}
+
+const ReleaseRouteRouteWithChildren = ReleaseRouteRoute._addFileChildren(
+  ReleaseRouteRouteChildren,
+)
+
 interface SecurityRouteRouteChildren {
   SecurityApiRoute: typeof SecurityApiRoute
   SecurityAssetsRoute: typeof SecurityAssetsRoute
@@ -1135,6 +1604,7 @@ const SecurityRouteRouteWithChildren = SecurityRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AutomationRouteRoute: AutomationRouteRouteWithChildren,
+  ReleaseRouteRoute: ReleaseRouteRouteWithChildren,
   SecurityRouteRoute: SecurityRouteRouteWithChildren,
   AiAnalysisRoute: AiAnalysisRoute,
   AuthRoute: AuthRoute,
