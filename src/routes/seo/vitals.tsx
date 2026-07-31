@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { VitalsPage } from "@tanstack/react-router";
 import { VitalsPage } from "@/features/seo/pages/vitals-page";
 
-export const Route = createFileRoute("/seo/vitals")({
+export const Route = VitalsPage("/seo/vitals")({
   head: () => ({
     meta: [
       { title: "Core Web Vitals · SEO Intelligence" },

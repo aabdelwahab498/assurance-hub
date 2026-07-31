@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { TrendsPage } from "@tanstack/react-router";
 import { TrendsPage } from "@/features/seo/pages/trends-page";
 
-export const Route = createFileRoute("/seo/trends")({
+export const Route = TrendsPage("/seo/trends")({
   head: () => ({
     meta: [
       { title: "Historical Trends — Digital Experience Intelligence" },

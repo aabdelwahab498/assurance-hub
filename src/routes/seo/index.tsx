@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { OverviewPage } from "@tanstack/react-router";
 import { OverviewPage } from "@/features/seo/pages/overview-page";
 
-export const Route = createFileRoute("/seo/")({
+export const Route = OverviewPage("/seo/")({
   head: () => ({
     meta: [
       { title: "SEO Overview — Digital Experience Intelligence" },

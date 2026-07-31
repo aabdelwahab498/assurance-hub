@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { ContentPage } from "@tanstack/react-router";
 import { ContentIntelligencePage } from "@/features/seo/pages/content-page";
 
-export const Route = createFileRoute("/seo/content")({
+export const Route = ContentPage("/seo/content")({
   head: () => ({
     meta: [
       { title: "Content Intelligence — AI Software Assurance Platform" },

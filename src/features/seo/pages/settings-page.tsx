@@ -201,7 +201,7 @@ export function SettingsPage() {
             <TabsContent value="scoring" className="mt-4 space-y-4">
               <ScoringRulesTab draft={draft} setDraft={setDraft} />
               <TabFooter
-                dirty={Boolean(dirty)}
+                dirty={Boolean(dirty) && Math.abs(draft.scoringRules.reduce((sum, r) => sum + r.weight, 0) - 100) < 0.01}
                 pending={save.isPending}
                 onSave={() => save.mutate({ scoringRules: draft.scoringRules })}
                 onReset={reset}

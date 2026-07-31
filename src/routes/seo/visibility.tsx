@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { VisibilityPage } from "@tanstack/react-router";
 import { SearchVisibilityPage } from "@/features/seo/pages/visibility-page";
 
-export const Route = createFileRoute("/seo/visibility")({
+export const Route = VisibilityPage("/seo/visibility")({
   head: () => ({
     meta: [
       { title: "Search Visibility — AI Software Assurance Platform" },

@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { AccessibilityPage } from "@tanstack/react-router";
 import { AccessibilityPage } from "@/features/seo/pages/accessibility-page";
 
-export const Route = createFileRoute("/seo/accessibility")({
+export const Route = AccessibilityPage("/seo/accessibility")({
   head: () => ({
     meta: [
       { title: "Accessibility · SEO Intelligence" },

@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { LinkingPage } from "@tanstack/react-router";
 import { InternalLinkingPage } from "@/features/seo/pages/linking-page";
 
-export const Route = createFileRoute("/seo/linking")({
+export const Route = LinkingPage("/seo/linking")({
   head: () => ({
     meta: [
       { title: "Internal Linking — AI Software Assurance Platform" },

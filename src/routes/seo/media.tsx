@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { MediaPage } from "@tanstack/react-router";
 import { MediaPage } from "@/features/seo/pages/media-page";
 
-export const Route = createFileRoute("/seo/media")({
+export const Route = MediaPage("/seo/media")({
   head: () => ({
     meta: [
       { title: "Media Optimization · SEO Intelligence" },

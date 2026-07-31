@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { TechnicalPage } from "@tanstack/react-router";
 import { TechnicalSeoPage } from "@/features/seo/pages/technical-page";
 
-export const Route = createFileRoute("/seo/technical")({
+export const Route = TechnicalPage("/seo/technical")({
   head: () => ({
     meta: [
       { title: "Technical SEO — AI Software Assurance Platform" },
