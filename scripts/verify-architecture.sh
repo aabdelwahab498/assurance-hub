@@ -12,7 +12,7 @@ for d in apps/backend apps/ai-platform apps/workers packages/contracts packages/
 done
 
 # No business logic may exist in the backend bootstrap.
-! grep -rlE "class .*Controller|MapGet\(\"/api|DbContext|IRepository" "$root/apps/backend/src" >/dev/null 2>&1
+! grep -rlE --include='*.cs' "class .*Controller|MapGet\(\"/api|DbContext|IRepository" "$root/apps/backend/src" >/dev/null 2>&1
 check $? "backend: no controllers, endpoints, repositories or DbContext"
 
 # Clean Architecture dependency rule.
