@@ -130,10 +130,19 @@ export function TopBar() {
               <p className="px-2 py-6 text-center text-xs text-muted-foreground">You are all caught up.</p>
             ) : (
               notifications.slice(0, 20).map((n) => (
-                <DropdownMenuItem key={n.id} className="flex-col items-start gap-0.5 py-2">
+                <DropdownMenuItem
+                  key={n.id}
+                  className="flex-col items-start gap-0.5 py-2"
+                  onSelect={() => openNotification(n.id, n.href)}
+                >
                   <span className="flex w-full items-center gap-2">
                     {!n.read && <span className="size-1.5 shrink-0 rounded-full bg-primary" />}
                     <span className="truncate text-sm font-medium">{n.title}</span>
+                    {n.href && (
+                      <span className="ml-auto shrink-0 text-[10px] uppercase text-muted-foreground">
+                        Open
+                      </span>
+                    )}
                   </span>
                   {n.body && (
                     <span className="line-clamp-2 text-xs text-muted-foreground">{n.body}</span>
