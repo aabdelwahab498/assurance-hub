@@ -5,4 +5,6 @@ export * from "./use-keyboard-shortcuts";
 export * from "./use-recent-items";
 export * from "./use-notifications";
 export * from "./use-command-palette";
+export * from "./use-entity-table";
+export * from "./use-jobs";
 export { useIsMobile } from "@/hooks/use-mobile";

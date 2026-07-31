@@ -1,5 +1,15 @@
-import type { ReactNode } from "react";
-import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown, Search } from "lucide-react";
+import { useCallback, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import {
+  ArrowDown,
+  ArrowUp,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsUpDown,
+  Columns3,
+  Download,
+  Loader2,
+  Search,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -13,6 +23,22 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { EmptyState, ErrorState, LoadingRows } from "@/components/common/data-states";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export interface DataGridColumn<T> {
   id: string;
@@ -56,6 +82,24 @@ export interface DataGridProps<T> {
 
   onRowClick?: (row: T) => void;
   rowActions?: (row: T) => ReactNode;
+
+  /** Background refetch indicator (keeps previous rows visible). */
+  isFetching?: boolean;
+  /** Column visibility — ids of hidden columns plus a toggle callback. */
+  hiddenColumns?: string[];
+  onToggleColumn?: (id: string) => void;
+  /** Enables drag-to-resize on header cells. */
+  resizable?: boolean;
+  columnWidths?: Record<string, number>;
+  onColumnResize?: (id: string, width: number) => void;
+  /** Export handlers. CSV runs client-side; XLSX is queued server-side. */
+  onExportCsv?: () => void | Promise<unknown>;
+  onExportXlsx?: () => void | Promise<unknown>;
+  pageSizeOptions?: number[];
+  onPageSizeChange?: (size: number) => void;
+  /** Saved views / advanced search slot rendered under the toolbar. */
+  filterBar?: ReactNode;
+  caption?: string;
 }
 
 const hideClass = {
@@ -92,7 +136,77 @@ export function DataGrid<T>({
   onPageChange,
   onRowClick,
   rowActions,
+  isFetching,
+  hiddenColumns = [],
+  onToggleColumn,
+  resizable,
+  columnWidths = {},
+  onColumnResize,
+  onExportCsv,
+  onExportXlsx,
+  pageSizeOptions = [10, 25, 50, 100],
+  onPageSizeChange,
+  filterBar,
+  caption,
 }: DataGridProps<T>) {
+  const [exporting, setExporting] = useState(false);
+  const bodyRef = useRef<HTMLTableSectionElement>(null);
+  const allColumns = columns;
+  const visibleCols = allColumns.filter((c) => !hiddenColumns.includes(c.id));
+
+  const startResize = useCallback(
+    (id: string, event: React.PointerEvent<HTMLSpanElement>) => {
+      if (!onColumnResize) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const startX = event.clientX;
+      const th = (event.currentTarget.parentElement as HTMLElement | null)?.getBoundingClientRect();
+      const startWidth = columnWidths[id] ?? th?.width ?? 160;
+      const move = (e: PointerEvent) =>
+        onColumnResize(id, Math.max(80, Math.round(startWidth + e.clientX - startX)));
+      const up = () => {
+        window.removeEventListener("pointermove", move);
+        window.removeEventListener("pointerup", up);
+      };
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", up);
+    },
+    [columnWidths, onColumnResize],
+  );
+
+  const onRowKeyDown = (event: KeyboardEvent<HTMLTableRowElement>, row: T) => {
+    const target = event.currentTarget;
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      (target.nextElementSibling as HTMLElement | null)?.focus();
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      (target.previousElementSibling as HTMLElement | null)?.focus();
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      (bodyRef.current?.firstElementChild as HTMLElement | null)?.focus();
+    } else if (event.key === "End") {
+      event.preventDefault();
+      (bodyRef.current?.lastElementChild as HTMLElement | null)?.focus();
+    } else if (event.key === "Enter" && onRowClick) {
+      event.preventDefault();
+      onRowClick(row);
+    } else if (event.key === " " && selectable) {
+      event.preventDefault();
+      toggleOne(rowKey(row));
+    }
+  };
+
+  const runExport = async (fn?: () => void | Promise<unknown>) => {
+    if (!fn) return;
+    setExporting(true);
+    try {
+      await fn();
+    } finally {
+      setExporting(false);
+    }
+  };
+
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const ids = (rows ?? []).map(rowKey);
   const allSelected = ids.length > 0 && ids.every((id) => selected.includes(id));
@@ -123,7 +237,63 @@ export function DataGrid<T>({
             </div>
           )}
           {toolbar}
+          {isFetching && !isLoading && (
+            <Loader2 className="size-3.5 animate-spin text-muted-foreground" aria-label="Refreshing" />
+          )}
+          {onToggleColumn && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm" className="h-9 gap-1.5">
+                  <Columns3 className="size-3.5" /> Columns
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-52">
+                <DropdownMenuLabel>Visible columns</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                {allColumns.map((col) => (
+                  <DropdownMenuCheckboxItem
+                    key={col.id}
+                    checked={!hiddenColumns.includes(col.id)}
+                    onCheckedChange={() => onToggleColumn(col.id)}
+                    onSelect={(e) => e.preventDefault()}
+                  >
+                    {col.header}
+                  </DropdownMenuCheckboxItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+          {(onExportCsv || onExportXlsx) && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm" className="h-9 gap-1.5" disabled={exporting}>
+                  {exporting ? (
+                    <Loader2 className="size-3.5 animate-spin" />
+                  ) : (
+                    <Download className="size-3.5" />
+                  )}
+                  Export
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {onExportCsv && (
+                  <DropdownMenuItem onSelect={() => void runExport(onExportCsv)}>
+                    Download CSV
+                  </DropdownMenuItem>
+                )}
+                {onExportXlsx && (
+                  <DropdownMenuItem onSelect={() => void runExport(onExportXlsx)}>
+                    Queue Excel export
+                  </DropdownMenuItem>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </div>
+      )}
+
+      {filterBar && (
+        <div className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2">{filterBar}</div>
       )}
 
       {selectable && selected.length > 0 && (
@@ -150,6 +320,7 @@ export function DataGrid<T>({
       ) : (
         <div className="overflow-x-auto">
           <Table>
+            {caption && <caption className="sr-only">{caption}</caption>}
             <TableHeader>
               <TableRow className="hover:bg-transparent">
                 {selectable && (
@@ -157,15 +328,22 @@ export function DataGrid<T>({
                     <Checkbox checked={allSelected} onCheckedChange={toggleAll} aria-label="Select all" />
                   </TableHead>
                 )}
-                {columns.map((col) => {
+                {visibleCols.map((col) => {
                   const active = sortBy === col.sortKey;
                   const Icon = !active ? ChevronsUpDown : sortDir === "asc" ? ArrowUp : ArrowDown;
                   return (
                     <TableHead
                       key={col.id}
-                      style={col.width ? { width: col.width } : undefined}
+                      style={
+                        columnWidths[col.id]
+                          ? { width: columnWidths[col.id] }
+                          : col.width
+                            ? { width: col.width }
+                            : undefined
+                      }
+                      aria-sort={active ? (sortDir === "desc" ? "descending" : "ascending") : undefined}
                       className={cn(
-                        "whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.1em]",
+                        "relative whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.1em]",
                         col.align === "right" && "text-right",
                         col.hideBelow && hideClass[col.hideBelow],
                       )}
@@ -184,20 +362,34 @@ export function DataGrid<T>({
                       ) : (
                         col.header
                       )}
+                      {resizable && onColumnResize && (
+                        <span
+                          role="separator"
+                          aria-orientation="vertical"
+                          aria-label={`Resize ${col.header} column`}
+                          onPointerDown={(e) => startResize(col.id, e)}
+                          className="absolute right-0 top-0 h-full w-1 cursor-col-resize select-none opacity-0 transition-opacity hover:bg-primary/50 hover:opacity-100"
+                        />
+                      )}
                     </TableHead>
                   );
                 })}
                 {rowActions && <TableHead className="w-10" />}
               </TableRow>
             </TableHeader>
-            <TableBody>
+            <TableBody ref={bodyRef}>
               {rows.map((row) => {
                 const id = rowKey(row);
                 return (
                   <TableRow
                     key={id}
                     data-state={selected.includes(id) ? "selected" : undefined}
-                    className={cn(onRowClick && "cursor-pointer")}
+                    tabIndex={0}
+                    onKeyDown={(e) => onRowKeyDown(e, row)}
+                    className={cn(
+                      "transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      onRowClick && "cursor-pointer",
+                    )}
                     onClick={onRowClick ? () => onRowClick(row) : undefined}
                   >
                     {selectable && (
@@ -209,7 +401,7 @@ export function DataGrid<T>({
                         />
                       </TableCell>
                     )}
-                    {columns.map((col) => (
+                    {visibleCols.map((col) => (
                       <TableCell
                         key={col.id}
                         className={cn(
@@ -236,9 +428,28 @@ export function DataGrid<T>({
 
       {onPageChange && !isLoading && !isError && total > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-3 py-2.5">
-          <p className="font-mono text-xs text-muted-foreground">
-            {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, total)} of {total}
-          </p>
+          <div className="flex items-center gap-3">
+            <p className="font-mono text-xs text-muted-foreground">
+              {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, total)} of {total}
+            </p>
+            {onPageSizeChange && (
+              <Select
+                value={String(pageSize)}
+                onValueChange={(v) => onPageSizeChange(Number(v))}
+              >
+                <SelectTrigger className="h-7 w-[92px] text-xs" aria-label="Rows per page">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {pageSizeOptions.map((size) => (
+                    <SelectItem key={size} value={String(size)}>
+                      {size} / page
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
+          </div>
           <div className="flex items-center gap-1">
             <Button
               variant="outline"

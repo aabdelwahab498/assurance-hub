@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
 import { PlatformProvider } from "@/shared/contexts/platform-context";
+import { bootstrapPlatformServices } from "@/services/core";
+
+bootstrapPlatformServices();
 
 /**
  * Single composition point for shared providers.

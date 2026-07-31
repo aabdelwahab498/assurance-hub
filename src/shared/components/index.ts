@@ -11,6 +11,9 @@ export * from "./progress";
 export * from "./collaboration";
 export * from "./confirmation-dialog";
 export * from "./release";
+export * from "./action-button";
+export * from "./page-state";
+export * from "./form-shell";
 
 /* Data grid — the canonical enterprise table. */
 export { DataGrid as EnterpriseDataGrid, DataGrid } from "@/features/automation/components/data-grid";
