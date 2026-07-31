@@ -642,3 +642,11 @@ export interface SecurityServiceMap {
   policyService: PolicyService;
   securityReportService: SecurityReportService;
 }
+
+/**
+ * Merge the Security contracts into the shared DI container so feature code can
+ * resolve them with the Volume 2.5 API: `getService("vulnerabilityService")`.
+ */
+declare module "@/shared/services/contracts" {
+  interface SharedServiceMap extends SecurityServiceMap {}
+}
