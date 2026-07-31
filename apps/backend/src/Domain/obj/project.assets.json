@@ -1,0 +1,96 @@
+{
+  "version": 3,
+  "targets": {
+    "net9.0": {
+      "Asap.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "compile": {
+          "bin/placeholder/Asap.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Asap.Shared.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Asap.Shared/1.0.0": {
+      "type": "project",
+      "path": "../Shared/Asap.Shared.csproj",
+      "msbuildProject": "../Shared/Asap.Shared.csproj"
+    }
+  },
+  "projectFileDependencyGroups": {
+    "net9.0": [
+      "Asap.Shared >= 1.0.0"
+    ]
+  },
+  "packageFolders": {
+    "/root/.nuget/packages/": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "/dev-server/apps/backend/src/Domain/Asap.Domain.csproj",
+      "projectName": "Asap.Domain",
+      "projectPath": "/dev-server/apps/backend/src/Domain/Asap.Domain.csproj",
+      "packagesPath": "/root/.nuget/packages/",
+      "outputPath": "/dev-server/apps/backend/src/Domain/obj/",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "/root/.nuget/NuGet/NuGet.Config"
+      ],
+      "originalTargetFrameworks": [
+        "net9.0"
+      ],
+      "sources": {
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "projectReferences": {
+            "/dev-server/apps/backend/src/Shared/Asap.Shared.csproj": {
+              "projectPath": "/dev-server/apps/backend/src/Shared/Asap.Shared.csproj"
+            }
+          }
+        }
+      },
+      "warningProperties": {
+        "allWarningsAsErrors": true,
+        "warnAsError": [
+          "NU1605"
+        ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      },
+      "SdkAnalysisLevel": "9.0.300"
+    },
+    "frameworks": {
+      "net9.0": {
+        "targetAlias": "net9.0",
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "frameworkReferences": {
+          "Microsoft.NETCore.App": {
+            "privateAssets": "all"
+          }
+        },
+        "runtimeIdentifierGraphPath": "/nix/store/3rsjlg424jzjaqnq8r85inhb6crp7p33-dotnet-sdk-9.0.311/share/dotnet/sdk/9.0.311/PortableRuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}

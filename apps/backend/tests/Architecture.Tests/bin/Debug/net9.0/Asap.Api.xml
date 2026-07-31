@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Asap.Api</name>
+    </assembly>
+    <members>
+        <member name="T:Asap.Api.Configuration.ApiFoundation">
+            <summary>
+            Wires cross-cutting API concerns only: correlation, problem details, OpenAPI, health probes and
+            the middleware order. Business endpoints do not exist in Volume 2.
+            </summary>
+        </member>
+        <member name="M:Asap.Api.Configuration.ApiFoundation.UseAsapPipeline(Microsoft.AspNetCore.Builder.WebApplication)">
+            <summary>
+            Pipeline order (fixed by contract):
+            correlation -> security headers -> request logging/timing -> exception handling ->
+            authentication -> authorization -> endpoint execution.
+            </summary>
+        </member>
+        <member name="M:Asap.Api.Configuration.ApiFoundation.MapPlatformEndpoints(Microsoft.AspNetCore.Builder.WebApplication)">
+            <summary>Infrastructure surface only: OpenAPI document and health probes.</summary>
+        </member>
+        <member name="T:Asap.Api.Configuration.ApiVersions">
+            <summary>
+            URL-segment versioning convention. Modules must attach their endpoints to a versioned group so
+            v1 can never be broken by a later revision. No business route exists yet.
+            </summary>
+        </member>
+        <member name="M:Asap.Api.Configuration.ApiVersions.MapApiVersion(Microsoft.AspNetCore.Routing.IEndpointRouteBuilder,System.String)">
+            <summary>Creates the <c>/api/{version}</c> group that all module endpoints hang off.</summary>
+        </member>
+        <member name="T:Asap.Api.Configuration.HealthEndpoints">
+            <summary>
+            Infrastructure probes. These are the only endpoints allowed to exist in Volume 2.
+            </summary>
+        </member>
+        <member name="T:Asap.Api.Configuration.OpenApiSetup">
+            <summary>OpenAPI-first configuration: document metadata plus the bearer security scheme.</summary>
+        </member>
+        <member name="T:Asap.Api.Http.ErrorMapping">
+            <summary>
+            Single translation point between the shared <see cref="T:Asap.Shared.Results.Error"/> contract and HTTP.
+            Every failure that reaches a client passes through here, so the wire contract cannot diverge
+            from packages/contracts/common/errors.ts.
+            </summary>
+        </member>
+        <member name="M:Asap.Api.Http.ErrorMapping.ToProblemDetails(Asap.Shared.Results.Error,System.String,System.String)">
+            <summary>Builds an RFC 7807 payload extended with the platform error code and trace id.</summary>
+        </member>
+        <member name="T:Asap.Api.Http.ResultHttpExtensions">
+            <summary>
+            Response conventions. Endpoints added in later volumes return <c>Result</c> and convert it here,
+            so success and failure shapes stay identical across every module.
+            </summary>
+        </member>
+        <member name="T:Asap.Api.Middleware.CorrelationMiddleware">
+            <summary>
+            First middleware in the pipeline. Accepts an inbound correlation id, mints one when absent,
+            links it to the ambient <see cref="T:System.Diagnostics.Activity"/> and echoes it on the response.
+            </summary>
+        </member>
+        <member name="M:Asap.Api.Middleware.CorrelationMiddleware.#ctor(Microsoft.AspNetCore.Http.RequestDelegate)">
+            <summary>
+            First middleware in the pipeline. Accepts an inbound correlation id, mints one when absent,
+            links it to the ambient <see cref="T:System.Diagnostics.Activity"/> and echoes it on the response.
+            </summary>
+        </member>
+        <member name="T:Asap.Api.Middleware.HttpCorrelationContext">
+            <summary>HttpContext-backed implementation of the ambient correlation scope.</summary>
+        </member>
+        <member name="M:Asap.Api.Middleware.HttpCorrelationContext.#ctor(Microsoft.AspNetCore.Http.IHttpContextAccessor)">
+            <summary>HttpContext-backed implementation of the ambient correlation scope.</summary>
+        </member>
+        <member name="T:Asap.Api.Middleware.GlobalExceptionHandler">
+            <summary>
+            Terminal safety net. Converts any unhandled exception into the canonical ProblemDetails contract
+            and never leaks a stack trace outside Development.
+            </summary>
+        </member>
+        <member name="M:Asap.Api.Middleware.GlobalExceptionHandler.#ctor(Asap.Shared.Abstractions.IAppLogger{Asap.Api.Middleware.GlobalExceptionHandler},Asap.Api.Middleware.IHostEnvironmentAccessor)">
+            <summary>
+            Terminal safety net. Converts any unhandled exception into the canonical ProblemDetails contract
+            and never leaks a stack trace outside Development.
+            </summary>
+        </member>
+        <member name="T:Asap.Api.Middleware.IHostEnvironmentAccessor">
+            <summary>Tiny seam so the handler stays testable without referencing the hosting environment directly.</summary>
+        </member>
+        <member name="T:Asap.Api.Middleware.RequestLoggingMiddleware">
+            <summary>
+            Structured access log plus request timing. Emits one entry per request carrying method, path,
+            status, elapsed milliseconds and the correlation id, and returns the duration in a header.
+            </summary>
+        </member>
+        <member name="M:Asap.Api.Middleware.RequestLoggingMiddleware.#ctor(Microsoft.AspNetCore.Http.RequestDelegate,Asap.Shared.Abstractions.IAppLogger{Asap.Api.Middleware.RequestLoggingMiddleware})">
+            <summary>
+            Structured access log plus request timing. Emits one entry per request carrying method, path,
+            status, elapsed milliseconds and the correlation id, and returns the duration in a header.
+            </summary>
+        </member>
+        <member name="T:Asap.Api.Middleware.SecurityHeadersMiddleware">
+            <summary>
+            Applies baseline hardening headers to every response. The API serves JSON only, so the
+            content security policy is maximally restrictive.
+            </summary>
+        </member>
+        <member name="M:Asap.Api.Middleware.SecurityHeadersMiddleware.#ctor(Microsoft.AspNetCore.Http.RequestDelegate)">
+            <summary>
+            Applies baseline hardening headers to every response. The API serves JSON only, so the
+            content security policy is maximally restrictive.
+            </summary>
+        </member>
+        <member name="T:Program">
+            <summary>Exposed so integration tests can boot the real host through WebApplicationFactory.</summary>
+        </member>
+    </members>
+</doc>

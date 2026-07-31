@@ -1,0 +1,13 @@
+/dev-server/apps/backend/src/Shared/obj/Debug/net9.0/Asap.Shared.GeneratedMSBuildEditorConfig.editorconfig
+/dev-server/apps/backend/src/Shared/obj/Debug/net9.0/Asap.Shared.AssemblyInfoInputs.cache
+/dev-server/apps/backend/src/Shared/obj/Debug/net9.0/Asap.Shared.AssemblyInfo.cs
+/dev-server/apps/backend/src/Shared/obj/Debug/net9.0/Asap.Shared.csproj.CoreCompileInputs.cache
+/dev-server/apps/backend/src/Shared/obj/Debug/net9.0/Asap.Shared.xml
+/dev-server/apps/backend/src/Shared/bin/Debug/net9.0/Asap.Shared.deps.json
+/dev-server/apps/backend/src/Shared/bin/Debug/net9.0/Asap.Shared.dll
+/dev-server/apps/backend/src/Shared/bin/Debug/net9.0/Asap.Shared.pdb
+/dev-server/apps/backend/src/Shared/bin/Debug/net9.0/Asap.Shared.xml
+/dev-server/apps/backend/src/Shared/obj/Debug/net9.0/Asap.Shared.dll
+/dev-server/apps/backend/src/Shared/obj/Debug/net9.0/refint/Asap.Shared.dll
+/dev-server/apps/backend/src/Shared/obj/Debug/net9.0/Asap.Shared.pdb
+/dev-server/apps/backend/src/Shared/obj/Debug/net9.0/ref/Asap.Shared.dll

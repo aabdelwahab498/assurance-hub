@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Asap.Architecture.Tests</name>
+    </assembly>
+    <members>
+        <member name="T:Asap.Architecture.Tests.LayerDependencyTests">
+            <summary>
+            Guards the Clean Architecture dependency rule at build time.
+            These tests fail the build if an inner layer starts referencing an outer one.
+            </summary>
+        </member>
+    </members>
+</doc>

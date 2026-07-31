@@ -9,26 +9,74 @@ namespace Asap.Architecture.Tests;
 /// </summary>
 public sealed class LayerDependencyTests
 {
+    private static readonly Assembly Shared = typeof(Asap.Shared.Results.Result).Assembly;
+    private static readonly Assembly Domain = typeof(Asap.Domain.Primitives.Entity).Assembly;
+    private static readonly Assembly Application = typeof(Asap.Application.DependencyInjection).Assembly;
+    private static readonly Assembly Modules = typeof(Asap.Modules.ModuleRegistry).Assembly;
+    private static readonly Assembly Infrastructure = typeof(Asap.Infrastructure.DependencyInjection).Assembly;
+
     private static IEnumerable<string> ReferencesOf(Assembly assembly) =>
-        assembly.GetReferencedAssemblies().Select(a => a.Name!).Where(n => n.StartsWith("Asap.", StringComparison.Ordinal));
+        assembly.GetReferencedAssemblies()
+            .Select(a => a.Name!)
+            .Where(n => n.StartsWith("Asap.", StringComparison.Ordinal));
+
+    private static IEnumerable<string> AllReferencesOf(Assembly assembly) =>
+        assembly.GetReferencedAssemblies().Select(a => a.Name!);
 
     [Fact]
-    public void Shared_Has_No_Internal_Dependencies() =>
-        Assert.Empty(ReferencesOf(typeof(Shared.Results.Result).Assembly));
+    public void Shared_Has_No_Internal_Dependencies() => Assert.Empty(ReferencesOf(Shared));
 
     [Fact]
     public void Domain_Depends_Only_On_Shared() =>
-        Assert.All(ReferencesOf(typeof(Domain.Primitives.Entity).Assembly), name => Assert.Equal("Asap.Shared", name));
+        Assert.All(ReferencesOf(Domain), name => Assert.Equal("Asap.Shared", name));
 
     [Fact]
     public void Application_Does_Not_Depend_On_Infrastructure() =>
-        Assert.DoesNotContain("Asap.Infrastructure", ReferencesOf(typeof(Application.DependencyInjection).Assembly));
+        Assert.DoesNotContain("Asap.Infrastructure", ReferencesOf(Application));
 
     [Fact]
     public void Application_Does_Not_Depend_On_Api() =>
-        Assert.DoesNotContain("Asap.Api", ReferencesOf(typeof(Application.DependencyInjection).Assembly));
+        Assert.DoesNotContain("Asap.Api", ReferencesOf(Application));
+
+    [Fact]
+    public void Modules_Do_Not_Depend_On_Infrastructure_Or_Api()
+    {
+        Assert.DoesNotContain("Asap.Infrastructure", ReferencesOf(Modules));
+        Assert.DoesNotContain("Asap.Api", ReferencesOf(Modules));
+    }
 
     [Fact]
     public void Domain_Does_Not_Depend_On_Application() =>
-        Assert.DoesNotContain("Asap.Application", ReferencesOf(typeof(Domain.Primitives.Entity).Assembly));
+        Assert.DoesNotContain("Asap.Application", ReferencesOf(Domain));
+
+    [Fact]
+    public void Domain_And_Shared_Are_Framework_Agnostic()
+    {
+        foreach (var assembly in new[] { Shared, Domain })
+        {
+            Assert.DoesNotContain(
+                AllReferencesOf(assembly),
+                name => name.StartsWith("Microsoft.AspNetCore", StringComparison.Ordinal)
+                    || name.StartsWith("Microsoft.EntityFrameworkCore", StringComparison.Ordinal));
+        }
+    }
+
+    [Fact]
+    public void Application_Does_Not_Depend_On_AspNetCore() =>
+        Assert.DoesNotContain(
+            AllReferencesOf(Application),
+            name => name.StartsWith("Microsoft.AspNetCore", StringComparison.Ordinal));
+
+    [Fact]
+    public void No_Controllers_Or_Persistence_Types_Exist()
+    {
+        foreach (var assembly in new[] { Shared, Domain, Application, Modules, Infrastructure })
+        {
+            Assert.DoesNotContain(
+                assembly.GetTypes(),
+                type => type.Name.EndsWith("Controller", StringComparison.Ordinal)
+                    || type.Name.EndsWith("DbContext", StringComparison.Ordinal)
+                    || type.Name.EndsWith("Repository", StringComparison.Ordinal));
+        }
+    }
 }

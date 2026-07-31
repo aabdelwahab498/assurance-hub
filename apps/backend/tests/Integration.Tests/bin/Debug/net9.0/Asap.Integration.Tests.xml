@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Asap.Integration.Tests</name>
+    </assembly>
+    <members>
+        <member name="T:Asap.Integration.Tests.ApiFactory">
+            <summary>
+            Boots the real host in-memory. No external dependency is required because none is wired,
+            which is exactly what this volume must prove.
+            </summary>
+        </member>
+        <member name="T:Asap.Integration.Tests.IntegrationTestBase">
+            <summary>Base class for integration tests; owns the shared host and a configured client.</summary>
+        </member>
+        <member name="M:Asap.Integration.Tests.IntegrationTestBase.#ctor(Asap.Integration.Tests.ApiFactory)">
+            <summary>Base class for integration tests; owns the shared host and a configured client.</summary>
+        </member>
+    </members>
+</doc>

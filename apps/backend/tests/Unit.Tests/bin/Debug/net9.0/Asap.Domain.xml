@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Asap.Domain</name>
+    </assembly>
+    <members>
+        <member name="T:Asap.Domain.Primitives.Entity">
+            <summary>Identity-based entity base type.</summary>
+        </member>
+        <member name="M:Asap.Domain.Primitives.Entity.#ctor(System.Guid)">
+            <summary>Identity-based entity base type.</summary>
+        </member>
+        <member name="T:Asap.Domain.Primitives.AggregateRoot">
+            <summary>Consistency and transaction boundary. Only aggregates are persisted directly.</summary>
+        </member>
+        <member name="M:Asap.Domain.Primitives.AggregateRoot.#ctor(System.Guid)">
+            <summary>Consistency and transaction boundary. Only aggregates are persisted directly.</summary>
+        </member>
+        <member name="T:Asap.Domain.Primitives.ValueObject">
+            <summary>Structural-equality value object base type.</summary>
+        </member>
+        <member name="T:Asap.Domain.Primitives.ITenantOwned">
+            <summary>Marks an aggregate as tenant-scoped; enforced by a global query filter later.</summary>
+        </member>
+        <member name="T:Asap.Domain.Primitives.IAuditable">
+            <summary>Auditing contract mirrored from the frozen frontend AuditableEntity contract.</summary>
+        </member>
+    </members>
+</doc>

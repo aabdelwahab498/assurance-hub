@@ -1,0 +1,415 @@
+{
+  "format": 1,
+  "restore": {
+    "/dev-server/apps/backend/src/Api/Asap.Api.csproj": {}
+  },
+  "projects": {
+    "/dev-server/apps/backend/src/Api/Asap.Api.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/dev-server/apps/backend/src/Api/Asap.Api.csproj",
+        "projectName": "Asap.Api",
+        "projectPath": "/dev-server/apps/backend/src/Api/Asap.Api.csproj",
+        "packagesPath": "/root/.nuget/packages/",
+        "outputPath": "/dev-server/apps/backend/src/Api/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/root/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/dev-server/apps/backend/src/Infrastructure/Asap.Infrastructure.csproj": {
+                "projectPath": "/dev-server/apps/backend/src/Infrastructure/Asap.Infrastructure.csproj"
+              },
+              "/dev-server/apps/backend/src/Modules/Asap.Modules.csproj": {
+                "projectPath": "/dev-server/apps/backend/src/Modules/Asap.Modules.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.OpenApi": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/nix/store/3rsjlg424jzjaqnq8r85inhb6crp7p33-dotnet-sdk-9.0.311/share/dotnet/sdk/9.0.311/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/dev-server/apps/backend/src/Application/Asap.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/dev-server/apps/backend/src/Application/Asap.Application.csproj",
+        "projectName": "Asap.Application",
+        "projectPath": "/dev-server/apps/backend/src/Application/Asap.Application.csproj",
+        "packagesPath": "/root/.nuget/packages/",
+        "outputPath": "/dev-server/apps/backend/src/Application/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/root/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/dev-server/apps/backend/src/Domain/Asap.Domain.csproj": {
+                "projectPath": "/dev-server/apps/backend/src/Domain/Asap.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.Extensions.DependencyInjection.Abstractions": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/nix/store/3rsjlg424jzjaqnq8r85inhb6crp7p33-dotnet-sdk-9.0.311/share/dotnet/sdk/9.0.311/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/dev-server/apps/backend/src/Domain/Asap.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/dev-server/apps/backend/src/Domain/Asap.Domain.csproj",
+        "projectName": "Asap.Domain",
+        "projectPath": "/dev-server/apps/backend/src/Domain/Asap.Domain.csproj",
+        "packagesPath": "/root/.nuget/packages/",
+        "outputPath": "/dev-server/apps/backend/src/Domain/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/root/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/dev-server/apps/backend/src/Shared/Asap.Shared.csproj": {
+                "projectPath": "/dev-server/apps/backend/src/Shared/Asap.Shared.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/nix/store/3rsjlg424jzjaqnq8r85inhb6crp7p33-dotnet-sdk-9.0.311/share/dotnet/sdk/9.0.311/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/dev-server/apps/backend/src/Infrastructure/Asap.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/dev-server/apps/backend/src/Infrastructure/Asap.Infrastructure.csproj",
+        "projectName": "Asap.Infrastructure",
+        "projectPath": "/dev-server/apps/backend/src/Infrastructure/Asap.Infrastructure.csproj",
+        "packagesPath": "/root/.nuget/packages/",
+        "outputPath": "/dev-server/apps/backend/src/Infrastructure/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/root/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/dev-server/apps/backend/src/Application/Asap.Application.csproj": {
+                "projectPath": "/dev-server/apps/backend/src/Application/Asap.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/nix/store/3rsjlg424jzjaqnq8r85inhb6crp7p33-dotnet-sdk-9.0.311/share/dotnet/sdk/9.0.311/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/dev-server/apps/backend/src/Modules/Asap.Modules.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/dev-server/apps/backend/src/Modules/Asap.Modules.csproj",
+        "projectName": "Asap.Modules",
+        "projectPath": "/dev-server/apps/backend/src/Modules/Asap.Modules.csproj",
+        "packagesPath": "/root/.nuget/packages/",
+        "outputPath": "/dev-server/apps/backend/src/Modules/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/root/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/dev-server/apps/backend/src/Application/Asap.Application.csproj": {
+                "projectPath": "/dev-server/apps/backend/src/Application/Asap.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/nix/store/3rsjlg424jzjaqnq8r85inhb6crp7p33-dotnet-sdk-9.0.311/share/dotnet/sdk/9.0.311/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/dev-server/apps/backend/src/Shared/Asap.Shared.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/dev-server/apps/backend/src/Shared/Asap.Shared.csproj",
+        "projectName": "Asap.Shared",
+        "projectPath": "/dev-server/apps/backend/src/Shared/Asap.Shared.csproj",
+        "packagesPath": "/root/.nuget/packages/",
+        "outputPath": "/dev-server/apps/backend/src/Shared/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/root/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/nix/store/3rsjlg424jzjaqnq8r85inhb6crp7p33-dotnet-sdk-9.0.311/share/dotnet/sdk/9.0.311/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

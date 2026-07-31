@@ -13,11 +13,13 @@ builder.Services
 
 var app = builder.Build();
 
-// Platform middleware pipeline only. No business endpoints exist in Volume 1.
 app.UseAsapPipeline();
 app.MapPlatformEndpoints();
 
+// Module endpoints will be attached to this versioned group from Volume 3 onward.
+_ = app.MapApiVersion(ApiVersions.Current);
+
 await app.RunAsync();
 
-/// <summary>Exposed for integration/architecture tests.</summary>
+/// <summary>Exposed so integration tests can boot the real host through WebApplicationFactory.</summary>
 public partial class Program;

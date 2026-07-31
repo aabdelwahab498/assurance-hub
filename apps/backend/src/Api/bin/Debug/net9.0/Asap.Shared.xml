@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Asap.Shared</name>
+    </assembly>
+    <members>
+        <member name="T:Asap.Shared.Abstractions.ICurrentUser">
+            <summary>
+            The authenticated principal for the current execution scope.
+            Volume 2 exposes the contract only; identity issuance arrives in Volume 3.
+            </summary>
+        </member>
+        <member name="T:Asap.Shared.Abstractions.AsapClaimTypes">
+            <summary>Claim type names shared by the API, the AI platform and the workers.</summary>
+        </member>
+        <member name="T:Asap.Shared.Abstractions.IClock">
+            <summary>Deterministic, testable clock. Never call DateTime.UtcNow directly.</summary>
+        </member>
+        <member name="T:Asap.Shared.Abstractions.IAppLogger`1">
+            <summary>Structured logging abstraction so the Application layer stays provider-agnostic.</summary>
+        </member>
+        <member name="T:Asap.Shared.Abstractions.IConfigurationProvider`1">
+            <summary>Strongly typed configuration access, bound and validated at startup.</summary>
+        </member>
+        <member name="T:Asap.Shared.Abstractions.ICorrelationContext">
+            <summary>Ambient request correlation for tracing across API, workers and AI platform.</summary>
+        </member>
+        <member name="T:Asap.Shared.Abstractions.ITenantContext">
+            <summary>Ambient tenant/workspace scope. Every persistence query must be tenant-filtered.</summary>
+        </member>
+        <member name="T:Asap.Shared.Abstractions.IPermissionContext">
+            <summary>Authorization surface. Permission strings mirror packages/contracts Permission enum.</summary>
+        </member>
+        <member name="T:Asap.Shared.Events.IDomainEvent">
+            <summary>Something that happened inside a single aggregate. In-process only.</summary>
+        </member>
+        <member name="T:Asap.Shared.Events.IIntegrationEvent">
+            <summary>Cross-module / cross-service fact. Mirrors packages/contracts event catalog.</summary>
+        </member>
+        <member name="T:Asap.Shared.Events.IEventBus">
+            <summary>Publish abstraction. Implementations (in-memory, broker) live in Infrastructure.</summary>
+        </member>
+        <member name="T:Asap.Shared.Exceptions.AsapException">
+            <summary>Base type for all platform exceptions. Reserved for unexpected/unrecoverable faults.</summary>
+        </member>
+        <member name="T:Asap.Shared.Results.ErrorCode">
+            <summary>Canonical error codes. Mirrors packages/contracts/common/errors.ts.</summary>
+        </member>
+        <member name="T:Asap.Shared.Results.Error">
+            <summary>Immutable, transport-agnostic error descriptor.</summary>
+        </member>
+        <member name="M:Asap.Shared.Results.Error.#ctor(Asap.Shared.Results.ErrorCode,System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String[]})">
+            <summary>Immutable, transport-agnostic error descriptor.</summary>
+        </member>
+        <member name="T:Asap.Shared.Results.Result">
+            <summary>Railway-oriented result. Application code never throws for expected failures.</summary>
+        </member>
+        <member name="T:Asap.Shared.Results.Result`1">
+            <summary>Result carrying a value on success.</summary>
+        </member>
+        <member name="T:Asap.Shared.Results.ResultExtensions">
+            <summary>Functional helpers so call sites never branch on <c>IsSuccess</c> by hand.</summary>
+        </member>
+        <member name="T:Asap.Shared.Validation.IValidator`1">
+            <summary>Validation abstraction. Keeps the Application layer free of any validation library.</summary>
+        </member>
+    </members>
+</doc>
