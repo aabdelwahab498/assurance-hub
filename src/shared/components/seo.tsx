@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { ToneBadge } from "./badges";
+import type { TokenTone } from "@/shared/utils/mappings";
 import type {
   AccessibilityMatrixCell,
   AdvisorSuggestion,
@@ -36,22 +37,22 @@ import type {
   SchemaEntity,
   SeoIssue,
   TaskBoardColumn,
-  TimeSeriesPoint,
   WebVital,
 } from "@/services/seo/types";
+import type { TimeSeriesPoint } from "@/shared/types";
 
 /* --------------------------------------------------------------- gauge */
 
-export type ScoreTone = "success" | "warning" | "danger";
+export type ScoreTone = "success" | "medium" | "critical";
 
 export function scoreTone(score: number): ScoreTone {
-  return score >= 80 ? "success" : score >= 55 ? "warning" : "danger";
+  return score >= 80 ? "success" : score >= 55 ? "medium" : "critical";
 }
 
 const toneStroke: Record<ScoreTone, string> = {
   success: "var(--chart-2)",
-  warning: "var(--chart-4)",
-  danger: "var(--destructive)",
+  medium: "var(--chart-4)",
+  critical: "var(--destructive)",
 };
 
 export interface SeoScoreGaugeProps {
@@ -192,12 +193,12 @@ export interface IssueExplorerProps {
   className?: string;
 }
 
-const severityTone: Record<string, "danger" | "warning" | "info" | "neutral"> = {
-  critical: "danger",
-  high: "danger",
-  medium: "warning",
-  low: "info",
-  info: "neutral",
+const severityTone: Record<string, TokenTone> = {
+  critical: "critical",
+  high: "high",
+  medium: "medium",
+  low: "low",
+  info: "muted",
 };
 
 /** Dense list of SEO findings with severity, status and URL context. */
@@ -221,7 +222,7 @@ export function IssueExplorer({ issues, selectedId, onSelect, emptyMessage, clas
               selectedId === issue.id && "bg-accent",
             )}
           >
-            <ToneBadge tone={severityTone[issue.severity] ?? "neutral"} className="mt-0.5 shrink-0 capitalize">
+            <ToneBadge tone={severityTone[issue.severity] ?? "muted"} className="mt-0.5 shrink-0 capitalize">
               {issue.severity}
             </ToneBadge>
             <span className="min-w-0 flex-1">
@@ -267,7 +268,7 @@ export function RecommendationPanel({
             <CardTitle className="text-sm">{suggestion.title}</CardTitle>
             <CardDescription className="truncate font-mono text-[11px]">{suggestion.url}</CardDescription>
           </div>
-          <ToneBadge tone={suggestion.status === "accepted" ? "success" : suggestion.status === "rejected" ? "danger" : "info"} className="capitalize">
+          <ToneBadge tone={suggestion.status === "accepted" ? "success" : suggestion.status === "rejected" ? "critical" : "info"} className="capitalize">
             {suggestion.status}
           </ToneBadge>
         </div>
@@ -326,7 +327,7 @@ export function SchemaViewer({ entity }: { entity: SchemaEntity }) {
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-1.5">
         <Badge variant="outline" className="text-[10px]">{entity.customName ?? entity.type}</Badge>
-        <ToneBadge tone={entity.valid ? "success" : "danger"}>{entity.valid ? "Valid" : "Invalid"}</ToneBadge>
+        <ToneBadge tone={entity.valid ? "success" : "critical"}>{entity.valid ? "Valid" : "Invalid"}</ToneBadge>
         <Badge variant="outline" className="text-[10px]">Required {entity.requiredCoverage}%</Badge>
         <Badge variant="outline" className="text-[10px]">Recommended {entity.recommendedCoverage}%</Badge>
       </div>
@@ -358,7 +359,7 @@ export function SchemaCoverageGrid({ coverage }: { coverage: SchemaCoverage[] })
         <div key={row.type} className="rounded-lg border border-border p-3">
           <div className="flex items-center justify-between gap-2">
             <p className="text-sm font-medium">{row.type}</p>
-            <ToneBadge tone={row.status === "complete" ? "success" : row.status === "partial" ? "warning" : "danger"} className="capitalize">
+            <ToneBadge tone={row.status === "complete" ? "success" : row.status === "partial" ? "medium" : "critical"} className="capitalize">
               {row.status}
             </ToneBadge>
           </div>
@@ -395,7 +396,7 @@ export function PerformanceTimeline({ data, metric = "lcp" }: { data: TimeSeries
 }
 
 export function WebVitalCard({ vital }: { vital: WebVital }) {
-  const tone = vital.rating === "good" ? "success" : vital.rating === "needs-improvement" ? "warning" : "danger";
+  const tone: TokenTone = vital.rating === "good" ? "success" : vital.rating === "needs-improvement" ? "medium" : "critical";
   return (
     <div className="rounded-lg border border-border p-3">
       <div className="flex items-center justify-between">
@@ -441,7 +442,7 @@ export function AccessibilityMatrix({ cells }: { cells: AccessibilityMatrixCell[
             <tr key={cell.criterion} className="hover:bg-accent/30">
               <td className="px-3 py-2">
                 <span className="font-mono text-[11px] text-muted-foreground">{cell.criterion}</span>{" "}
-                <span className="text-[13px]">{cell.label}</span>
+                <span className="text-[13px]">{cell.principle}</span>
               </td>
               <td className="px-3 py-2 text-xs">{cell.level}</td>
               <td className="px-3 py-2">
@@ -469,7 +470,7 @@ export function ContentScoreCard({ analysis, onOpen }: { analysis: ContentAnalys
           <p className="truncate text-sm font-medium">{analysis.title}</p>
           <p className="truncate font-mono text-[11px] text-muted-foreground">{analysis.url}</p>
         </div>
-        <ToneBadge tone={scoreTone(analysis.score)}>{analysis.score}</ToneBadge>
+        <ToneBadge tone={scoreTone(analysis.contentScore)}>{analysis.contentScore}</ToneBadge>
       </div>
       <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[11px] sm:grid-cols-4">
         <div>
@@ -478,15 +479,15 @@ export function ContentScoreCard({ analysis, onOpen }: { analysis: ContentAnalys
         </div>
         <div>
           <dt className="text-muted-foreground">Readability</dt>
-          <dd className="font-mono tabular-nums">{analysis.readability.score}</dd>
+          <dd className="font-mono tabular-nums">{analysis.readability.fleschKincaid}</dd>
         </div>
         <div>
           <dt className="text-muted-foreground">Semantic</dt>
           <dd className="font-mono tabular-nums">{analysis.semanticCoverage}%</dd>
         </div>
         <div>
-          <dt className="text-muted-foreground">Duplication</dt>
-          <dd className="font-mono tabular-nums">{analysis.duplicationRatio}%</dd>
+          <dt className="text-muted-foreground">Freshness</dt>
+          <dd className="font-mono tabular-nums">{analysis.freshnessDays}d</dd>
         </div>
       </dl>
       {onOpen && (
