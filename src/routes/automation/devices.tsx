@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { DeviceLabPage } from "@/features/automation/pages/devices-page";
 
 export const Route = createFileRoute("/automation/devices")({
   head: () => ({
@@ -10,12 +10,5 @@ export const Route = createFileRoute("/automation/devices")({
       { property: "og:description", content: "Mobile device pool, OS versions and availability." },
     ],
   }),
-  component: () => (
-    <ModulePlaceholder
-      title="Device Lab"
-      description="Mobile device pool, OS versions and availability."
-      volume={2}
-      scope={["Device Pool", "OS Versions", "Availability", "Reservations"]}
-    />
-  ),
+  component: DeviceLabPage,
 });
