@@ -24,7 +24,8 @@ export interface NavItem {
 }
 
 export const navItems: NavItem[] = [
-  { label: "Dashboard", to: "/", icon: LayoutDashboard, volume: 1, shortcut: "G D" },
+  { label: "Home", to: "/", icon: Sparkle, volume: 1, shortcut: "G H" },
+  { label: "Dashboard", to: "/dashboard", icon: LayoutDashboard, volume: 1, shortcut: "G D" },
   { label: "Projects", to: "/projects", icon: Boxes, volume: 1, shortcut: "G P" },
   { label: "Automation", to: "/automation", icon: FlaskConical, volume: 2 },
   { label: "Security", to: "/security", icon: ShieldCheck, volume: 3 },
