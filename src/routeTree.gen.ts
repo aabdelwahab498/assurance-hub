@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AiAnalysisRouteImport } from './routes/ai-analysis'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AutomationRouteRouteImport } from './routes/automation/route'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as FixCenterRouteImport } from './routes/fix-center'
 import { Route as QualityRouteImport } from './routes/quality'
 import { Route as ReleaseRouteRouteImport } from './routes/release/route'
@@ -138,6 +139,11 @@ const AuthRoute = AuthRouteImport.update({
 const AutomationRouteRoute = AutomationRouteRouteImport.update({
   id: '/automation',
   path: '/automation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FixCenterRoute = FixCenterRouteImport.update({
@@ -682,6 +688,7 @@ export interface FileRoutesByFullPath {
   '/seo': typeof SeoRouteRouteWithChildren
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
+  '/dashboard': typeof DashboardRoute
   '/fix-center': typeof FixCenterRoute
   '/quality': typeof QualityRoute
   '/reports': typeof ReportsRoute
@@ -789,6 +796,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
+  '/dashboard': typeof DashboardRoute
   '/fix-center': typeof FixCenterRoute
   '/quality': typeof QualityRoute
   '/reports': typeof ReportsRoute
@@ -902,6 +910,7 @@ export interface FileRoutesById {
   '/seo': typeof SeoRouteRouteWithChildren
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
+  '/dashboard': typeof DashboardRoute
   '/fix-center': typeof FixCenterRoute
   '/quality': typeof QualityRoute
   '/reports': typeof ReportsRoute
@@ -1016,6 +1025,7 @@ export interface FileRouteTypes {
     | '/seo'
     | '/ai-analysis'
     | '/auth'
+    | '/dashboard'
     | '/fix-center'
     | '/quality'
     | '/reports'
@@ -1123,6 +1133,7 @@ export interface FileRouteTypes {
     | '/'
     | '/ai-analysis'
     | '/auth'
+    | '/dashboard'
     | '/fix-center'
     | '/quality'
     | '/reports'
@@ -1235,6 +1246,7 @@ export interface FileRouteTypes {
     | '/seo'
     | '/ai-analysis'
     | '/auth'
+    | '/dashboard'
     | '/fix-center'
     | '/quality'
     | '/reports'
@@ -1348,6 +1360,7 @@ export interface RootRouteChildren {
   SeoRouteRoute: typeof SeoRouteRouteWithChildren
   AiAnalysisRoute: typeof AiAnalysisRoute
   AuthRoute: typeof AuthRoute
+  DashboardRoute: typeof DashboardRoute
   FixCenterRoute: typeof FixCenterRoute
   QualityRoute: typeof QualityRoute
   ReportsRoute: typeof ReportsRoute
@@ -1385,6 +1398,13 @@ declare module '@tanstack/react-router' {
       path: '/automation'
       fullPath: '/automation'
       preLoaderRoute: typeof AutomationRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fix-center': {
@@ -2400,6 +2420,7 @@ const rootRouteChildren: RootRouteChildren = {
   SeoRouteRoute: SeoRouteRouteWithChildren,
   AiAnalysisRoute: AiAnalysisRoute,
   AuthRoute: AuthRoute,
+  DashboardRoute: DashboardRoute,
   FixCenterRoute: FixCenterRoute,
   QualityRoute: QualityRoute,
   ReportsRoute: ReportsRoute,
