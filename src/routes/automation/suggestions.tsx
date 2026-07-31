@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { SuggestionsPage } from "@/features/automation/pages/suggestions-page";
 
 export const Route = createFileRoute("/automation/suggestions")({
   head: () => ({
@@ -10,12 +10,5 @@ export const Route = createFileRoute("/automation/suggestions")({
       { property: "og:description", content: "Coverage gaps, flaky test remediation and selector healing proposals." },
     ],
   }),
-  component: () => (
-    <ModulePlaceholder
-      title="AI Suggestions"
-      description="Coverage gaps, flaky test remediation and selector healing proposals."
-      volume={2}
-      scope={["Coverage Gaps", "Flaky Fixes", "Selector Healing", "Impact"]}
-    />
-  ),
+  component: SuggestionsPage,
 });

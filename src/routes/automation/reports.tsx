@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { ReportsPage } from "@/features/automation/pages/reports-page";
 
 export const Route = createFileRoute("/automation/reports")({
   head: () => ({
@@ -10,12 +10,5 @@ export const Route = createFileRoute("/automation/reports")({
       { property: "og:description", content: "Execution reports, trends and exportable summaries." },
     ],
   }),
-  component: () => (
-    <ModulePlaceholder
-      title="Automation Reports"
-      description="Execution reports, trends and exportable summaries."
-      volume={2}
-      scope={["Trend Reports", "Suite Reports", "Exports", "Scheduled Delivery"]}
-    />
-  ),
+  component: ReportsPage,
 });

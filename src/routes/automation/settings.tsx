@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { AutomationSettingsPage } from "@/features/automation/pages/settings-page";
 
 export const Route = createFileRoute("/automation/settings")({
   head: () => ({
@@ -10,12 +10,5 @@ export const Route = createFileRoute("/automation/settings")({
       { property: "og:description", content: "Runner defaults, retries, timeouts and notification policies." },
     ],
   }),
-  component: () => (
-    <ModulePlaceholder
-      title="Automation Settings"
-      description="Runner defaults, retries, timeouts and notification policies."
-      volume={2}
-      scope={["Runner Defaults", "Retries", "Timeouts", "Notifications"]}
-    />
-  ),
+  component: AutomationSettingsPage,
 });
