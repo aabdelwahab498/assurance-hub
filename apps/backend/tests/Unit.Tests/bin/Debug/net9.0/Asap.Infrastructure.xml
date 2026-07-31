@@ -34,6 +34,54 @@
         <member name="P:Asap.Infrastructure.Authentication.JwtOptions.Authority">
             <summary>Discovery document used once a real identity provider exists. Never a secret.</summary>
         </member>
+        <member name="T:Asap.Infrastructure.Caching.CacheHealthCheck">
+            <summary>Readiness probe for Redis. Reports healthy when the memory provider is selected.</summary>
+        </member>
+        <member name="M:Asap.Infrastructure.Caching.CacheHealthCheck.#ctor(Asap.Infrastructure.Caching.RedisConnectionProvider,Microsoft.Extensions.Options.IOptions{Asap.Infrastructure.Caching.CacheOptions})">
+            <summary>Readiness probe for Redis. Reports healthy when the memory provider is selected.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Caching.CacheProvider">
+            <summary>Which cache adapter the composition root selects.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Caching.CacheOptions">
+            <summary>Non-secret cache settings bound from <c>Asap:Cache</c>.</summary>
+        </member>
+        <member name="P:Asap.Infrastructure.Caching.CacheOptions.ConnectionString">
+            <summary>StackExchange.Redis configuration string, supplied by the environment.</summary>
+        </member>
+        <member name="P:Asap.Infrastructure.Caching.CacheOptions.KeyPrefix">
+            <summary>Prefix applied to every key so multiple environments can share one Redis instance.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Caching.CachingSetup">
+            <summary>Configuration-driven cache provider selection. No business cache entry is registered.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Caching.JsonPayloadSerializer">
+            <summary>Default serializer for cache and message payloads. The only place JSON settings are defined.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Caching.MemoryCacheService">
+            <summary>
+            Single-node cache adapter. Default for local development, tests and any deployment without Redis.
+            Values are serialized so behaviour matches the distributed adapter exactly.
+            </summary>
+        </member>
+        <member name="M:Asap.Infrastructure.Caching.MemoryCacheService.#ctor(Microsoft.Extensions.Caching.Memory.IMemoryCache,Asap.Shared.Abstractions.IPayloadSerializer,Microsoft.Extensions.Options.IOptions{Asap.Infrastructure.Caching.CacheOptions})">
+            <summary>
+            Single-node cache adapter. Default for local development, tests and any deployment without Redis.
+            Values are serialized so behaviour matches the distributed adapter exactly.
+            </summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Caching.RedisConnectionProvider">
+            <summary>Lazily establishes and shares the multiplexer so the app boots even when Redis is down.</summary>
+        </member>
+        <member name="M:Asap.Infrastructure.Caching.RedisConnectionProvider.#ctor(Microsoft.Extensions.Options.IOptions{Asap.Infrastructure.Caching.CacheOptions})">
+            <summary>Lazily establishes and shares the multiplexer so the app boots even when Redis is down.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Caching.RedisCacheService">
+            <summary>Distributed cache adapter. Selected when <c>Asap:Cache:Provider</c> is <c>Redis</c>.</summary>
+        </member>
+        <member name="M:Asap.Infrastructure.Caching.RedisCacheService.#ctor(Asap.Infrastructure.Caching.RedisConnectionProvider,Asap.Shared.Abstractions.IPayloadSerializer,Microsoft.Extensions.Options.IOptions{Asap.Infrastructure.Caching.CacheOptions})">
+            <summary>Distributed cache adapter. Selected when <c>Asap:Cache:Provider</c> is <c>Redis</c>.</summary>
+        </member>
         <member name="T:Asap.Infrastructure.Configuration.OptionsConfigurationProvider`1">
             <summary>Adapts the options pattern to the layer-neutral configuration port.</summary>
         </member>
@@ -45,9 +93,10 @@
         </member>
         <member name="T:Asap.Infrastructure.DependencyInjection">
             <summary>
-            Composition root for adapters. Volume 2 wires only runtime primitives: clock, logging,
-            configuration, claims-based contexts and the authentication scheme.
-            Database, cache, broker, storage and search adapters arrive in Volume 2.2.
+            Composition root for adapters. Volume 2.1 wired the runtime primitives (clock, logging,
+            configuration, claims contexts, authentication). Volume 2.2 adds the infrastructure runtime:
+            PostgreSQL, cache, message broker, telemetry and their readiness probes.
+            No entity, repository or business adapter exists.
             </summary>
         </member>
         <member name="T:Asap.Infrastructure.Logging.AppLogger`1">
@@ -55,6 +104,153 @@
         </member>
         <member name="M:Asap.Infrastructure.Logging.AppLogger`1.#ctor(Microsoft.Extensions.Logging.ILogger{`0})">
             <summary>Adapts <see cref="T:Microsoft.Extensions.Logging.ILogger`1"/> to the provider-agnostic <see cref="T:Asap.Shared.Abstractions.IAppLogger`1"/> port.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Messaging.InMemoryMessageBus">
+            <summary>
+            In-process transport used for development, tests and any environment without a broker.
+            It honours the same envelope, retry and dead-letter semantics as the RabbitMQ adapter so switching
+            transports never changes consumer code.
+            </summary>
+        </member>
+        <member name="M:Asap.Infrastructure.Messaging.InMemoryMessageBus.#ctor(Asap.Shared.Abstractions.IPayloadSerializer,Asap.Shared.Abstractions.IClock,Asap.Shared.Abstractions.IAppLogger{Asap.Infrastructure.Messaging.InMemoryMessageBus},Microsoft.Extensions.Options.IOptions{Asap.Infrastructure.Messaging.MessagingOptions})">
+            <summary>
+            In-process transport used for development, tests and any environment without a broker.
+            It honours the same envelope, retry and dead-letter semantics as the RabbitMQ adapter so switching
+            transports never changes consumer code.
+            </summary>
+        </member>
+        <member name="P:Asap.Infrastructure.Messaging.InMemoryMessageBus.DeadLetters">
+            <summary>Exposed for diagnostics and tests only.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Messaging.MessagingHealthCheck">
+            <summary>Readiness probe for RabbitMQ. Healthy by definition when the in-memory transport is selected.</summary>
+        </member>
+        <member name="M:Asap.Infrastructure.Messaging.MessagingHealthCheck.#ctor(Asap.Infrastructure.Messaging.RabbitMqConnectionProvider,Microsoft.Extensions.Options.IOptions{Asap.Infrastructure.Messaging.MessagingOptions})">
+            <summary>Readiness probe for RabbitMQ. Healthy by definition when the in-memory transport is selected.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Messaging.MessageTransport">
+            <summary>Which transport backs <see cref="T:Asap.Shared.Abstractions.IMessageBus"/>.</summary>
+        </member>
+        <member name="F:Asap.Infrastructure.Messaging.MessageTransport.InMemory">
+            <summary>Development / test transport. In-process, no broker required.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Messaging.MessagingOptions">
+            <summary>Non-secret broker settings bound from <c>Asap:Messaging</c>. Credentials come from the environment.</summary>
+        </member>
+        <member name="P:Asap.Infrastructure.Messaging.MessagingOptions.ConnectionString">
+            <summary>AMQP URI, e.g. <c>amqp://user:pass@rabbitmq:5672/</c>. Injected, never committed.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Messaging.MessagingSetup">
+            <summary>Configuration-driven transport selection for <see cref="T:Asap.Shared.Abstractions.IMessageBus"/>.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Messaging.RabbitMqConnectionProvider">
+            <summary>Owns the single AMQP connection. Connects lazily so the API boots without the broker.</summary>
+        </member>
+        <member name="M:Asap.Infrastructure.Messaging.RabbitMqConnectionProvider.#ctor(Microsoft.Extensions.Options.IOptions{Asap.Infrastructure.Messaging.MessagingOptions})">
+            <summary>Owns the single AMQP connection. Connects lazily so the API boots without the broker.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Messaging.RabbitMqMessageBus">
+            <summary>
+            RabbitMQ transport. Declares the platform topic exchange plus the retry and dead-letter exchanges.
+            It carries no business topic: routing keys are supplied by the caller from Volume 3 onward.
+            </summary>
+        </member>
+        <member name="M:Asap.Infrastructure.Messaging.RabbitMqMessageBus.#ctor(Asap.Infrastructure.Messaging.RabbitMqConnectionProvider,Asap.Shared.Abstractions.IPayloadSerializer,Asap.Shared.Abstractions.IClock,Asap.Shared.Abstractions.IAppLogger{Asap.Infrastructure.Messaging.RabbitMqMessageBus},Microsoft.Extensions.Options.IOptions{Asap.Infrastructure.Messaging.MessagingOptions})">
+            <summary>
+            RabbitMQ transport. Declares the platform topic exchange plus the retry and dead-letter exchanges.
+            It carries no business topic: routing keys are supplied by the caller from Volume 3 onward.
+            </summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Observability.ObservabilitySetup">
+            <summary>
+            OpenTelemetry composition: tracing, metrics and log correlation for the API host.
+            Development exports to the console; a collector endpoint switches on the OTLP exporter.
+            </summary>
+        </member>
+        <member name="M:Asap.Infrastructure.Observability.ObservabilitySetup.AddPlatformOpenTelemetryLogging(Microsoft.Extensions.Logging.ILoggingBuilder,Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>Attaches OpenTelemetry logging so every log record carries the active trace and span id.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Observability.TelemetryOptions">
+            <summary>Non-secret telemetry settings bound from <c>Asap:Telemetry</c>.</summary>
+        </member>
+        <member name="P:Asap.Infrastructure.Observability.TelemetryOptions.ConsoleExporter">
+            <summary>Console exporter is the development default; no collector is required.</summary>
+        </member>
+        <member name="P:Asap.Infrastructure.Observability.TelemetryOptions.OtlpEndpoint">
+            <summary>
+            OTLP collector endpoint, e.g. <c>http://otel-collector:4317</c>. Bound and carried through the
+            deployment profiles, but the OTLP exporter package itself is deferred to Volume 2.3: every
+            published version of <c>OpenTelemetry.Exporter.OpenTelemetryProtocol</c> currently trips the
+            solution's zero-vulnerability build gate (GHSA-4625-4j76-fww9).
+            </summary>
+        </member>
+        <member name="P:Asap.Infrastructure.Observability.TelemetryOptions.TraceSamplingRatio">
+            <summary>Head-based sampling ratio between 0 and 1.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Observability.PlatformTelemetry">
+            <summary>The single ActivitySource name every runtime uses when starting a platform span.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Persistence.DatabaseHealthCheck">
+            <summary>
+            Readiness probe for PostgreSQL. Disabled infrastructure reports <see cref="F:Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus.Healthy"/>
+            with a "disabled" note so a developer machine without Docker is never reported as broken.
+            </summary>
+        </member>
+        <member name="M:Asap.Infrastructure.Persistence.DatabaseHealthCheck.#ctor(Asap.Infrastructure.Persistence.PlatformDbContext,Microsoft.Extensions.Options.IOptions{Asap.Infrastructure.Persistence.DatabaseOptions})">
+            <summary>
+            Readiness probe for PostgreSQL. Disabled infrastructure reports <see cref="F:Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus.Healthy"/>
+            with a "disabled" note so a developer machine without Docker is never reported as broken.
+            </summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Persistence.DatabaseOptions">
+            <summary>
+            Non-secret database settings bound from <c>Asap:Database</c>. The connection string is supplied by
+            the environment (compose / CI / deployment), never committed.
+            </summary>
+        </member>
+        <member name="P:Asap.Infrastructure.Persistence.DatabaseOptions.Enabled">
+            <summary>When false the DbContext is registered but never opens a connection (default for local UI work).</summary>
+        </member>
+        <member name="P:Asap.Infrastructure.Persistence.DatabaseOptions.Schema">
+            <summary>Schema that owns the migrations history table.</summary>
+        </member>
+        <member name="P:Asap.Infrastructure.Persistence.DatabaseOptions.EnableSensitiveDataLogging">
+            <summary>Development convenience only; never enabled outside Development.</summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Persistence.DesignTimeDbContextFactory">
+            <summary>
+            Migration tooling entry point: <c>dotnet ef migrations add &lt;Name&gt; -p src/Infrastructure -s src/Api</c>.
+            It reads <c>ASAP_DATABASE_CONNECTIONSTRING</c> so no connection string is ever committed.
+            No migration exists yet — the platform owns zero tables in Volume 2.2.
+            </summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Persistence.PersistenceSetup">
+            <summary>
+            Registers the database runtime. When <c>Asap:Database:Enabled</c> is false the context is still
+            registered (so the graph resolves) but no connection is ever opened and readiness degrades gracefully.
+            </summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Persistence.PlatformDbContext">
+            <summary>
+            The single EF Core context for the modular monolith. It declares no <c>DbSet</c> because no entity
+            exists yet: bounded contexts contribute their configurations from Volume 3 onward by dropping
+            <see cref="T:Microsoft.EntityFrameworkCore.IEntityTypeConfiguration`1"/> implementations into their module folder — this
+            context discovers them from the Modules assembly at model-build time.
+            </summary>
+        </member>
+        <member name="M:Asap.Infrastructure.Persistence.PlatformDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions{Asap.Infrastructure.Persistence.PlatformDbContext},Microsoft.Extensions.Options.IOptions{Asap.Infrastructure.Persistence.DatabaseOptions})">
+            <summary>
+            The single EF Core context for the modular monolith. It declares no <c>DbSet</c> because no entity
+            exists yet: bounded contexts contribute their configurations from Volume 3 onward by dropping
+            <see cref="T:Microsoft.EntityFrameworkCore.IEntityTypeConfiguration`1"/> implementations into their module folder — this
+            context discovers them from the Modules assembly at model-build time.
+            </summary>
+        </member>
+        <member name="T:Asap.Infrastructure.Persistence.EfUnitOfWork">
+            <summary>EF Core adapter for <see cref="T:Asap.Application.Abstractions.IUnitOfWork"/>. Owns transaction lifetime, nothing else.</summary>
+        </member>
+        <member name="M:Asap.Infrastructure.Persistence.EfUnitOfWork.#ctor(Asap.Infrastructure.Persistence.PlatformDbContext)">
+            <summary>EF Core adapter for <see cref="T:Asap.Application.Abstractions.IUnitOfWork"/>. Owns transaction lifetime, nothing else.</summary>
         </member>
     </members>
 </doc>

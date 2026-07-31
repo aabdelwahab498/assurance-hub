@@ -31,7 +31,10 @@
         </member>
         <member name="T:Asap.Api.Configuration.HealthEndpoints">
             <summary>
-            Infrastructure probes. These are the only endpoints allowed to exist in Volume 2.
+            Infrastructure probes. These are the only endpoints allowed to exist before Volume 3.
+            <c>/health/live</c> answers "is the process up"; <c>/health/ready</c> additionally probes
+            PostgreSQL, Redis and RabbitMQ. Disabled infrastructure never fails readiness — each adapter
+            reports healthy with a "disabled" note so a developer machine without Docker still boots green.
             </summary>
         </member>
         <member name="T:Asap.Api.Configuration.OpenApiSetup">

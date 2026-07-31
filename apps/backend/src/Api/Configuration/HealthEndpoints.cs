@@ -8,7 +8,10 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 namespace Asap.Api.Configuration;
 
 /// <summary>
-/// Infrastructure probes. These are the only endpoints allowed to exist in Volume 2.
+/// Infrastructure probes. These are the only endpoints allowed to exist before Volume 3.
+/// <c>/health/live</c> answers "is the process up"; <c>/health/ready</c> additionally probes
+/// PostgreSQL, Redis and RabbitMQ. Disabled infrastructure never fails readiness — each adapter
+/// reports healthy with a "disabled" note so a developer machine without Docker still boots green.
 /// </summary>
 internal static class HealthEndpoints
 {
@@ -16,12 +19,13 @@ internal static class HealthEndpoints
     {
         endpoints.MapHealthChecks("/health/live", new HealthCheckOptions
         {
-            Predicate = _ => false,
+            Predicate = registration => registration.Tags.Contains("live"),
             ResponseWriter = WriteAsync,
         }).ExcludeFromDescription();
 
         endpoints.MapHealthChecks("/health/ready", new HealthCheckOptions
         {
+            Predicate = registration => registration.Tags.Contains("ready"),
             ResponseWriter = WriteAsync,
         }).ExcludeFromDescription();
 
@@ -44,6 +48,8 @@ internal static class HealthEndpoints
             {
                 name = entry.Key,
                 status = entry.Value.Status.ToString().ToLowerInvariant(),
+                description = entry.Value.Description,
+                durationMs = entry.Value.Duration.TotalMilliseconds,
             }),
         };
 

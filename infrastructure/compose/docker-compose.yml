@@ -1,15 +1,67 @@
-# Local topology for the platform applications only.
-# Data services (PostgreSQL, Redis, RabbitMQ, object storage, search, vector DB) are
-# deliberately NOT declared in Volume 1 — see infrastructure/compose/README.md.
+# Local development topology: platform applications + their infrastructure dependencies.
+# Secrets are development-only placeholders supplied through infrastructure/environments/.env.local.
+# Production credentials are injected by the deployment secret manager and never committed.
 name: asap
 
 services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-asap}
+      POSTGRES_USER: ${POSTGRES_USER:-asap}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-asap}
+    ports: ["5432:5432"]
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-asap} -d ${POSTGRES_DB:-asap}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["6379:6379"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-asap}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-asap}
+    ports: ["5672:5672", "15672:15672"]
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+
   backend:
     build:
       context: ../..
       dockerfile: infrastructure/docker/backend.Dockerfile
     env_file: [../environments/.env.local]
+    environment:
+      ASAP__DATABASE__ENABLED: "true"
+      ASAP__DATABASE__CONNECTIONSTRING: "Host=postgres;Port=5432;Database=${POSTGRES_DB:-asap};Username=${POSTGRES_USER:-asap};Password=${POSTGRES_PASSWORD:-asap}"
+      ASAP__CACHE__PROVIDER: "Redis"
+      ASAP__CACHE__CONNECTIONSTRING: "redis:6379"
+      ASAP__MESSAGING__TRANSPORT: "RabbitMq"
+      ASAP__MESSAGING__CONNECTIONSTRING: "amqp://${RABBITMQ_USER:-asap}:${RABBITMQ_PASSWORD:-asap}@rabbitmq:5672/"
     ports: ["5080:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/health/ready"]
       interval: 30s
@@ -33,4 +85,13 @@ services:
       context: ../..
       dockerfile: infrastructure/docker/workers.Dockerfile
     env_file: [../environments/.env.local]
+    environment:
+      ASAP_MESSAGING_CONNECTIONSTRING: "amqp://${RABBITMQ_USER:-asap}:${RABBITMQ_PASSWORD:-asap}@rabbitmq:5672/"
+    depends_on:
+      rabbitmq: { condition: service_healthy }
     restart: "no"
+
+volumes:
+  postgres-data:
+  redis-data:
+  rabbitmq-data:

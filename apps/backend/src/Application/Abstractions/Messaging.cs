@@ -25,8 +25,5 @@ public interface IQueryHandler<in TQuery, TResponse> where TQuery : IQuery<TResp
     Task<Result<TResponse>> HandleAsync(TQuery query, CancellationToken cancellationToken = default);
 }
 
-/// <summary>Transaction boundary abstraction. Implemented in Infrastructure.</summary>
-public interface IUnitOfWork
-{
-    Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
-}
+// The transaction boundary (IUnitOfWork / ITransaction) lives in Abstractions/Persistence.cs.
+

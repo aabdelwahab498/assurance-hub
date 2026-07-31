@@ -10,5 +10,11 @@
             These tests fail the build if an inner layer starts referencing an outer one.
             </summary>
         </member>
+        <member name="M:Asap.Architecture.Tests.LayerDependencyTests.Only_Infrastructure_Owns_A_DbContext_And_It_Has_No_Entities">
+            <summary>
+            Exactly one DbContext may exist, it must live in Infrastructure, and it must declare no DbSet:
+            Volume 2.2 ships persistence infrastructure without a single entity or table.
+            </summary>
+        </member>
     </members>
 </doc>

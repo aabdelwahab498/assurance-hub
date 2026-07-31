@@ -1,0 +1,55 @@
+# Production profile STRUCTURE only.
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# Every value below is injected by the deployment secret manager at run time.
+# No credential, endpoint or key is committed to this repository.
+name: asap
+
+services:
+  postgres:
+    # Managed PostgreSQL is expected in production; the container stays for parity environments only.
+    profiles: ["self-hosted-data"]
+    restart: always
+
+  redis:
+    profiles: ["self-hosted-data"]
+    restart: always
+
+  rabbitmq:
+    profiles: ["self-hosted-data"]
+    ports: []
+    restart: always
+
+  backend:
+    image: ${BACKEND_IMAGE:-asap/backend:latest}
+    build: !reset null
+    restart: always
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASAP__DATABASE__ENABLED: "true"
+      ASAP__DATABASE__CONNECTIONSTRING: ${ASAP_DATABASE_CONNECTIONSTRING:?required}
+      ASAP__CACHE__PROVIDER: Redis
+      ASAP__CACHE__CONNECTIONSTRING: ${ASAP_CACHE_CONNECTIONSTRING:?required}
+      ASAP__MESSAGING__TRANSPORT: RabbitMq
+      ASAP__MESSAGING__CONNECTIONSTRING: ${ASAP_MESSAGING_CONNECTIONSTRING:?required}
+      ASAP__TELEMETRY__CONSOLEEXPORTER: "false"
+      ASAP__TELEMETRY__OTLPENDPOINT: ${ASAP_OTLP_ENDPOINT:-}
+      ASAP__TELEMETRY__TRACESAMPLINGRATIO: "0.1"
+    deploy:
+      replicas: 2
+      resources:
+        limits: { cpus: "2", memory: 1G }
+
+  ai-platform:
+    image: ${AI_PLATFORM_IMAGE:-asap/ai-platform:latest}
+    build: !reset null
+    restart: always
+    environment:
+      ASAP_AI_ENVIRONMENT: production
+
+  workers:
+    image: ${WORKERS_IMAGE:-asap/workers:latest}
+    build: !reset null
+    restart: always
+    environment:
+      ASAP_WORKER_ENVIRONMENT: production

@@ -4,6 +4,27 @@
         <name>Asap.Shared</name>
     </assembly>
     <members>
+        <member name="T:Asap.Shared.Abstractions.CacheEntryOptions">
+            <summary>Provider-neutral cache entry policy. Both values are optional; null means "provider default".</summary>
+        </member>
+        <member name="M:Asap.Shared.Abstractions.CacheEntryOptions.#ctor(System.Nullable{System.TimeSpan},System.Nullable{System.TimeSpan})">
+            <summary>Provider-neutral cache entry policy. Both values are optional; null means "provider default".</summary>
+        </member>
+        <member name="P:Asap.Shared.Abstractions.CacheEntryOptions.Default">
+            <summary>Conservative default used when a caller does not specify a policy.</summary>
+        </member>
+        <member name="T:Asap.Shared.Abstractions.IPayloadSerializer">
+            <summary>
+            Serialization port for cache and message payloads. Keeps the Application layer free of any
+            serializer choice; the concrete implementation lives in Infrastructure.
+            </summary>
+        </member>
+        <member name="T:Asap.Shared.Abstractions.ICacheService">
+            <summary>
+            Async caching port. Implemented by an in-memory adapter and a Redis adapter; provider selection is
+            configuration driven. No business cache key or policy exists at this stage.
+            </summary>
+        </member>
         <member name="T:Asap.Shared.Abstractions.ICurrentUser">
             <summary>
             The authenticated principal for the current execution scope.
@@ -12,6 +33,45 @@
         </member>
         <member name="T:Asap.Shared.Abstractions.AsapClaimTypes">
             <summary>Claim type names shared by the API, the AI platform and the workers.</summary>
+        </member>
+        <member name="T:Asap.Shared.Abstractions.MessageEnvelope">
+            <summary>Transport-neutral message wrapper. The payload stays serialized so no layer leaks a broker type.</summary>
+        </member>
+        <member name="M:Asap.Shared.Abstractions.MessageEnvelope.#ctor(System.String,System.String,System.String,System.DateTimeOffset,System.Nullable{System.Guid},System.Int32,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String})">
+            <summary>Transport-neutral message wrapper. The payload stays serialized so no layer leaks a broker type.</summary>
+        </member>
+        <member name="T:Asap.Shared.Abstractions.MessageOutcome">
+            <summary>What the consumer decided about a delivered message.</summary>
+        </member>
+        <member name="T:Asap.Shared.Abstractions.PublishOptions">
+            <summary>Publish-side routing options. Defaults resolve to the platform exchange.</summary>
+        </member>
+        <member name="M:Asap.Shared.Abstractions.PublishOptions.#ctor(System.String,System.Nullable{System.Guid},System.Boolean)">
+            <summary>Publish-side routing options. Defaults resolve to the platform exchange.</summary>
+        </member>
+        <member name="T:Asap.Shared.Abstractions.SubscriptionOptions">
+            <summary>Consumer-side options. One subscription binds one queue to one topic.</summary>
+        </member>
+        <member name="M:Asap.Shared.Abstractions.SubscriptionOptions.#ctor(System.String,System.String,System.UInt16)">
+            <summary>Consumer-side options. One subscription binds one queue to one topic.</summary>
+        </member>
+        <member name="T:Asap.Shared.Abstractions.RetryPolicy">
+            <summary>Bounded exponential backoff policy for redelivery. Pure value type — no timer, no broker.</summary>
+        </member>
+        <member name="M:Asap.Shared.Abstractions.RetryPolicy.#ctor(System.Int32,System.Nullable{System.TimeSpan},System.Double,System.Nullable{System.TimeSpan})">
+            <summary>Bounded exponential backoff policy for redelivery. Pure value type — no timer, no broker.</summary>
+        </member>
+        <member name="T:Asap.Shared.Abstractions.IMessagePublisher">
+            <summary>Publisher port.</summary>
+        </member>
+        <member name="T:Asap.Shared.Abstractions.IMessageConsumer">
+            <summary>Consumer port. The handler returns the outcome; the transport applies retry or dead-lettering.</summary>
+        </member>
+        <member name="T:Asap.Shared.Abstractions.IMessageBus">
+            <summary>
+            Asynchronous messaging port. RabbitMQ is the initial transport; an in-memory transport backs
+            development and tests. No business event is declared in this volume.
+            </summary>
         </member>
         <member name="T:Asap.Shared.Abstractions.IClock">
             <summary>Deterministic, testable clock. Never call DateTime.UtcNow directly.</summary>

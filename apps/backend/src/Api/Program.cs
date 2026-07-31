@@ -1,10 +1,12 @@
 using Asap.Api.Configuration;
 using Asap.Application;
 using Asap.Infrastructure;
+using Asap.Infrastructure.Observability;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Host.UseAsapLogging();
+builder.Logging.AddPlatformOpenTelemetryLogging(builder.Configuration);
 
 builder.Services
     .AddApplication()
