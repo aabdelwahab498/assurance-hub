@@ -69,7 +69,7 @@ export function HomePage() {
   );
 
   const contextQuery = useQuery(homeContextQuery(persona));
-  const promptsQuery = useQuery(quickPromptsQuery());
+  const actionsQuery = useQuery(suggestedActionsQuery());
   const cardsQuery = useQuery(missionCardsQuery());
   const recsQuery = useQuery(recommendationsQuery());
   const healthQuery = useQuery(productHealthQuery());
