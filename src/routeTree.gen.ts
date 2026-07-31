@@ -16,6 +16,7 @@ import { Route as AutomationRouteRouteImport } from './routes/automation/route'
 import { Route as FixCenterRouteImport } from './routes/fix-center'
 import { Route as QualityRouteImport } from './routes/quality'
 import { Route as ReleaseRouteRouteImport } from './routes/release/route'
+import { Route as RemediationRouteRouteImport } from './routes/remediation/route'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as SecurityRouteRouteImport } from './routes/security/route'
 import { Route as SeoRouteRouteImport } from './routes/seo/route'
@@ -137,6 +138,11 @@ const QualityRoute = QualityRouteImport.update({
 const ReleaseRouteRoute = ReleaseRouteRouteImport.update({
   id: '/release',
   path: '/release',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RemediationRouteRoute = RemediationRouteRouteImport.update({
+  id: '/remediation',
+  path: '/remediation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReportsRoute = ReportsRouteImport.update({
@@ -581,6 +587,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/automation': typeof AutomationRouteRouteWithChildren
   '/release': typeof ReleaseRouteRouteWithChildren
+  '/remediation': typeof RemediationRouteRoute
   '/security': typeof SecurityRouteRouteWithChildren
   '/seo': typeof SeoRouteRouteWithChildren
   '/ai-analysis': typeof AiAnalysisRoute
@@ -675,6 +682,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/remediation': typeof RemediationRouteRoute
   '/ai-analysis': typeof AiAnalysisRoute
   '/auth': typeof AuthRoute
   '/fix-center': typeof FixCenterRoute
@@ -770,6 +778,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/automation': typeof AutomationRouteRouteWithChildren
   '/release': typeof ReleaseRouteRouteWithChildren
+  '/remediation': typeof RemediationRouteRoute
   '/security': typeof SecurityRouteRouteWithChildren
   '/seo': typeof SeoRouteRouteWithChildren
   '/ai-analysis': typeof AiAnalysisRoute
@@ -868,6 +877,7 @@ export interface FileRouteTypes {
     | '/'
     | '/automation'
     | '/release'
+    | '/remediation'
     | '/security'
     | '/seo'
     | '/ai-analysis'
@@ -962,6 +972,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/remediation'
     | '/ai-analysis'
     | '/auth'
     | '/fix-center'
@@ -1056,6 +1067,7 @@ export interface FileRouteTypes {
     | '/'
     | '/automation'
     | '/release'
+    | '/remediation'
     | '/security'
     | '/seo'
     | '/ai-analysis'
@@ -1153,6 +1165,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AutomationRouteRoute: typeof AutomationRouteRouteWithChildren
   ReleaseRouteRoute: typeof ReleaseRouteRouteWithChildren
+  RemediationRouteRoute: typeof RemediationRouteRoute
   SecurityRouteRoute: typeof SecurityRouteRouteWithChildren
   SeoRouteRoute: typeof SeoRouteRouteWithChildren
   AiAnalysisRoute: typeof AiAnalysisRoute
@@ -1215,6 +1228,13 @@ declare module '@tanstack/react-router' {
       path: '/release'
       fullPath: '/release'
       preLoaderRoute: typeof ReleaseRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/remediation': {
+      id: '/remediation'
+      path: '/remediation'
+      fullPath: '/remediation'
+      preLoaderRoute: typeof RemediationRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reports': {
@@ -2053,6 +2073,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AutomationRouteRoute: AutomationRouteRouteWithChildren,
   ReleaseRouteRoute: ReleaseRouteRouteWithChildren,
+  RemediationRouteRoute: RemediationRouteRoute,
   SecurityRouteRoute: SecurityRouteRouteWithChildren,
   SeoRouteRoute: SeoRouteRouteWithChildren,
   AiAnalysisRoute: AiAnalysisRoute,
