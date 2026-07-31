@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "dgSpecHash": "AWIquXWiEd8=",
-  "success": false,
+  "dgSpecHash": "35RFbl/BWIo=",
+  "success": true,
   "projectFilePath": "/dev-server/apps/backend/src/Infrastructure/Asap.Infrastructure.csproj",
   "expectedPackageFiles": [
     "/root/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
@@ -46,11 +46,10 @@
     "/root/.nuget/packages/mono.texttemplating/3.0.0/mono.texttemplating.3.0.0.nupkg.sha512",
     "/root/.nuget/packages/npgsql/9.0.3/npgsql.9.0.3.nupkg.sha512",
     "/root/.nuget/packages/npgsql.entityframeworkcore.postgresql/9.0.4/npgsql.entityframeworkcore.postgresql.9.0.4.nupkg.sha512",
-    "/root/.nuget/packages/opentelemetry/1.12.0/opentelemetry.1.12.0.nupkg.sha512",
-    "/root/.nuget/packages/opentelemetry.api/1.12.0/opentelemetry.api.1.12.0.nupkg.sha512",
-    "/root/.nuget/packages/opentelemetry.api.providerbuilderextensions/1.12.0/opentelemetry.api.providerbuilderextensions.1.12.0.nupkg.sha512",
+    "/root/.nuget/packages/opentelemetry/1.11.2/opentelemetry.1.11.2.nupkg.sha512",
+    "/root/.nuget/packages/opentelemetry.api/1.11.2/opentelemetry.api.1.11.2.nupkg.sha512",
+    "/root/.nuget/packages/opentelemetry.api.providerbuilderextensions/1.11.2/opentelemetry.api.providerbuilderextensions.1.11.2.nupkg.sha512",
     "/root/.nuget/packages/opentelemetry.exporter.console/1.11.2/opentelemetry.exporter.console.1.11.2.nupkg.sha512",
-    "/root/.nuget/packages/opentelemetry.exporter.opentelemetryprotocol/1.12.0/opentelemetry.exporter.opentelemetryprotocol.1.12.0.nupkg.sha512",
     "/root/.nuget/packages/opentelemetry.extensions.hosting/1.11.2/opentelemetry.extensions.hosting.1.11.2.nupkg.sha512",
     "/root/.nuget/packages/opentelemetry.instrumentation.aspnetcore/1.11.1/opentelemetry.instrumentation.aspnetcore.1.11.1.nupkg.sha512",
     "/root/.nuget/packages/opentelemetry.instrumentation.http/1.11.1/opentelemetry.instrumentation.http.1.11.1.nupkg.sha512",
@@ -75,17 +74,5 @@
     "/root/.nuget/packages/system.threading.channels/7.0.0/system.threading.channels.7.0.0.nupkg.sha512",
     "/root/.nuget/packages/system.threading.ratelimiting/8.0.0/system.threading.ratelimiting.8.0.0.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1902",
-      "level": "Error",
-      "message": "Warning As Error: Package 'OpenTelemetry.Exporter.OpenTelemetryProtocol' 1.12.0 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-4625-4j76-fww9",
-      "projectPath": "/dev-server/apps/backend/src/Infrastructure/Asap.Infrastructure.csproj",
-      "filePath": "/dev-server/apps/backend/src/Infrastructure/Asap.Infrastructure.csproj",
-      "libraryId": "OpenTelemetry.Exporter.OpenTelemetryProtocol",
-      "targetGraphs": [
-        "net9.0"
-      ]
-    }
-  ]
+  "logs": []
 }

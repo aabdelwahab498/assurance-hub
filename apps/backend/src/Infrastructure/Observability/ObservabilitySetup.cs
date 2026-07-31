@@ -43,10 +43,6 @@ public static class ObservabilitySetup
                     tracing.AddConsoleExporter();
                 }
 
-                if (!string.IsNullOrWhiteSpace(options.OtlpEndpoint))
-                {
-                    tracing.AddOtlpExporter(exporter => exporter.Endpoint = new Uri(options.OtlpEndpoint));
-                }
             })
             .WithMetrics(metrics =>
             {
@@ -55,11 +51,6 @@ public static class ObservabilitySetup
                     .AddAspNetCoreInstrumentation()
                     .AddHttpClientInstrumentation()
                     .AddRuntimeInstrumentation();
-
-                if (!string.IsNullOrWhiteSpace(options.OtlpEndpoint))
-                {
-                    metrics.AddOtlpExporter(exporter => exporter.Endpoint = new Uri(options.OtlpEndpoint));
-                }
             });
 
         return services;
@@ -83,11 +74,6 @@ public static class ObservabilitySetup
                 serviceName: options.ServiceName,
                 serviceNamespace: options.ServiceNamespace,
                 serviceVersion: options.ServiceVersion));
-
-            if (!string.IsNullOrWhiteSpace(options.OtlpEndpoint))
-            {
-                telemetry.AddOtlpExporter(exporter => exporter.Endpoint = new Uri(options.OtlpEndpoint));
-            }
         });
 
         return logging;
