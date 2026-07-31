@@ -161,7 +161,7 @@ export function ReportsPage() {
                       </div>
                       <div className="space-y-1.5">
                         <Label>Format</Label>
-                        <Select value={form.watch("format")} onValueChange={(v) => form.setValue("format", v as ExportFormat, { shouldDirty: true })}>
+                        <Select value={form.watch("format")} onValueChange={(v) => form.setValue("format", v as "csv" | "pdf" | "xlsx", { shouldDirty: true })}>
                           <SelectTrigger><SelectValue /></SelectTrigger>
                           <SelectContent>
                             {formats.map((f) => <SelectItem key={f} value={f}>{f.toUpperCase()}</SelectItem>)}

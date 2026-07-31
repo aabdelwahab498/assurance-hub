@@ -128,8 +128,8 @@ function IssueDetail({ issue, auditId }: { issue: SeoIssue; auditId: string }) {
         <p className="text-xs"><span className="font-medium">Recommendation: </span>{issue.recommendation}</p>
 
         <div className="flex flex-wrap gap-1.5 border-t border-border pt-3">
-          <ActionButton size="sm" variant="outline" onClick={() => setDetailsOpen(true)}>View details</ActionButton>
-          <ActionButton size="sm" variant="outline" onClick={() => setAssignOpen(true)}>Assign</ActionButton>
+          <ActionButton size="sm" variant="outline" onAction={() => setDetailsOpen(true)}>View details</ActionButton>
+          <ActionButton size="sm" variant="outline" onAction={() => setAssignOpen(true)}>Assign</ActionButton>
           <ActionButton
             size="sm"
             variant="outline"
@@ -146,7 +146,7 @@ function IssueDetail({ issue, auditId }: { issue: SeoIssue; auditId: string }) {
             Resolve
           </ActionButton>
           <ActionButton size="sm" variant="outline" onAction={() => recheck.mutateAsync()}>Recheck</ActionButton>
-          <ActionButton size="sm" variant="outline" onClick={() => setCompareOpen(true)}>Compare before/after</ActionButton>
+          <ActionButton size="sm" variant="outline" onAction={() => setCompareOpen(true)}>Compare before/after</ActionButton>
           <ActionButton size="sm" variant="ghost" onAction={() => explain.mutateAsync()}>Generate AI explanation</ActionButton>
           <ActionButton size="sm" variant="ghost" onAction={() => createTask.mutateAsync()}>Generate developer task</ActionButton>
         </div>

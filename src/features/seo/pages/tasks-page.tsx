@@ -300,7 +300,7 @@ export function TasksPage() {
                 <ActionButton
                   size="sm"
                   variant="destructive"
-                  onClick={() => setDeleteOpen(true)}
+                  onAction={() => setDeleteOpen(true)}
                 >
                   <Trash2 className="size-3.5" /> Delete
                 </ActionButton>

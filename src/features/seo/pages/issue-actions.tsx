@@ -23,7 +23,7 @@ export function IssueRowActions({ issue }: { issue: SeoIssue }) {
         className="h-7 px-2 text-[11px]"
         disabled={issue.status === "in-progress" || issue.status === "resolved"}
         onAction={async () => {
-          await seoIssueService.assign(issue.id, "you");
+          await seoIssueService.assign(issue.id, "you", "You");
           invalidate();
         }}
         successMessage="Issue assigned to you"
