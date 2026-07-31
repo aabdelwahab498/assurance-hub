@@ -10,6 +10,7 @@ export * from "./panels";
 export * from "./progress";
 export * from "./collaboration";
 export * from "./confirmation-dialog";
+export * from "./release";
 
 /* Data grid — the canonical enterprise table. */
 export { DataGrid as EnterpriseDataGrid, DataGrid } from "@/features/automation/components/data-grid";

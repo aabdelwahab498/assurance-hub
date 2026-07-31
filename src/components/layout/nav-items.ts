@@ -29,6 +29,7 @@ export const navItems: NavItem[] = [
   { label: "Quality", to: "/quality", icon: Gauge, volume: 4 },
   { label: "AI Analysis", to: "/ai-analysis", icon: Bot, volume: 4 },
   { label: "Fix Center", to: "/fix-center", icon: Wrench, volume: 4 },
+  { label: "Release", to: "/release", icon: Rocket, volume: 5 },
   { label: "Reports", to: "/reports", icon: FileBarChart, volume: 5 },
   { label: "Team", to: "/team", icon: Users, volume: 5 },
   { label: "Settings", to: "/settings", icon: Settings, volume: 5 },
