@@ -15,6 +15,9 @@ public readonly struct Result
 
     public static Result Success() => new(true, null);
     public static Result Failure(Error error) => new(false, error);
+
+    public TOut Match<TOut>(Func<TOut> onSuccess, Func<Error, TOut> onFailure)
+        => IsSuccess ? onSuccess() : onFailure(Error!);
 }
 
 /// <summary>Result carrying a value on success.</summary>
