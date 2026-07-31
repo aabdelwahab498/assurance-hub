@@ -1,7 +1,7 @@
-import { AiReadinessPage } from "@tanstack/react-router";
-import { AiSearchReadinessPage } from "@/features/seo/pages/ai-readiness-page";
+import { createFileRoute } from "@tanstack/react-router";
+import { AiReadinessPage } from "@/features/seo/pages/ai-readiness-page";
 
-export const Route = AiReadinessPage("/seo/ai-readiness")({
+export const Route = createFileRoute("/seo/ai-readiness")({
   head: () => ({
     meta: [
       { title: "AI Search Readiness — AI Software Assurance Platform" },
@@ -10,5 +10,5 @@ export const Route = AiReadinessPage("/seo/ai-readiness")({
       { property: "og:description", content: "Structural readiness indicators for AI-assisted discovery." },
     ],
   }),
-  component: AiSearchReadinessPage,
+  component: AiReadinessPage,
 });

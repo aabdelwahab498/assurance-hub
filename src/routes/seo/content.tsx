@@ -1,14 +1,14 @@
-import { ContentPage } from "@tanstack/react-router";
-import { ContentIntelligencePage } from "@/features/seo/pages/content-page";
+import { createFileRoute } from "@tanstack/react-router";
+import { ContentPage } from "@/features/seo/pages/content-page";
 
-export const Route = ContentPage("/seo/content")({
+export const Route = createFileRoute("/seo/content")({
   head: () => ({
     meta: [
       { title: "Content Intelligence — AI Software Assurance Platform" },
-      { name: "description", content: "Heading structure, readability, duplication, freshness and semantic coverage analysis." },
+      { name: "description", content: "Heading structure, readability, duplication, freshness and semantic coverage." },
       { property: "og:title", content: "Content Intelligence — AI Software Assurance Platform" },
-      { property: "og:description", content: "Heading structure, readability, duplication, freshness and semantic coverage analysis." },
+      { property: "og:description", content: "Heading structure, readability, duplication, freshness and semantic coverage." },
     ],
   }),
-  component: ContentIntelligencePage,
+  component: ContentPage,
 });

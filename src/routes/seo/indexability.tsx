@@ -1,7 +1,7 @@
-import { IndexabilityPage } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { IndexabilityPage } from "@/features/seo/pages/indexability-page";
 
-export const Route = IndexabilityPage("/seo/indexability")({
+export const Route = createFileRoute("/seo/indexability")({
   head: () => ({
     meta: [
       { title: "Indexability — AI Software Assurance Platform" },

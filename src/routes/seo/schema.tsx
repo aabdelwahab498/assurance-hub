@@ -1,7 +1,7 @@
-import { SchemaPage } from "@tanstack/react-router";
-import { SchemaCenterPage } from "@/features/seo/pages/schema-page";
+import { createFileRoute } from "@tanstack/react-router";
+import { SchemaPage } from "@/features/seo/pages/schema-page";
 
-export const Route = SchemaPage("/seo/schema")({
+export const Route = createFileRoute("/seo/schema")({
   head: () => ({
     meta: [
       { title: "Schema Center — AI Software Assurance Platform" },
@@ -10,5 +10,5 @@ export const Route = SchemaPage("/seo/schema")({
       { property: "og:description", content: "Structured data detection, validation, coverage and generation." },
     ],
   }),
-  component: SchemaCenterPage,
+  component: SchemaPage,
 });

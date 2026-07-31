@@ -1,13 +1,13 @@
-import { CompetitorsPage } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { CompetitorsPage } from "@/features/seo/pages/competitors-page";
 
-export const Route = CompetitorsPage("/seo/competitors")({
+export const Route = createFileRoute("/seo/competitors")({
   head: () => ({
     meta: [
-      { title: "Competitor Analysis · SEO" },
-      { name: "description", content: "Benchmark SEO performance against tracked competitors and close gaps." },
-      { property: "og:title", content: "Competitor Analysis · SEO" },
-      { property: "og:description", content: "Side-by-side SEO comparisons, gap analysis and task hand-off." },
+      { title: "Competitor Analysis — AI Software Assurance Platform" },
+      { name: "description", content: "Benchmark SEO, performance, accessibility and schema against competitors." },
+      { property: "og:title", content: "Competitor Analysis — AI Software Assurance Platform" },
+      { property: "og:description", content: "Benchmark SEO, performance, accessibility and schema against competitors." },
     ],
   }),
   component: CompetitorsPage,

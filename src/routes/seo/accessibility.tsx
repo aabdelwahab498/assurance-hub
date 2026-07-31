@@ -1,13 +1,13 @@
-import { AccessibilityPage } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { AccessibilityPage } from "@/features/seo/pages/accessibility-page";
 
-export const Route = AccessibilityPage("/seo/accessibility")({
+export const Route = createFileRoute("/seo/accessibility")({
   head: () => ({
     meta: [
-      { title: "Accessibility · SEO Intelligence" },
-      { name: "description", content: "WCAG coverage matrix and violations grid with remediation hand-off." },
-      { property: "og:title", content: "Accessibility · SEO Intelligence" },
-      { property: "og:description", content: "WCAG coverage matrix and violations grid with remediation hand-off." },
+      { title: "Accessibility — AI Software Assurance Platform" },
+      { name: "description", content: "WCAG, ARIA, contrast, focus order and landmark conformance." },
+      { property: "og:title", content: "Accessibility — AI Software Assurance Platform" },
+      { property: "og:description", content: "WCAG, ARIA, contrast, focus order and landmark conformance." },
     ],
   }),
   component: AccessibilityPage,

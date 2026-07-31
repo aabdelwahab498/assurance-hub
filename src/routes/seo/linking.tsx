@@ -1,7 +1,7 @@
-import { LinkingPage } from "@tanstack/react-router";
-import { InternalLinkingPage } from "@/features/seo/pages/linking-page";
+import { createFileRoute } from "@tanstack/react-router";
+import { LinkingPage } from "@/features/seo/pages/linking-page";
 
-export const Route = LinkingPage("/seo/linking")({
+export const Route = createFileRoute("/seo/linking")({
   head: () => ({
     meta: [
       { title: "Internal Linking — AI Software Assurance Platform" },
@@ -10,5 +10,5 @@ export const Route = LinkingPage("/seo/linking")({
       { property: "og:description", content: "Link graph depth, orphan pages and internal linking opportunities." },
     ],
   }),
-  component: InternalLinkingPage,
+  component: LinkingPage,
 });

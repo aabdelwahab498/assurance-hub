@@ -1,7 +1,7 @@
-import { AdvisorPage } from "@tanstack/react-router";
-import { AiSeoAdvisorPage } from "@/features/seo/pages/advisor-page";
+import { createFileRoute } from "@tanstack/react-router";
+import { AdvisorPage } from "@/features/seo/pages/advisor-page";
 
-export const Route = AdvisorPage("/seo/advisor")({
+export const Route = createFileRoute("/seo/advisor")({
   head: () => ({
     meta: [
       { title: "AI SEO Advisor — AI Software Assurance Platform" },
@@ -10,5 +10,5 @@ export const Route = AdvisorPage("/seo/advisor")({
       { property: "og:description", content: "AI-generated titles, descriptions, headings, FAQs and structured data proposals." },
     ],
   }),
-  component: AiSeoAdvisorPage,
+  component: AdvisorPage,
 });

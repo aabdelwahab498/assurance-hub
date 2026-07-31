@@ -1,13 +1,13 @@
-import { AuditsPage } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { AuditsPage } from "@/features/seo/pages/audits-page";
 
-export const Route = AuditsPage("/seo/audits")({
+export const Route = createFileRoute("/seo/audits")({
   head: () => ({
     meta: [
-      { title: "SEO Audits — Digital Experience Intelligence" },
-      { name: "description", content: "Run, monitor and compare full-site SEO crawls." },
-      { property: "og:title", content: "SEO Audits — Digital Experience Intelligence" },
-      { property: "og:description", content: "Run, monitor and compare full-site SEO crawls." },
+      { title: "SEO Audits — AI Software Assurance Platform" },
+      { name: "description", content: "Create, run and compare full-site SEO audits with live crawl telemetry." },
+      { property: "og:title", content: "SEO Audits — AI Software Assurance Platform" },
+      { property: "og:description", content: "Create, run and compare full-site SEO audits with live crawl telemetry." },
     ],
   }),
   component: AuditsPage,
