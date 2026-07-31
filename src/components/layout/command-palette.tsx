@@ -66,7 +66,7 @@ export function CommandPalette() {
   const searching = debounced.trim().length >= 2;
 
   return (
-    <CommandDialog open={open} onOpenChange={setOpen}>
+    <CommandDialog open={open} onOpenChange={setOpen} shouldFilter={false}>
       {/* shouldFilter is off: relevance is decided by the search service. */}
       <CommandInput
         placeholder="Search pages, projects, findings, test cases…"
