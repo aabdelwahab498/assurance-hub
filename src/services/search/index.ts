@@ -103,9 +103,9 @@ export const globalSearchService: GlobalSearchService = {
         id: `project:${p.id}`,
         kind: "project" as const,
         title: p.name,
-        subtitle: `${p.key} · ${p.platform}`,
+        subtitle: `${p.key} · ${p.framework}`,
         href: `/projects/${p.id}`,
-        badge: p.riskLevel,
+        badge: p.environment,
         score: i,
       }),
     );
