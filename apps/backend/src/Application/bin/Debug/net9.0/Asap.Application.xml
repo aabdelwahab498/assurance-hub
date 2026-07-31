@@ -37,8 +37,14 @@
         <member name="T:Asap.Application.Abstractions.IQuery`1">
             <summary>Read intent. Mirrors packages/contracts/common/messaging.ts Query.</summary>
         </member>
+        <member name="T:Asap.Application.Abstractions.ITransaction">
+            <summary>An ambient database transaction owned by the caller that opened it.</summary>
+        </member>
         <member name="T:Asap.Application.Abstractions.IUnitOfWork">
-            <summary>Transaction boundary abstraction. Implemented in Infrastructure.</summary>
+            <summary>
+            Persistence boundary for the Application layer. Volume 2.2 provides the contract and the EF Core
+            adapter; no aggregate, table or repository exists yet.
+            </summary>
         </member>
         <member name="T:Asap.Application.Behaviors.LoggingBehavior`2">
             <summary>Emits a structured start/stop log with elapsed milliseconds for every dispatched request.</summary>

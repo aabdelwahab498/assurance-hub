@@ -22,3 +22,5 @@
 /dev-server/apps/backend/src/Infrastructure/obj/Debug/net9.0/Asap.Infrastructure.xml
 /dev-server/apps/backend/src/Infrastructure/obj/Debug/net9.0/Asap.Infrastructure.pdb
 /dev-server/apps/backend/src/Infrastructure/obj/Debug/net9.0/ref/Asap.Infrastructure.dll
+/dev-server/apps/backend/src/Infrastructure/bin/Debug/net9.0/Asap.Infrastructure.runtimeconfig.json
+/dev-server/apps/backend/src/Infrastructure/obj/Debug/net9.0/Asap.Infrastructure.genruntimeconfig.cache
