@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Asap.Shared.TestKit")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dd5562c1048df47201bb188b296fcb36aeef712c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bff88d83912296dcc82fe27b391f8d9c14e6da39")]
 [assembly: System.Reflection.AssemblyProductAttribute("Asap.Shared.TestKit")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Asap.Shared.TestKit")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
