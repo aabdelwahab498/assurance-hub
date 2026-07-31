@@ -51,9 +51,7 @@ export function DomainFindingsGrid({ domain, title = "Findings" }: { domain: Sec
   };
 
   // TODO(api): replace with POST /api/security/{domain}/findings/assign once available.
-  const assign = async () => {
-    const assignee = window.prompt("Assign selected findings to:");
-    if (!assignee) return;
+  const assign = async (assignee: string) => {
     queryClient.setQueryData(domainFindingsQuery(domain, params).queryKey, (old: unknown) => {
       const data = old as { items: Vulnerability[]; total: number; page: number; pageSize: number } | undefined;
       if (!data) return data;

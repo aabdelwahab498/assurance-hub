@@ -103,9 +103,7 @@ export function FindingsPage() {
       .catch(() => toast.error("Could not update finding status."));
   };
 
-  const bulkAssign = () => {
-    const owner = window.prompt("Assign selected findings to:");
-    if (!owner) return;
+  const bulkAssign = (owner: string) => {
     findingExplorerService
       .assign(selected, owner)
       .then((updated) => {
