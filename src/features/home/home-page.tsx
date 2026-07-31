@@ -61,7 +61,9 @@ export function HomePage() {
   const client = useQueryClient();
   const platform = usePlatformOptional();
   const { value: visits, setValue: setVisits, hydrated } = useLocalStorage<number>(VISITS_KEY, 0);
+  const navigate = useNavigate();
   const [missionId, setMissionId] = useState<string | null>(null);
+  const [pendingActionId, setPendingActionId] = useState<string | null>(null);
 
   const persona = useMemo(
     () => personaForRole(platform?.role, hydrated && visits === 0),
