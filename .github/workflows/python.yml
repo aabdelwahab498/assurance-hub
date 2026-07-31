@@ -1,0 +1,43 @@
+name: python-runtimes
+
+on:
+  push:
+    paths:
+      - "apps/ai-platform/**"
+      - "apps/workers/**"
+      - ".github/workflows/python.yml"
+  pull_request:
+    paths:
+      - "apps/ai-platform/**"
+      - "apps/workers/**"
+      - ".github/workflows/python.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: python-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-boot:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: [ai-platform, workers]
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install
+        run: uv pip install --system -r pyproject.toml ruff pytest
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Import check
+        run: python -c "import importlib, sys; importlib.import_module('app.main' if '${{ matrix.app }}' == 'ai-platform' else 'workers.host')"
