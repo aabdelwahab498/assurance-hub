@@ -63,9 +63,9 @@ const planSchema = z.object({
   status: z.enum(["planned", "in-progress", "completed", "on-hold"]),
   startsAt: z.string().min(1, "Start date is required"),
   endsAt: z.string().min(1, "End date is required"),
-  suiteIds: z.array(z.string()).default([]),
-  browserIds: z.array(z.string()).default([]),
-  deviceIds: z.array(z.string()).default([]),
+  suiteIds: z.array(z.string()),
+  browserIds: z.array(z.string()),
+  deviceIds: z.array(z.string()),
 });
 
 type PlanFormValues = z.infer<typeof planSchema>;
