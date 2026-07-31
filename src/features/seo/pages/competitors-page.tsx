@@ -22,7 +22,7 @@ import {
 } from "@/shared/components";
 import type { DataGridColumn } from "@/shared/components";
 import { CoverageBarChart } from "@/shared/components/seo";
-import { competitorService, optimizationTaskService } from "@/services/seo";
+import { competitorService, optimizationTaskService, seoIssueService } from "@/services/seo";
 import type { Competitor } from "@/services/seo/types";
 import type { QueryParams } from "@/shared/types";
 import { ManagementLayout } from "@/shared/layouts";
@@ -78,10 +78,15 @@ export function CompetitorsPage() {
 
   const createTaskFromGap = async (label: string, category: string, recommendation: string) => {
     try {
-      const created = await optimizationTaskService.createFromIssue("gap-" + category, {
+      const matches = await seoIssueService.list({ pageSize: 1, filters: { category, status: "open" } });
+      const source = matches.items[0];
+      if (!source) {
+        toast.error(`No open finding in the "${category}" category to hand off yet.`);
+        return;
+      }
+      const created = await optimizationTaskService.createFromIssue(source.id, {
         title: `Close competitive gap: ${label}`,
         description: recommendation,
-        category: category as never,
       });
       invalidate();
       toast.success(`Task created: ${created.title}`);
