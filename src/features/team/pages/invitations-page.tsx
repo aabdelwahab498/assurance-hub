@@ -123,6 +123,7 @@ export function InvitationsPage() {
   const query = useQuery(invitationsQuery());
   const [selected, setSelected] = useState<string[]>([]);
 
+  const [revokeTarget, setRevokeTarget] = useState<PendingInvitation | null>(null);
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ["team", "invitations"] });
 
   const resend = useMutation({
