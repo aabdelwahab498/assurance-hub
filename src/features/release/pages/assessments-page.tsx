@@ -134,9 +134,9 @@ export function AssessmentsPage() {
         searchPlaceholder="Search assessments, projects, versions…"
         sortBy={sortBy}
         sortDir={sortDir}
-        onSortChange={(field, dir) => {
+        onSortChange={(field) => {
+          setSortDir(field === sortBy && sortDir === SortDirection.Desc ? SortDirection.Asc : SortDirection.Desc);
           setSortBy(field);
-          setSortDir(dir);
         }}
         selectable
         selected={selected}
