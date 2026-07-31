@@ -41,7 +41,7 @@ import { MonitoringLayout, ManagementLayout } from "@/shared/layouts";
 import { useEntityTable } from "@/shared/hooks";
 import { formatDateTime, relativeTime, titleCase } from "@/shared/utils/format";
 import { riskTone } from "@/shared/utils/mappings";
-import { aiRecommendationService, aiSettingsService } from "@/services/ai-security";
+import { aiRecommendationService, aiSettingsService, investigationService } from "@/services/ai-security";
 import type { AiInvestigation, AiRecommendation } from "@/services/ai-security/types";
 import {
   aiOverviewQuery,
