@@ -45,6 +45,38 @@ const palette = [
 
 const fmtDate = (v: string) => v.slice(5).replace("-", "/");
 
+export function ChartPanel({
+  title,
+  subtitle,
+  actions,
+  height = 240,
+  className,
+  children,
+}: {
+  title: string;
+  subtitle?: string;
+  actions?: import("react").ReactNode;
+  height?: number;
+  className?: string;
+  children: import("react").ReactNode;
+}) {
+  return (
+    <section className={`panel flex flex-col p-4 ${className ?? ""}`}>
+      <div className="mb-3 flex items-start justify-between gap-3">
+        <div>
+          <h2 className="text-sm font-semibold text-foreground">{title}</h2>
+          {subtitle && <p className="text-xs text-muted-foreground">{subtitle}</p>}
+        </div>
+        {actions}
+      </div>
+      <div className="w-full" style={{ height }}>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+
 export function NameValueBarChart({ data, color = "var(--color-chart-2)" }: { data: { name: string; value: number }[]; color?: string }) {
   return (
     <ResponsiveContainer width="100%" height="100%">
