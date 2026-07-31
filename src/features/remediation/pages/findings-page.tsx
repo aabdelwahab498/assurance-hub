@@ -7,6 +7,7 @@ import {
   DataGrid,
   Drawer,
   FilterBar,
+  PromptDialog,
   PropertyPanel,
   SeverityBadge,
   StatusBadge,
@@ -308,7 +309,7 @@ export function FindingsPage() {
                 ))}
               </SelectContent>
             </Select>
-            <Button size="sm" variant="outline" className="h-7 text-xs" onClick={bulkAssign}>
+            <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => setAssignOpen(true)}>
               Assign owner
             </Button>
           </>
