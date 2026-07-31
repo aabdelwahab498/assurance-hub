@@ -134,7 +134,7 @@ export function FindingsPage() {
   };
 
   const applyView = (viewParams: typeof params) => {
-    filters.setFilters({ ...filters.filters, ...(viewParams.filters as never) });
+    filters.setFilters({ ...filters.filters, ...((viewParams.filters ?? {}) as Record<string, never>) });
     if (viewParams.sortBy) sorting.setSortBy(viewParams.sortBy);
     if (viewParams.sortDir) sorting.setSortDir(viewParams.sortDir);
     search.setTerm(viewParams.search ?? "");
@@ -217,11 +217,11 @@ export function FindingsPage() {
     [],
   );
 
-  const facetOptions = (key: keyof NonNullable<typeof facets.data>) =>
-    (facets.data?.[key] as { value: string; count: number }[] | undefined)?.map((f) => ({
+  const facetOptions = (key: keyof FindingFacets) =>
+    ((facets.data?.[key] ?? []) as { value: string; count: number }[]).map((f) => ({
       label: `${titleCase(String(f.value))} (${f.count})`,
       value: String(f.value),
-    })) ?? [];
+    }));
 
   return (
     <ManagementLayout
