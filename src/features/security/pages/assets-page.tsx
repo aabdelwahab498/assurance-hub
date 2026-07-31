@@ -61,7 +61,7 @@ export function AssetInventoryPage() {
         ),
       },
       { id: "type", header: "Type", sortKey: "type", hideBelow: "md", cell: (row) => <ToneBadge tone="muted">{titleCase(row.type)}</ToneBadge> },
-      { id: "exposure", header: "Exposure", hideBelow: "lg", cell: (row) => <ToneBadge tone={row.exposure === "public" ? "danger" : row.exposure === "internal" ? "warning" : "muted"}>{titleCase(row.exposure)}</ToneBadge> },
+      { id: "exposure", header: "Exposure", hideBelow: "lg", cell: (row) => <ToneBadge tone={row.exposure === "public" ? "critical" : row.exposure === "internal" ? "medium" : "muted"}>{titleCase(row.exposure)}</ToneBadge> },
       { id: "risk", header: "Risk", sortKey: "riskScore", cell: (row) => <RiskBadge risk={row.riskLevel} /> },
       {
         id: "findings",
