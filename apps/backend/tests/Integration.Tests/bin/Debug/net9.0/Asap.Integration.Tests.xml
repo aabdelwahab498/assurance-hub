@@ -16,5 +16,17 @@
         <member name="M:Asap.Integration.Tests.IntegrationTestBase.#ctor(Asap.Integration.Tests.ApiFactory)">
             <summary>Base class for integration tests; owns the shared host and a configured client.</summary>
         </member>
+        <member name="T:Asap.Integration.Tests.InfrastructureHealthTests">
+            <summary>
+            Verifies the Volume 2.2 readiness contract: readiness enumerates the infrastructure probes and
+            stays healthy when database, cache and broker are disabled for the environment.
+            </summary>
+        </member>
+        <member name="M:Asap.Integration.Tests.InfrastructureHealthTests.#ctor(Asap.Integration.Tests.ApiFactory)">
+            <summary>
+            Verifies the Volume 2.2 readiness contract: readiness enumerates the infrastructure probes and
+            stays healthy when database, cache and broker are disabled for the environment.
+            </summary>
+        </member>
     </members>
 </doc>

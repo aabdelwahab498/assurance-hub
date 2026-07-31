@@ -36,10 +36,10 @@ public sealed class InfrastructureHealthTests(ApiFactory factory) : IntegrationT
 
         var names = document.RootElement.GetProperty("checks")
             .EnumerateArray()
-            .Select(entry => entry.GetProperty("name").GetString())
+            .Select(entry => entry.GetProperty("name").GetString() ?? string.Empty)
             .ToArray();
 
-        Assert.Equal(["application"], names);
+        Assert.Equal(new[] { "application" }, names);
     }
 
     [Fact]
