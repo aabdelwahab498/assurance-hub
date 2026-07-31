@@ -258,7 +258,7 @@ const issueTemplates: IssueTemplate[] = [
   { code: "SEO-AI-002", title: "Answer-style summaries missing", category: "ai-readiness", severity: Severity.Low, description: "Long-form pages open without a concise summary.", recommendation: "Add a 2–3 sentence summary under each H1." },
 ];
 
-const issueStatuses = [IssueStatus.Open, IssueStatus.Open, IssueStatus.Triaged, IssueStatus.InProgress, IssueStatus.Resolved, IssueStatus.Accepted];
+const issueStatuses = [IssueStatus.Open, IssueStatus.Open, IssueStatus.Triaged, IssueStatus.InProgress, IssueStatus.Resolved, IssueStatus.Closed];
 
 export const issues: SeoIssue[] = Array.from({ length: 168 }, (_, i) => {
   const tpl = issueTemplates[i % issueTemplates.length];
