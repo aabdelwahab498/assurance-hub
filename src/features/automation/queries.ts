@@ -112,3 +112,14 @@ export const suggestionsQuery = () =>
     queryKey: ["automation", "suggestions"],
     queryFn: () => aiTestGeneratorService.listSuggestions(),
   });
+
+/* ------------------------------------------------------------------ */
+/* Detail lookups used by master-detail workspaces                     */
+/* ------------------------------------------------------------------ */
+
+export const suiteQuery = (id: string) =>
+  queryOptions({
+    queryKey: ["automation", "suite", id],
+    queryFn: () => testSuiteService.getById(id),
+    enabled: Boolean(id),
+  });
