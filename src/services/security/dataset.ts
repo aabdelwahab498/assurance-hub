@@ -54,7 +54,7 @@ const dayLabels = (n: number) =>
   Array.from({ length: n }, (_, i) => new Date(NOW - (n - 1 - i) * 86400000).toISOString().slice(0, 10));
 
 const severities: Severity[] = ["critical", "high", "medium", "low"];
-const severityWeights: Record<Severity, number> = { critical: 0.09, high: 0.24, medium: 0.39, low: 0.28 };
+const severityWeights: Record<Severity, number> = { critical: 0.09, high: 0.24, medium: 0.39, low: 0.28, info: 0 };
 
 function weightedSeverity(): Severity {
   const r = rnd();
@@ -76,7 +76,7 @@ const cvssFor = (s: Severity) =>
     ),
   );
 
-const emptyCounts = (): Record<Severity, number> => ({ critical: 0, high: 0, medium: 0, low: 0 });
+const emptyCounts = (): Record<Severity, number> => ({ critical: 0, high: 0, medium: 0, low: 0, info: 0 });
 
 /* ---------------------------------------------------------------- people */
 
@@ -277,14 +277,14 @@ const vulnSeeds: VulnSeed[] = [
 ];
 
 const exploitMaturities: Vulnerability["exploitMaturity"][] = ["unproven", "proof-of-concept", "functional", "weaponized"];
-const statuses: Vulnerability["status"][] = ["open", "triaged", "in-progress", "resolved", "wont-fix"];
+const statuses: Vulnerability["status"][] = ["open", "triaged", "in-progress", "resolved", "ignored"];
 
 function buildVulnerability(seed: VulnSeed, i: number): Vulnerability {
   const project = securityProjects[i % securityProjects.length];
   const asset = assets[(i * 3) % assets.length];
   const severity = seed.severity;
   const cvss = cvssFor(severity);
-  const status = i % 7 === 0 ? "resolved" : i % 11 === 0 ? "wont-fix" : statuses[i % 3];
+  const status = i % 7 === 0 ? "resolved" : i % 11 === 0 ? "ignored" : statuses[i % 3];
   const firstSeen = iso(int(10, 180));
   const key = `SEC-${1000 + i}`;
   return {
@@ -785,7 +785,7 @@ export const riskMatrix = (["rare", "unlikely", "possible", "likely", "almost-ce
 /* ------------------------------------------------------------- remediation */
 
 export const remediationTasks: RemediationTask[] = vulnerabilities
-  .filter((v) => v.status !== "wont-fix")
+  .filter((v) => v.status !== "ignored")
   .map((v, i) => {
     const done = v.remediation.verification.filter((x) => x.done).length;
     return {
