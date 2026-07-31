@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { DataGrid, FilterBar, SeverityBadge, StatusBadge, type DataGridColumn } from "@/shared/components";
 import { useQueryParams } from "@/shared/hooks";
 import { relativeTime } from "@/shared/utils/format";
-import { issueStatusTone } from "@/shared/utils/mappings";
 import { vulnerabilityService } from "@/services/security";
 import type { SecurityDomain, Vulnerability } from "@/services/security/types";
 import { domainFindingsQuery, vulnerabilitiesQuery } from "../queries";
@@ -92,7 +91,7 @@ export function FindingsTable({
         id: "status",
         header: "Status",
         sortKey: "status",
-        cell: (row) => <StatusBadge label={row.status} tone={issueStatusTone[row.status]} />,
+        cell: (row) => <StatusBadge kind="issue" status={row.status} />,
       },
       {
         id: "assignee",

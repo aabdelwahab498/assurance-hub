@@ -38,7 +38,7 @@ export function useFilters<T extends Record<string, FilterValue>>(initial: T) {
 }
 
 export function usePagination(pageSize: number = PAGINATION.defaultPageSize) {
-  const [page, setPage] = useState(PAGINATION.defaultPage);
+  const [page, setPage] = useState<number>(PAGINATION.defaultPage);
   const [size, setSize] = useState(pageSize);
 
   const setPageSize = useCallback((next: number) => {
