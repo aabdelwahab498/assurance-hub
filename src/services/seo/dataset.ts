@@ -870,9 +870,16 @@ export const technicalGroupCodes: Record<TechnicalCheckGroup, string[]> = (
 
 /** Issue counts per SEO category, for the dashboard distribution chart. */
 export function seoCategoriesDistribution(source: SeoIssue[] = issues) {
-  const counts = new Map<SeoCategory, number>();
-  for (const issue of source) counts.set(issue.category, (counts.get(issue.category) ?? 0) + 1);
-  return [...counts.entries()]
-    .map(([category, count]) => ({ category, count }))
-    .sort((a, b) => b.count - a.count);
+  const counts = new Map<SeoCategory, { category: SeoCategory; critical: number; high: number; medium: number; low: number }>();
+  for (const issue of source) {
+    const row = counts.get(issue.category) ?? { category: issue.category, critical: 0, high: 0, medium: 0, low: 0 };
+    if (issue.severity === Severity.Critical) row.critical += 1;
+    else if (issue.severity === Severity.High) row.high += 1;
+    else if (issue.severity === Severity.Medium) row.medium += 1;
+    else row.low += 1;
+    counts.set(issue.category, row);
+  }
+  return [...counts.values()].sort(
+    (a, b) => b.critical + b.high + b.medium + b.low - (a.critical + a.high + a.medium + a.low),
+  );
 }

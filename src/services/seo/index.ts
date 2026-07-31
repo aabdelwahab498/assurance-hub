@@ -7,8 +7,8 @@
  */
 import { paginate, request } from "../http";
 import { applyQuery } from "../security";
-import type { ExportFormat, ID, IssueStatus } from "@/shared/enums";
-import type { MetricCardModel, Paginated, QueryParams } from "@/shared/types";
+import type { ExportFormat, IssueStatus } from "@/shared/enums";
+import type { ID, MetricCardModel, Paginated } from "@/shared/types";
 import * as db from "./dataset";
 import type {
   AccessibilityService,
