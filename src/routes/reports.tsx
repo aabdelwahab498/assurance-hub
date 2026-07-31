@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/layout/app-shell";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
+import { ReportsPage } from "@/features/reports/pages/reports-page";
 
 export const Route = createFileRoute("/reports")({
   head: () => ({
@@ -13,12 +13,7 @@ export const Route = createFileRoute("/reports")({
   }),
   component: () => (
     <AppShell>
-      <ModulePlaceholder
-        title="Reports"
-        description="Executive, developer, security and compliance reporting with export pipelines."
-        volume={5}
-        scope={["PDF Export", "Excel Export", "CSV Export", "Executive Report", "Developer Report", "Security Report", "Compliance Report", "Scheduled Delivery"]}
-      />
+      <ReportsPage />
     </AppShell>
   ),
 });
