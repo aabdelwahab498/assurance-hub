@@ -66,10 +66,15 @@ import { Route as RemediationExplanationsRouteImport } from './routes/remediatio
 import { Route as RemediationExplorerRouteImport } from './routes/remediation/explorer'
 import { Route as RemediationFindingsRouteImport } from './routes/remediation/findings'
 import { Route as RemediationFixRouteImport } from './routes/remediation/fix'
+import { Route as RemediationImpactRouteImport } from './routes/remediation/impact'
 import { Route as RemediationPatchRouteImport } from './routes/remediation/patch'
+import { Route as RemediationRegressionRouteImport } from './routes/remediation/regression'
+import { Route as RemediationRelatedRouteImport } from './routes/remediation/related'
+import { Route as RemediationRiskRouteImport } from './routes/remediation/risk'
 import { Route as RemediationRoadmapRouteImport } from './routes/remediation/roadmap'
 import { Route as RemediationRootCauseRouteImport } from './routes/remediation/root-cause'
 import { Route as RemediationSourceRouteImport } from './routes/remediation/source'
+import { Route as RemediationVerificationRouteImport } from './routes/remediation/verification'
 import { Route as SecurityIndexRouteImport } from './routes/security/index'
 import { Route as SecurityApiRouteImport } from './routes/security/api'
 import { Route as SecurityAssetsRouteImport } from './routes/security/assets'
@@ -400,9 +405,29 @@ const RemediationFixRoute = RemediationFixRouteImport.update({
   path: '/fix',
   getParentRoute: () => RemediationRouteRoute,
 } as any)
+const RemediationImpactRoute = RemediationImpactRouteImport.update({
+  id: '/impact',
+  path: '/impact',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
 const RemediationPatchRoute = RemediationPatchRouteImport.update({
   id: '/patch',
   path: '/patch',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
+const RemediationRegressionRoute = RemediationRegressionRouteImport.update({
+  id: '/regression',
+  path: '/regression',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
+const RemediationRelatedRoute = RemediationRelatedRouteImport.update({
+  id: '/related',
+  path: '/related',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
+const RemediationRiskRoute = RemediationRiskRouteImport.update({
+  id: '/risk',
+  path: '/risk',
   getParentRoute: () => RemediationRouteRoute,
 } as any)
 const RemediationRoadmapRoute = RemediationRoadmapRouteImport.update({
@@ -418,6 +443,11 @@ const RemediationRootCauseRoute = RemediationRootCauseRouteImport.update({
 const RemediationSourceRoute = RemediationSourceRouteImport.update({
   id: '/source',
   path: '/source',
+  getParentRoute: () => RemediationRouteRoute,
+} as any)
+const RemediationVerificationRoute = RemediationVerificationRouteImport.update({
+  id: '/verification',
+  path: '/verification',
   getParentRoute: () => RemediationRouteRoute,
 } as any)
 const SecurityIndexRoute = SecurityIndexRouteImport.update({
@@ -697,10 +727,15 @@ export interface FileRoutesByFullPath {
   '/remediation/explorer': typeof RemediationExplorerRoute
   '/remediation/findings': typeof RemediationFindingsRoute
   '/remediation/fix': typeof RemediationFixRoute
+  '/remediation/impact': typeof RemediationImpactRoute
   '/remediation/patch': typeof RemediationPatchRoute
+  '/remediation/regression': typeof RemediationRegressionRoute
+  '/remediation/related': typeof RemediationRelatedRoute
+  '/remediation/risk': typeof RemediationRiskRoute
   '/remediation/roadmap': typeof RemediationRoadmapRoute
   '/remediation/root-cause': typeof RemediationRootCauseRoute
   '/remediation/source': typeof RemediationSourceRoute
+  '/remediation/verification': typeof RemediationVerificationRoute
   '/security/api': typeof SecurityApiRoute
   '/security/assets': typeof SecurityAssetsRoute
   '/security/attack-surface': typeof SecurityAttackSurfaceRoute
@@ -799,10 +834,15 @@ export interface FileRoutesByTo {
   '/remediation/explorer': typeof RemediationExplorerRoute
   '/remediation/findings': typeof RemediationFindingsRoute
   '/remediation/fix': typeof RemediationFixRoute
+  '/remediation/impact': typeof RemediationImpactRoute
   '/remediation/patch': typeof RemediationPatchRoute
+  '/remediation/regression': typeof RemediationRegressionRoute
+  '/remediation/related': typeof RemediationRelatedRoute
+  '/remediation/risk': typeof RemediationRiskRoute
   '/remediation/roadmap': typeof RemediationRoadmapRoute
   '/remediation/root-cause': typeof RemediationRootCauseRoute
   '/remediation/source': typeof RemediationSourceRoute
+  '/remediation/verification': typeof RemediationVerificationRoute
   '/security/api': typeof SecurityApiRoute
   '/security/assets': typeof SecurityAssetsRoute
   '/security/attack-surface': typeof SecurityAttackSurfaceRoute
@@ -907,10 +947,15 @@ export interface FileRoutesById {
   '/remediation/explorer': typeof RemediationExplorerRoute
   '/remediation/findings': typeof RemediationFindingsRoute
   '/remediation/fix': typeof RemediationFixRoute
+  '/remediation/impact': typeof RemediationImpactRoute
   '/remediation/patch': typeof RemediationPatchRoute
+  '/remediation/regression': typeof RemediationRegressionRoute
+  '/remediation/related': typeof RemediationRelatedRoute
+  '/remediation/risk': typeof RemediationRiskRoute
   '/remediation/roadmap': typeof RemediationRoadmapRoute
   '/remediation/root-cause': typeof RemediationRootCauseRoute
   '/remediation/source': typeof RemediationSourceRoute
+  '/remediation/verification': typeof RemediationVerificationRoute
   '/security/api': typeof SecurityApiRoute
   '/security/assets': typeof SecurityAssetsRoute
   '/security/attack-surface': typeof SecurityAttackSurfaceRoute
@@ -1016,10 +1061,15 @@ export interface FileRouteTypes {
     | '/remediation/explorer'
     | '/remediation/findings'
     | '/remediation/fix'
+    | '/remediation/impact'
     | '/remediation/patch'
+    | '/remediation/regression'
+    | '/remediation/related'
+    | '/remediation/risk'
     | '/remediation/roadmap'
     | '/remediation/root-cause'
     | '/remediation/source'
+    | '/remediation/verification'
     | '/security/api'
     | '/security/assets'
     | '/security/attack-surface'
@@ -1118,10 +1168,15 @@ export interface FileRouteTypes {
     | '/remediation/explorer'
     | '/remediation/findings'
     | '/remediation/fix'
+    | '/remediation/impact'
     | '/remediation/patch'
+    | '/remediation/regression'
+    | '/remediation/related'
+    | '/remediation/risk'
     | '/remediation/roadmap'
     | '/remediation/root-cause'
     | '/remediation/source'
+    | '/remediation/verification'
     | '/security/api'
     | '/security/assets'
     | '/security/attack-surface'
@@ -1225,10 +1280,15 @@ export interface FileRouteTypes {
     | '/remediation/explorer'
     | '/remediation/findings'
     | '/remediation/fix'
+    | '/remediation/impact'
     | '/remediation/patch'
+    | '/remediation/regression'
+    | '/remediation/related'
+    | '/remediation/risk'
     | '/remediation/roadmap'
     | '/remediation/root-cause'
     | '/remediation/source'
+    | '/remediation/verification'
     | '/security/api'
     | '/security/assets'
     | '/security/attack-surface'
@@ -1698,11 +1758,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RemediationFixRouteImport
       parentRoute: typeof RemediationRouteRoute
     }
+    '/remediation/impact': {
+      id: '/remediation/impact'
+      path: '/impact'
+      fullPath: '/remediation/impact'
+      preLoaderRoute: typeof RemediationImpactRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
     '/remediation/patch': {
       id: '/remediation/patch'
       path: '/patch'
       fullPath: '/remediation/patch'
       preLoaderRoute: typeof RemediationPatchRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
+    '/remediation/regression': {
+      id: '/remediation/regression'
+      path: '/regression'
+      fullPath: '/remediation/regression'
+      preLoaderRoute: typeof RemediationRegressionRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
+    '/remediation/related': {
+      id: '/remediation/related'
+      path: '/related'
+      fullPath: '/remediation/related'
+      preLoaderRoute: typeof RemediationRelatedRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
+    '/remediation/risk': {
+      id: '/remediation/risk'
+      path: '/risk'
+      fullPath: '/remediation/risk'
+      preLoaderRoute: typeof RemediationRiskRouteImport
       parentRoute: typeof RemediationRouteRoute
     }
     '/remediation/roadmap': {
@@ -1724,6 +1812,13 @@ declare module '@tanstack/react-router' {
       path: '/source'
       fullPath: '/remediation/source'
       preLoaderRoute: typeof RemediationSourceRouteImport
+      parentRoute: typeof RemediationRouteRoute
+    }
+    '/remediation/verification': {
+      id: '/remediation/verification'
+      path: '/verification'
+      fullPath: '/remediation/verification'
+      preLoaderRoute: typeof RemediationVerificationRouteImport
       parentRoute: typeof RemediationRouteRoute
     }
     '/security/': {
@@ -2159,10 +2254,15 @@ interface RemediationRouteRouteChildren {
   RemediationExplorerRoute: typeof RemediationExplorerRoute
   RemediationFindingsRoute: typeof RemediationFindingsRoute
   RemediationFixRoute: typeof RemediationFixRoute
+  RemediationImpactRoute: typeof RemediationImpactRoute
   RemediationPatchRoute: typeof RemediationPatchRoute
+  RemediationRegressionRoute: typeof RemediationRegressionRoute
+  RemediationRelatedRoute: typeof RemediationRelatedRoute
+  RemediationRiskRoute: typeof RemediationRiskRoute
   RemediationRoadmapRoute: typeof RemediationRoadmapRoute
   RemediationRootCauseRoute: typeof RemediationRootCauseRoute
   RemediationSourceRoute: typeof RemediationSourceRoute
+  RemediationVerificationRoute: typeof RemediationVerificationRoute
   RemediationIndexRoute: typeof RemediationIndexRoute
 }
 
@@ -2172,10 +2272,15 @@ const RemediationRouteRouteChildren: RemediationRouteRouteChildren = {
   RemediationExplorerRoute: RemediationExplorerRoute,
   RemediationFindingsRoute: RemediationFindingsRoute,
   RemediationFixRoute: RemediationFixRoute,
+  RemediationImpactRoute: RemediationImpactRoute,
   RemediationPatchRoute: RemediationPatchRoute,
+  RemediationRegressionRoute: RemediationRegressionRoute,
+  RemediationRelatedRoute: RemediationRelatedRoute,
+  RemediationRiskRoute: RemediationRiskRoute,
   RemediationRoadmapRoute: RemediationRoadmapRoute,
   RemediationRootCauseRoute: RemediationRootCauseRoute,
   RemediationSourceRoute: RemediationSourceRoute,
+  RemediationVerificationRoute: RemediationVerificationRoute,
   RemediationIndexRoute: RemediationIndexRoute,
 }
 
