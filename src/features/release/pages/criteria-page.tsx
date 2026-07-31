@@ -131,7 +131,7 @@ export function CriteriaPage({
             size="sm"
             variant="outline"
             onClick={() =>
-              criteriaServices[family].updateStatus(selected, "pass").then(() => {
+              criteriaServices[family].updateStatus(ids, "pass").then(() => {
                 setSelected([]);
                 client.invalidateQueries({ queryKey: ["release", "criteria", family] });
               })
@@ -139,7 +139,7 @@ export function CriteriaPage({
           >
             Mark as passing
           </Button>
-        }
+        )}
         page={page}
         pageSize={12}
         total={checks.data?.total ?? 0}
