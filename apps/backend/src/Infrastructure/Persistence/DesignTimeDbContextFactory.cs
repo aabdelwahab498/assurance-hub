@@ -22,6 +22,6 @@ public sealed class DesignTimeDbContextFactory : IDesignTimeDbContextFactory<Pla
             .UseNpgsql(connectionString, npgsql =>
                 npgsql.MigrationsHistoryTable(settings.MigrationsHistoryTable, settings.Schema));
 
-        return new PlatformDbContext(builder.Options, Options.Create(settings));
+        return new PlatformDbContext(builder.Options, Options.Create(settings), []);
     }
 }

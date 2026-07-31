@@ -1,8 +1,8 @@
 namespace Asap.Infrastructure.Authentication;
 
 /// <summary>
-/// JWT bearer configuration placeholder. Volume 2 wires the scheme but issues no tokens and
-/// enforces no policy; the identity provider is introduced in Volume 3.
+/// JWT bearer configuration for the API. From Volume 3.1 the Identity module issues the tokens this
+/// scheme validates, so <see cref="SigningKey"/> must match <c>Asap:Identity:SigningKey</c>.
 /// </summary>
 public sealed class JwtOptions
 {
@@ -15,8 +15,14 @@ public sealed class JwtOptions
 
     public string Audience { get; init; } = "asap-api";
 
-    /// <summary>Discovery document used once a real identity provider exists. Never a secret.</summary>
+    /// <summary>Discovery document when an external identity provider is used. Never a secret.</summary>
     public string? Authority { get; init; }
+
+    /// <summary>
+    /// Symmetric signing key for locally issued tokens. Supplied through environment configuration or
+    /// a secret store only; a build must never ship a real key.
+    /// </summary>
+    public string? SigningKey { get; init; }
 
     public int ClockSkewSeconds { get; init; } = 30;
 }
