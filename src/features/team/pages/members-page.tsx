@@ -6,9 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
+  ConfirmationDialog,
   DataGrid,
   MasterDetail,
   PageState,
+  PromptDialog,
   ToneBadge,
   type DataGridColumn,
 } from "@/shared/components";
@@ -24,6 +26,8 @@ import { MemberDetailPanel } from "./member-detail-panel";
 export function MembersPage() {
   const queryClient = useQueryClient();
   const [active, setActive] = useState<TeamMember | null>(null);
+  const [saveViewOpen, setSaveViewOpen] = useState(false);
+  const [removeTarget, setRemoveTarget] = useState<string[] | null>(null);
 
   const facets = useQuery(memberFacetsQuery());
   const groups = useQuery(teamGroupsQuery());
@@ -297,6 +301,27 @@ export function MembersPage() {
           />
         }
         detail={active ? <MemberDetailPanel member={active} onClose={() => setActive(null)} /> : null}
+      />
+      <PromptDialog
+        open={saveViewOpen}
+        onOpenChange={setSaveViewOpen}
+        title="Save current view"
+        description="Filters, sorting and visible columns are stored under this name."
+        label="View name"
+        placeholder="e.g. Suspended admins"
+        onSubmit={(name) => table.saveCurrentFilter(name)}
+      />
+      <ConfirmationDialog
+        open={removeTarget !== null}
+        onOpenChange={(open) => !open && setRemoveTarget(null)}
+        title={`Remove ${removeTarget?.length ?? 0} member(s)?`}
+        description="They immediately lose workspace access. This action cannot be undone."
+        confirmLabel="Remove members"
+        destructive
+        onConfirm={() => {
+          if (removeTarget) bulkRemove.mutate(removeTarget);
+          setRemoveTarget(null);
+        }}
       />
     </PageState>
   );

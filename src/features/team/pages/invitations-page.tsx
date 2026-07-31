@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
-import { DataGrid, PageState, ToneBadge, type DataGridColumn } from "@/shared/components";
+import { ConfirmationDialog, DataGrid, PageState, ToneBadge, type DataGridColumn } from "@/shared/components";
 import { Permission } from "@/shared/enums";
 import { formatDate, relativeTime, titleCase } from "@/shared/utils/format";
 import { invitationService } from "@/services/team";
@@ -229,6 +229,18 @@ export function InvitationsPage() {
         />
         <InviteForm onInvited={invalidate} />
       </div>
+      <ConfirmationDialog
+        open={revokeTarget !== null}
+        onOpenChange={(open) => !open && setRevokeTarget(null)}
+        title="Revoke invitation?"
+        description={`${revokeTarget?.email ?? "This invitation"} will no longer be able to join the workspace.`}
+        confirmLabel="Revoke invitation"
+        destructive
+        onConfirm={() => {
+          if (revokeTarget) revoke.mutate(revokeTarget.id);
+          setRevokeTarget(null);
+        }}
+      />
     </PageState>
   );
 }
