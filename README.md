@@ -1,15 +1,4 @@
 # Assurance Hub
-
-بما أنك تعمل مع Lovable، فأنا لا أنصح ببرومبت بسيط مثل "اصنع Dashboard". هذا سيعطيك مشروعاً عادياً.
-
-أنت تريد أن تبني منتج SaaS عالمي من البداية، لذلك يجب أن يكون البرومبت يطلب من Lovable بناء منصة Enterprise كاملة وليس صفحات منفصلة.
-
-استخدم البرومبت التالي كما هو:
-
-You are a Senior Staff Product Designer, Enterprise SaaS UX Architect, and Senior React + TypeScript Frontend Engineer.
-
-Build a world-class enterprise SaaS frontend for an AI-powered Software Quality Assurance, Automation Testing, and Security Testing Platform.
-
 IMPORTANT RULES
 
 - Frontend only.
