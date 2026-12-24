@@ -8,6 +8,7 @@
   <ItemGroup>
     <!-- Module adapters are internal; the unit suite verifies their behavioural contract. -->
     <InternalsVisibleTo Include="Asap.Unit.Tests" />
+    <InternalsVisibleTo Include="Asap.Modules.Tests" />
   </ItemGroup>
   <ItemGroup>
     <!-- A module owns its own persistence mapping and security adapters, so it references the ORM

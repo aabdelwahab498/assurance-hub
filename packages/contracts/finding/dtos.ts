@@ -35,3 +35,27 @@ export interface FindingExportRequest {
 export interface SaveFindingViewRequest extends Omit<SavedFindingView, "id"> {
   params: QueryParams;
 }
+
+export interface IngestFindingRequest {
+  scanId: ID;
+  engine: string;
+  fingerprint: string;
+  title: string;
+  description: string;
+  category: string;
+  domain: string;
+  severity: "critical" | "high" | "medium" | "low" | "info";
+  ruleId: string;
+  cwe?: string;
+  owasp?: string;
+  cvssScore?: number;
+  confidence: "high" | "medium" | "low";
+  location: string;
+  file?: string;
+  line?: number;
+  url?: string;
+  evidenceSummary: string;
+  remediationSteps: string;
+  counterevidence?: string;
+  redacted?: boolean;
+}

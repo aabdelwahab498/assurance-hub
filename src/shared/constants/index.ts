@@ -66,6 +66,7 @@ export const FEATURE_FLAGS = {
   devopsIntegrations: true,
   liveConsoleStreaming: true,
   advancedFilters: true,
+  vulnRevealerEngine: true,
 } as const;
 export type FeatureFlag = keyof typeof FEATURE_FLAGS;
 

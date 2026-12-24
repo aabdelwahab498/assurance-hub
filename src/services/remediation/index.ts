@@ -5,7 +5,8 @@
  * shared `request()` transport. When the ASP.NET Core API lands, replace the
  * resolver bodies with fetch calls — no feature module changes.
  */
-import { paginate, request, ServiceError } from "../http";
+import { isHttpAdapterEnabled, paginate, request, ServiceError } from "../http";
+import { httpRemediationVerificationService } from "./http";
 import type { ExportFormat, IssueStatus } from "@/shared/enums";
 import type { ID, Paginated, QueryParams, TimeSeriesPoint } from "@/shared/types";
 import * as db from "./dataset";
@@ -372,7 +373,7 @@ function runsFor(id: ID) {
   return created;
 }
 
-export const remediationVerificationService: RemediationVerificationService = {
+const localRemediationVerificationService: RemediationVerificationService = {
   history: (id) => request(`/remediation/${id}/verification`, () => clone(runsFor(id))),
   rerun: (id) =>
     request(`/remediation/${id}/verification/rerun`, () => {
@@ -384,7 +385,7 @@ export const remediationVerificationService: RemediationVerificationService = {
         outcome: "passed",
         startedAt: new Date().toISOString(),
         finishedAt: new Date().toISOString(),
-        triggeredBy: "You",
+        triggeredBy: "VulnRevealer",
         steps: template.steps.map((s) => ({ ...s, status: "passed" as const })),
       };
       runs.set(id, [run, ...list]);
@@ -402,6 +403,21 @@ export const remediationVerificationService: RemediationVerificationService = {
       }
       throw new ServiceError({ code: "not_found", message: `Verification run ${runId} was not found.` });
     }),
+};
+
+export const remediationVerificationService: RemediationVerificationService = {
+  history: (id) =>
+    isHttpAdapterEnabled("REMEDIATION")
+      ? httpRemediationVerificationService.history(id)
+      : localRemediationVerificationService.history(id),
+  rerun: (id) =>
+    isHttpAdapterEnabled("REMEDIATION")
+      ? httpRemediationVerificationService.rerun(id)
+      : localRemediationVerificationService.rerun(id),
+  setOutcome: (runId, outcome) =>
+    isHttpAdapterEnabled("REMEDIATION")
+      ? httpRemediationVerificationService.setOutcome(runId, outcome)
+      : localRemediationVerificationService.setOutcome(runId, outcome),
 };
 
 export const regressionService: RegressionService = {

@@ -1,6 +1,45 @@
 /** Scan module — generic Scan aggregate unifying security scans and SEO audits. */
-import type { AuditableEntity, ExecutionStatus, ID, ISODateString, Severity } from "../common";
-import type { ScanArtifactKind, ScanKind, ScanProfileKind, ScanScope, ScanTargetType } from "./enums";
+import type { AuditableEntity, ExecutionStatus, ID, ISODateString, ReportLanguage, Severity } from "../common";
+import type {
+  CoverageOutcome,
+  SandboxIsolationMode,
+  ScanArtifactKind,
+  ScanEngineKind,
+  ScanExecutionMode,
+  ScanKind,
+  ScanProfileKind,
+  ScanScope,
+  ScanTargetType,
+} from "./enums";
+
+export interface ScanAuthorizationAttestation {
+  authorizedBy: string;
+  scopeStatement: string;
+  allowedHosts: string[];
+  allowedPaths: string[];
+  confirmedAt: ISODateString;
+  expiresAt?: ISODateString;
+  referenceTicket?: string;
+}
+
+export interface CoverageEntry {
+  checkId: string;
+  domain: string;
+  target: string;
+  outcome: CoverageOutcome;
+  source: "machine-observed" | "adapter-reported";
+  detail?: string;
+  durationMs?: number;
+}
+
+export interface ScanCoverageSummary {
+  complete: boolean;
+  totalChecks: number;
+  executedChecks: number;
+  skippedChecks: number;
+  gaps: string[];
+  entries: CoverageEntry[];
+}
 
 export interface ScanTarget {
   id: ID;
@@ -37,6 +76,14 @@ export interface ScanConfig {
   engines?: string[];
   domains?: string[];
   categories?: string[];
+  engine?: ScanEngineKind;
+  executionMode?: ScanExecutionMode;
+  isolationMode?: SandboxIsolationMode;
+  reportLanguage?: ReportLanguage;
+  authorization?: ScanAuthorizationAttestation;
+  baselineScanId?: ID;
+  reverifyFindingIds?: ID[];
+  maxRequestsPerMinute?: number;
 }
 
 export interface ScanResultsSummary {
@@ -65,6 +112,10 @@ export interface Scan extends AuditableEntity {
   artifacts: ScanArtifact[];
   tags: string[];
   saved: boolean;
+  engine?: ScanEngineKind;
+  executionMode?: ScanExecutionMode;
+  baselineScanId?: ID;
+  coverage?: ScanCoverageSummary;
 }
 
 export interface ScanProfile {

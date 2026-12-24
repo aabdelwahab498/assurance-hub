@@ -1,12 +1,9 @@
 /** Security module — write-side commands. */
-import type { Command, ID, IssueStatus, ApprovalStatus, ExportFormat, QueryParams } from "../common";
-import type { ScanProfileKind, SecurityDomain } from "./enums";
-import type { CreateSecurityExceptionRequest } from "./dtos";
+import type { Command, ID, IssueStatus, ApprovalStatus, ExportFormat, QueryParams, ReportLanguage } from "../common";
+import type { CreateScanRequest, CreateSecurityExceptionRequest, ReverifyFindingRequest } from "./dtos";
 
-export type CreateScanCommand = Command<
-  "security.scan.create",
-  { name: string; profile: ScanProfileKind; domains: SecurityDomain[]; targetIds: ID[]; schedule?: string }
->;
+export type CreateScanCommand = Command<"security.scan.create", CreateScanRequest>;
+export type ReverifyFindingCommand = Command<"security.scan.reverify", ReverifyFindingRequest>;
 
 export type CancelScanCommand = Command<"security.scan.cancel", { id: ID }>;
 
@@ -44,7 +41,7 @@ export type TogglePolicyCommand = Command<"security.policy.toggle", { id: ID; en
 
 export type GenerateSecurityReportCommand = Command<
   "security.report.generate",
-  { kind: string; format: ExportFormat }
+  { kind: string; format: ExportFormat; language?: ReportLanguage; scanId?: ID }
 >;
 
 export type ExportVulnerabilitiesCommand = Command<
@@ -54,6 +51,7 @@ export type ExportVulnerabilitiesCommand = Command<
 
 export type SecurityCommand =
   | CreateScanCommand
+  | ReverifyFindingCommand
   | CancelScanCommand
   | BulkUpdateVulnerabilityStatusCommand
   | AssignVulnerabilitiesCommand

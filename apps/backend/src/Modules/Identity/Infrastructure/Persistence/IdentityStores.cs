@@ -1,5 +1,6 @@
 using System.Reflection;
 using Asap.Application.Abstractions;
+using Asap.Modules.Identity.Application;
 using Asap.Modules.Identity.Domain;
 using Microsoft.EntityFrameworkCore;
 

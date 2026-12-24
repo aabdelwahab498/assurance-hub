@@ -7,7 +7,7 @@ import { DataGrid, ErrorState, LoadingState, ToneBadge, type DataGridColumn } fr
 import { ManagementLayout } from "@/shared/layouts";
 import { useQueryParams } from "@/shared/hooks";
 import { formatBytes, formatDateTime, titleCase } from "@/shared/utils/format";
-import { ExportFormat } from "@/shared/enums";
+import { ExportFormat, ReportLanguage } from "@/shared/enums";
 import type { SecurityReportDefinition } from "@/services/security/types";
 import { securityReportService } from "@/services/security";
 import { securityReportsQuery } from "../queries";
@@ -35,6 +35,7 @@ const statusOptions = ["queued", "generating", "ready", "failed"].map((v) => ({ 
 export function SecurityReportsPage() {
   const client = useQueryClient();
   const [generating, setGenerating] = useState<string | null>(null);
+  const [language, setLanguage] = useState<ReportLanguage>(ReportLanguage.Arabic);
   const { params, search, filters, sorting, pagination } = useQueryParams({
     initialFilters: { kind: "all", status: "all" },
     defaultSortBy: "updatedAt",
@@ -58,17 +59,35 @@ export function SecurityReportsPage() {
   function generate(kind: SecurityReportDefinition["kind"], format: ExportFormat) {
     setGenerating(kind);
     securityReportService
-      .generate(kind, format)
+      .generate(kind, format, { language })
       .then((created) => {
         client.setQueryData<typeof history.data>(historyKey, (prev) =>
           prev ? { ...prev, items: [created, ...prev.items], total: prev.total + 1 } : prev,
         );
         client.invalidateQueries({ queryKey: catalogueKey });
         client.invalidateQueries({ queryKey: ["security", "reports"] });
-        toast.success(`${titleCase(kind)} report queued for generation (${format.toUpperCase()}).`);
+        toast.success(
+          `${titleCase(kind)} report generated (${format.toUpperCase()} · ${language === "ar" ? "عربي RTL" : "English"}).`,
+        );
       })
       .catch(() => toast.error("Could not generate the report."))
       .finally(() => setGenerating(null));
+  }
+
+  async function downloadReport(report: SecurityReportDefinition) {
+    if (!securityReportService.download) return;
+    try {
+      const blob = await securityReportService.download(report.id);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const ext = report.format === "markdown" ? "md" : report.format;
+      a.download = `vulnrevealer-${report.kind}-${report.language ?? "ar"}.${ext}`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      toast.error("Could not download the report.");
+    }
   }
 
   function schedule(kind: SecurityReportDefinition["kind"]) {
@@ -97,6 +116,22 @@ export function SecurityReportsPage() {
         hideBelow: "lg",
         cell: (row) => <span className="font-mono text-[10px] text-muted-foreground">{formatDateTime(row.updatedAt)}</span>,
       },
+      {
+        id: "download",
+        header: "Export",
+        align: "right",
+        cell: (row) => (
+          <Button
+            size="sm"
+            variant="ghost"
+            disabled={row.status !== "ready"}
+            onClick={() => downloadReport(row)}
+            aria-label={`Download ${row.name}`}
+          >
+            <FileDown className="size-3.5" />
+          </Button>
+        ),
+      },
     ],
     [],
   );
@@ -107,7 +142,18 @@ export function SecurityReportsPage() {
   return (
     <ManagementLayout
       title="Security Reports"
-      description="Generate executive, technical and compliance reporting packs, and review generation history."
+      description="Generate executive, technical and compliance reporting packs (including Arabic RTL HTML, Markdown, JSON, SARIF 2.1.0, and safe CSV)."
+      actions={
+        <select
+          aria-label="Report language"
+          className="h-8 rounded-md border border-input bg-background px-2.5 text-xs"
+          value={language}
+          onChange={(e) => setLanguage(e.target.value as ReportLanguage)}
+        >
+          <option value="ar">العربية (RTL)</option>
+          <option value="en">English (LTR)</option>
+        </select>
+      }
     >
       {definitions.length === 0 ? (
         <div className="panel p-8 text-center text-sm text-muted-foreground">No report definitions available.</div>
@@ -124,16 +170,36 @@ export function SecurityReportsPage() {
                   Covers {formatDateTime(report.period.from)} – {formatDateTime(report.period.to)}
                 </p>
               </div>
-              <div className="mt-auto flex gap-2">
+              <div className="mt-auto flex flex-wrap gap-2">
                 <Button
                   size="sm"
                   variant="outline"
                   className="flex-1"
                   disabled={generating === report.kind}
-                  aria-label={`Generate PDF for ${report.kind} report`}
-                  onClick={() => generate(report.kind, ExportFormat.Pdf)}
+                  aria-label={`Generate HTML for ${report.kind} report`}
+                  onClick={() => generate(report.kind, ExportFormat.Html)}
                 >
-                  <FileDown className="size-3.5" /> PDF
+                  <FileDown className="size-3.5" /> HTML {language === "ar" ? "عربي" : ""}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="flex-1"
+                  disabled={generating === report.kind}
+                  aria-label={`Generate Markdown for ${report.kind} report`}
+                  onClick={() => generate(report.kind, ExportFormat.Markdown)}
+                >
+                  <FileDown className="size-3.5" /> MD
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="flex-1"
+                  disabled={generating === report.kind}
+                  aria-label={`Generate SARIF for ${report.kind} report`}
+                  onClick={() => generate(report.kind, ExportFormat.Sarif)}
+                >
+                  <FileDown className="size-3.5" /> SARIF
                 </Button>
                 <Button
                   size="sm"

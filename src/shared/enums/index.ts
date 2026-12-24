@@ -129,10 +129,17 @@ export const ExportFormat = {
   Pdf: "pdf",
   Xlsx: "xlsx",
   Html: "html",
+  Markdown: "markdown",
   Sarif: "sarif",
   JUnit: "junit",
 } as const;
 export type ExportFormat = (typeof ExportFormat)[keyof typeof ExportFormat];
+
+export const ReportLanguage = {
+  Arabic: "ar",
+  English: "en",
+} as const;
+export type ReportLanguage = (typeof ReportLanguage)[keyof typeof ReportLanguage];
 
 export const NotificationType = {
   Info: "info",

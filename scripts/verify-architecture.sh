@@ -11,14 +11,21 @@ for d in apps/backend apps/ai-platform apps/workers packages/contracts packages/
   [ -d "$root/$d" ]; check $? "structure: $d"
 done
 
-# No business logic may exist in the backend bootstrap. The infrastructure runtime owns exactly one
-# DbContext (PlatformDbContext) and it must declare no DbSet, i.e. no entity may exist yet.
-! grep -rlE --include='*.cs' "class .*Controller|MapGet\(\"/api|IRepository" "$root/apps/backend/src" >/dev/null 2>&1
-check $? "backend: no controllers, business endpoints or repositories"
+# Volume 3+ modular monolith architecture guards:
+# - No MVC controllers or generic repositories anywhere in apps/backend/src.
+# - Exactly one DbContext (PlatformDbContext in Infrastructure) declaring zero DbSet properties.
+# - Bounded contexts (Identity, Security, Findings, Reports) attach persistence via IPersistenceModelSource
+#   and expose Minimal APIs through Api/Configuration/*Endpoints.cs.
+! grep -rlE --include='*.cs' "class .*Controller|IRepository|class .*Repository" "$root/apps/backend/src" >/dev/null 2>&1
+check $? "backend: no controllers or generic repositories"
 [ "$(grep -rlE --include='*.cs' ": DbContext" "$root/apps/backend/src" | wc -l)" -eq 1 ]
 check $? "backend: exactly one DbContext (the platform runtime context)"
 ! grep -rE --include='*.cs' "^[[:space:]]*(public|internal|protected)[[:space:]].*DbSet<" "$root/apps/backend/src" >/dev/null 2>&1
-check $? "backend: no entities mapped (no DbSet declared)"
+check $? "backend: PlatformDbContext declares no DbSet properties"
+for m in Identity Security Findings Reports; do
+  [ -f "$root/apps/backend/src/Modules/$m/${m}Module.cs" ]
+  check $? "backend: module composition root exists ($m)"
+done
 
 # Clean Architecture dependency rule.
 ! grep -q "Asap.Infrastructure" "$root/apps/backend/src/Application/Asap.Application.csproj"

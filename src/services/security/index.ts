@@ -5,9 +5,10 @@
  * shared `request()` transport. When the ASP.NET Core API lands, replace the
  * resolver bodies with fetch calls — no feature module changes.
  */
-import { paginate, request } from "../http";
+import { isHttpAdapterEnabled, paginate, request } from "../http";
+import { httpScanService, httpSecurityReportService, httpVulnerabilityService } from "./http";
 import { registerServices } from "@/shared/services";
-import type { ExportFormat, IssueStatus, Severity } from "@/shared/enums";
+import type { ExportFormat, IssueStatus, ReportLanguage, Severity } from "@/shared/enums";
 import type { ID, Paginated, QueryParams } from "@/shared/types";
 import * as db from "./dataset";
 import type {
@@ -84,13 +85,70 @@ function page<T>(items: T[], params: QueryParams = {}): Paginated<T> {
   return paginate(items, params.page ?? 1, params.pageSize ?? 25);
 }
 
+function csvSafe(value: unknown): string {
+  const raw = textOf(value);
+  const safe = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
 function toCsv(rows: Record<string, unknown>[]) {
-  if (!rows.length) return new Blob([""], { type: "text/csv" });
+  if (!rows.length) return new Blob([""], { type: "text/csv;charset=utf-8" });
   const header = Object.keys(rows[0]);
   const body = rows
-    .map((r) => header.map((h) => `"${textOf(r[h]).replace(/"/g, '""')}"`).join(","))
+    .map((r) => header.map((h) => csvSafe(r[h])).join(","))
     .join("\n");
-  return new Blob([`${header.join(",")}\n${body}`], { type: "text/csv" });
+  return new Blob([`${header.join(",")}\n${body}`], { type: "text/csv;charset=utf-8" });
+}
+
+function buildLocalVulnRevealerReportBlob(
+  title: string,
+  format: ExportFormat,
+  language: ReportLanguage = "ar",
+): Blob {
+  const isAr = language === "ar";
+  const rows = db.vulnerabilities.slice(0, 12);
+  if (format === "json") {
+    return new Blob(
+      [JSON.stringify({ title, engine: "VulnRevealer", language, direction: isAr ? "rtl" : "ltr", findings: rows }, null, 2)],
+      { type: "application/json;charset=utf-8" },
+    );
+  }
+  if (format === "sarif") {
+    const sarif = {
+      $schema: "https://json.schemastore.org/sarif-2.1.0.json",
+      version: "2.1.0",
+      runs: [
+        {
+          tool: { driver: { name: "VulnRevealer", version: "1.0.0", rules: [] } },
+          results: rows.map((v) => ({
+            ruleId: v.cwe || v.key,
+            level: v.severity === "critical" || v.severity === "high" ? "error" : "warning",
+            message: { text: v.title },
+          })),
+        },
+      ],
+    };
+    return new Blob([JSON.stringify(sarif, null, 2)], { type: "application/sarif+json;charset=utf-8" });
+  }
+  if (format === "markdown") {
+    const heading = isAr ? `# ${title}\n\n- **المحرك:** VulnRevealer\n\n## جدول النتائج\n\n| المعرّف | العنوان | الخطورة | الموقع |\n|---|---|---|---|` : `# ${title}\n\n- **Engine:** VulnRevealer\n\n## Findings\n\n| Key | Title | Severity | Location |\n|---|---|---|---|`;
+    const body = rows.map((v) => `| ${v.key} | ${v.title} | ${v.severity} | \`${v.location}\` |`).join("\n");
+    return new Blob([`${heading}\n${body}\n`], { type: "text/markdown;charset=utf-8" });
+  }
+  if (format === "html") {
+    const html = `<!DOCTYPE html><html lang="${isAr ? "ar" : "en"}" dir="${isAr ? "rtl" : "ltr"}"><head><meta charset="utf-8" /><title>${title}</title><style>body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;max-width:960px;margin:24px auto;line-height:1.7}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:8px;text-align:start}</style></head><body><h1>${title}</h1><p>${isAr ? "المحرك: VulnRevealer — الملخص التنفيذي" : "Engine: VulnRevealer — Executive Summary"}</p><table><thead><tr><th>${isAr ? "المعرّف" : "Key"}</th><th>${isAr ? "العنوان" : "Title"}</th><th>${isAr ? "الخطورة" : "Severity"}</th><th>${isAr ? "الموقع" : "Location"}</th></tr></thead><tbody>${rows.map((v) => `<tr><td>${v.key}</td><td>${v.title}</td><td>${v.severity}</td><td>${v.location}</td></tr>`).join("")}</tbody></table></body></html>`;
+    return new Blob([html], { type: "text/html;charset=utf-8" });
+  }
+  return toCsv(
+    rows.map((v) => ({
+      key: v.key,
+      title: v.title,
+      severity: v.severity,
+      cwe: v.cwe,
+      location: v.location,
+      status: v.status,
+    })),
+  );
 }
 
 const vulnSearchKeys: (keyof Vulnerability)[] = [
@@ -255,7 +313,7 @@ export const attackSurfaceService: AttackSurfaceService = {
 
 /* ------------------------------------------------------------------ scans */
 
-export const scanService: ScanService = {
+const localScanService: ScanService = {
   list: (params = {}) =>
     request("/security/scans", () =>
       page(applyQuery(db.scans, params, ["name", "triggeredBy", "currentPhase"], ["status", "profile"]), params),
@@ -270,17 +328,81 @@ export const scanService: ScanService = {
   logs: (scanId) => request(`/security/scans/${scanId}/logs`, () => db.scanLogs[scanId] ?? []),
   profiles: () => request("/security/scans/profiles", () => db.scanProfiles),
   create: (input) =>
-    request("/security/scans", () => ({
-      ...db.scans[0],
-      id: `scn-new-${Date.now()}`,
-      name: input.name,
-      profile: input.profile,
-      domains: input.domains,
-      status: "queued" as const,
-      progress: 0,
-      currentPhase: "Waiting for runner",
-    })),
-  cancel: (id) => request(`/security/scans/${id}/cancel`, () => undefined),
+    request("/security/scans", () => {
+      const now = new Date().toISOString();
+      const created = {
+        ...db.scans[0],
+        id: `scn-vr-${Date.now()}`,
+        name: input.name,
+        profile: input.profile,
+        engines: [input.engine ?? "VulnRevealer (Deterministic)"],
+        domains: input.domains,
+        targets:
+          input.targetInputs?.map((t, i) => ({
+            assetId: `target-${i}-${Date.now()}`,
+            assetName: t.label || t.identifier,
+            type: t.type,
+          })) ?? db.scans[0].targets,
+        status: "queued" as const,
+        progress: 0,
+        currentPhase: "Queued for VulnRevealer isolated worker",
+        engine: input.engine ?? "vulnrevealer-deterministic",
+        executionMode: input.executionMode ?? "hybrid-safe",
+        isolationMode: input.isolationMode ?? "restricted-subprocess",
+        reportLanguage: input.reportLanguage ?? "ar",
+        authorization: input.authorization,
+        createdAt: now,
+        updatedAt: now,
+      };
+      db.scans.unshift(created);
+      return created;
+    }),
+  reverify: (input) =>
+    request("/security/scans/reverify", () => {
+      const now = new Date().toISOString();
+      const created = {
+        ...db.scans[0],
+        id: `scn-vr-reverify-${Date.now()}`,
+        name: `VulnRevealer Re-scan (${input.findingId})`,
+        profile: "custom" as const,
+        engines: ["VulnRevealer (Re-verification)"],
+        domains: ["web", "api", "configuration", "secrets"] as SecurityDomain[],
+        status: "queued" as const,
+        progress: 0,
+        currentPhase: "Queued post-fix re-verification",
+        engine: "vulnrevealer-deterministic",
+        executionMode: "reverify" as const,
+        isolationMode: "restricted-subprocess" as const,
+        reportLanguage: input.reportLanguage ?? "ar",
+        baselineScanId: input.baselineScanId,
+        authorization: input.authorization,
+        createdAt: now,
+        updatedAt: now,
+      };
+      db.scans.unshift(created);
+      return created;
+    }),
+  cancel: (id) =>
+    request(`/security/scans/${id}/cancel`, () => {
+      const found = db.scans.find((s) => s.id === id);
+      if (found) {
+        found.status = "cancelled";
+        found.currentPhase = "Cancelled by operator";
+      }
+      return undefined;
+    }),
+};
+
+export const scanService: ScanService = {
+  list: (params) => (isHttpAdapterEnabled("SECURITY") ? httpScanService.list(params) : localScanService.list(params)),
+  getById: (id) => (isHttpAdapterEnabled("SECURITY") ? httpScanService.getById(id) : localScanService.getById(id)),
+  queue: () => (isHttpAdapterEnabled("SECURITY") ? httpScanService.queue() : localScanService.queue()),
+  logs: (scanId) => (isHttpAdapterEnabled("SECURITY") ? httpScanService.logs(scanId) : localScanService.logs(scanId)),
+  profiles: () => (isHttpAdapterEnabled("SECURITY") ? httpScanService.profiles() : localScanService.profiles()),
+  create: (input) => (isHttpAdapterEnabled("SECURITY") ? httpScanService.create(input) : localScanService.create(input)),
+  reverify: (input) =>
+    isHttpAdapterEnabled("SECURITY") ? httpScanService.reverify!(input) : localScanService.reverify!(input),
+  cancel: (id) => (isHttpAdapterEnabled("SECURITY") ? httpScanService.cancel(id) : localScanService.cancel(id)),
 };
 
 /* ------------------------------------------------- domain security modules */
@@ -413,7 +535,7 @@ export const complianceService: ComplianceService = {
 
 /* ---------------------------------------------------------- vulnerabilities */
 
-export const vulnerabilityService: VulnerabilityService = {
+const localVulnerabilityService: VulnerabilityService = {
   list: (params = {}) => request("/security/vulnerabilities", () => page(queryVulns(params), params)),
   getById: (id) =>
     request(`/security/vulnerabilities/${id}`, () => {
@@ -426,9 +548,24 @@ export const vulnerabilityService: VulnerabilityService = {
       const found = db.vulnerabilities.find((v) => v.id === id);
       return db.vulnerabilities.filter((v) => found?.relatedIds.includes(v.id));
     }),
-  bulkUpdateStatus: (_ids: ID[], _status: IssueStatus) =>
-    request("/security/vulnerabilities/status", () => undefined),
-  assign: (_ids: ID[], _assignee: string) => request("/security/vulnerabilities/assign", () => undefined),
+  bulkUpdateStatus: (ids: ID[], status: IssueStatus) =>
+    request("/security/vulnerabilities/status", () => {
+      const now = new Date().toISOString();
+      db.vulnerabilities.forEach((v) => {
+        if (ids.includes(v.id)) {
+          v.status = status;
+          v.updatedAt = now;
+        }
+      });
+      return undefined;
+    }),
+  assign: (ids: ID[], assignee: string) =>
+    request("/security/vulnerabilities/assign", () => {
+      db.vulnerabilities.forEach((v) => {
+        if (ids.includes(v.id)) v.assignee = assignee;
+      });
+      return undefined;
+    }),
   export: (params, format: ExportFormat) =>
     request("/security/vulnerabilities/export", () => {
       const rows = queryVulns(params).map((v) => ({
@@ -461,6 +598,29 @@ export const vulnerabilityService: VulnerabilityService = {
         statuses: tally((v) => v.status),
       };
     }),
+};
+
+export const vulnerabilityService: VulnerabilityService = {
+  list: (params) =>
+    isHttpAdapterEnabled("SECURITY") ? httpVulnerabilityService.list(params) : localVulnerabilityService.list(params),
+  getById: (id) =>
+    isHttpAdapterEnabled("SECURITY") ? httpVulnerabilityService.getById(id) : localVulnerabilityService.getById(id),
+  related: (id) =>
+    isHttpAdapterEnabled("SECURITY") ? httpVulnerabilityService.related(id) : localVulnerabilityService.related(id),
+  bulkUpdateStatus: (ids, status) =>
+    isHttpAdapterEnabled("SECURITY")
+      ? httpVulnerabilityService.bulkUpdateStatus(ids, status)
+      : localVulnerabilityService.bulkUpdateStatus(ids, status),
+  assign: (ids, assignee) =>
+    isHttpAdapterEnabled("SECURITY")
+      ? httpVulnerabilityService.assign(ids, assignee)
+      : localVulnerabilityService.assign(ids, assignee),
+  export: (params, format) =>
+    isHttpAdapterEnabled("SECURITY")
+      ? httpVulnerabilityService.export(params, format)
+      : localVulnerabilityService.export(params, format),
+  facets: () =>
+    isHttpAdapterEnabled("SECURITY") ? httpVulnerabilityService.facets() : localVulnerabilityService.facets(),
 };
 
 /* --------------------------------------------------------------- evidence */
@@ -550,21 +710,58 @@ export const policyService: PolicyService = {
 
 /* ----------------------------------------------------------------- reports */
 
-export const securityReportService: SecurityReportService = {
+const localSecurityReportService: SecurityReportService = {
   list: (params = {}) =>
     request("/security/reports", () =>
       page(applyQuery(db.securityReports, params, ["name", "generatedBy"], ["kind", "format", "status"]), params),
     ),
-  generate: (kind, format) =>
-    request("/security/reports", () => ({
-      ...db.securityReports[0],
-      id: `rep-new-${Date.now()}`,
-      name: `${kind} report — ${new Date().toISOString().slice(0, 10)}`,
-      kind,
-      format,
-      status: "queued" as const,
-      sizeBytes: undefined,
-    })),
+  generate: (kind, format, options) =>
+    request("/security/reports", () => {
+      const language: ReportLanguage = options?.language ?? "ar";
+      const now = new Date().toISOString();
+      const title =
+        options?.title ??
+        (language === "ar"
+          ? `تقرير VulnRevealer (${kind}) — ${now.slice(0, 10)}`
+          : `VulnRevealer ${kind} report — ${now.slice(0, 10)}`);
+      const blob = buildLocalVulnRevealerReportBlob(title, format, language);
+      const created = {
+        ...db.securityReports[0],
+        id: `rep-vr-${Date.now()}`,
+        name: title,
+        kind,
+        format,
+        status: "ready" as const,
+        sizeBytes: blob.size,
+        language,
+        direction: language === "ar" ? ("rtl" as const) : ("ltr" as const),
+        scanId: options?.scanId,
+        engine: "vulnrevealer-deterministic",
+        updatedAt: now,
+        createdAt: now,
+      };
+      db.securityReports.unshift(created);
+      return created;
+    }),
+  download: (id) =>
+    request(`/security/reports/${id}/download`, () => {
+      const found = db.securityReports.find((r) => r.id === id);
+      if (!found) throw new Error(`Report ${id} not found`);
+      return buildLocalVulnRevealerReportBlob(found.name, found.format, found.language ?? "ar");
+    }),
+};
+
+export const securityReportService: SecurityReportService = {
+  list: (params) =>
+    isHttpAdapterEnabled("SECURITY") ? httpSecurityReportService.list(params) : localSecurityReportService.list(params),
+  generate: (kind, format, options) =>
+    isHttpAdapterEnabled("SECURITY")
+      ? httpSecurityReportService.generate(kind, format, options)
+      : localSecurityReportService.generate(kind, format, options),
+  download: (id) =>
+    isHttpAdapterEnabled("SECURITY")
+      ? httpSecurityReportService.download!(id)
+      : localSecurityReportService.download!(id),
 };
 
 /* ----------------------------------------------------- registry bootstrap */

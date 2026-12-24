@@ -11,6 +11,14 @@ export type ScanCompletedEvent = DomainEvent<
 >;
 export type ScanFailedEvent = DomainEvent<"scan.failed", { scanId: ID; reason: string }>;
 export type ScanCancelledEvent = DomainEvent<"scan.cancelled", { scanId: ID }>;
+export type ScanReverifyRequestedEvent = DomainEvent<
+  "scan.reverify.requested",
+  { scanId: ID; findingId: ID; baselineScanId?: ID }
+>;
+export type ScanReverifyCompletedEvent = DomainEvent<
+  "scan.reverify.completed",
+  { scanId: ID; findingId: ID; outcome: "passed" | "failed" | "needs-review" }
+>;
 
 export type ScanEvent =
   | ScanQueuedEvent
@@ -18,4 +26,6 @@ export type ScanEvent =
   | ScanProgressedEvent
   | ScanCompletedEvent
   | ScanFailedEvent
-  | ScanCancelledEvent;
+  | ScanCancelledEvent
+  | ScanReverifyRequestedEvent
+  | ScanReverifyCompletedEvent;

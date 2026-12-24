@@ -28,6 +28,14 @@ export type SecurityPolicyViolatedEvent = DomainEvent<
   "security.policy.violated",
   { policyId: ID; findingId: ID; severity: Severity }
 >;
+export type ScanReverifyRequestedEvent = DomainEvent<
+  "security.scan.reverifyRequested",
+  { scanId: ID; findingId: ID; baselineScanId?: ID }
+>;
+export type ScanReverifyCompletedEvent = DomainEvent<
+  "security.scan.reverifyCompleted",
+  { scanId: ID; findingId: ID; outcome: "passed" | "failed" | "needs-review" }
+>;
 
 export type SecurityEvent =
   | ScanStartedEvent
@@ -37,4 +45,6 @@ export type SecurityEvent =
   | VulnerabilityStatusChangedEvent
   | SecurityExceptionRequestedEvent
   | SecurityExceptionDecidedEvent
-  | SecurityPolicyViolatedEvent;
+  | SecurityPolicyViolatedEvent
+  | ScanReverifyRequestedEvent
+  | ScanReverifyCompletedEvent;

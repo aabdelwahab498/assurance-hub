@@ -2,7 +2,7 @@
  * Platform Reports — domain models and service contracts.
  * INTERFACES ONLY. Shaped so an ASP.NET Core API can satisfy them verbatim.
  */
-import type { ExportFormat, ReportType } from "@/shared/enums";
+import type { ExportFormat, ReportLanguage, ReportType } from "@/shared/enums";
 import type { ID, ISODateString, Paginated, QueryParams } from "@/shared/types";
 
 export type ReportModule =
@@ -23,6 +23,8 @@ export interface ReportDefinition {
   description: string;
   sections: string[];
   formats: ExportFormat[];
+  supportedLanguages?: ReportLanguage[];
+  defaultLanguage?: ReportLanguage;
   lastGeneratedAt?: ISODateString;
 }
 
@@ -61,6 +63,10 @@ export interface GeneratedReport {
   generatedBy: string;
   generatedAt: ISODateString;
   scheduledReportId?: ID;
+  language?: ReportLanguage;
+  direction?: "rtl" | "ltr";
+  scanId?: ID;
+  engine?: string;
 }
 
 export interface ReportCatalogueService {
@@ -79,7 +85,11 @@ export interface ScheduledReportService {
 
 export interface GeneratedReportService {
   list(params?: QueryParams): Promise<Paginated<GeneratedReport>>;
-  generate(reportId: ID, format: ExportFormat): Promise<GeneratedReport>;
+  generate(
+    reportId: ID,
+    format: ExportFormat,
+    options?: { language?: ReportLanguage; scanId?: ID; title?: string },
+  ): Promise<GeneratedReport>;
   remove(id: ID): Promise<void>;
   download(id: ID): Promise<Blob>;
 }

@@ -1,5 +1,5 @@
 /** Platform Reports — service interfaces. Documentation only; no implementations. */
-import type { ExportFormat, ID, Paginated, QueryParams } from "../common";
+import type { ExportFormat, ID, Paginated, QueryParams, ReportLanguage } from "../common";
 import type { ScheduledReportDraft } from "./dtos";
 import type { GeneratedReport, ReportDefinition, ReportPreview, ScheduledReport } from "./models";
 
@@ -29,7 +29,11 @@ export interface GeneratedReportService {
   /** Requires `Permission.ReportRead`. `GET /api/v1/reports/generated` */
   list(params?: QueryParams): Promise<Paginated<GeneratedReport>>;
   /** Requires `Permission.ReportExport`. `POST /api/v1/reports/generated` */
-  generate(reportId: ID, format: ExportFormat): Promise<GeneratedReport>;
+  generate(
+    reportId: ID,
+    format: ExportFormat,
+    options?: { language?: ReportLanguage; scanId?: ID; title?: string },
+  ): Promise<GeneratedReport>;
   /** Requires `Permission.ReportExport`. `DELETE /api/v1/reports/generated/{id}` */
   remove(id: ID): Promise<void>;
   /** Requires `Permission.ReportExport`. `GET /api/v1/reports/generated/{id}/download` */

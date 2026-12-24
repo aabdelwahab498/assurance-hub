@@ -1,6 +1,6 @@
 /** Platform Reports — domain models. */
-import type { ExportFormat, ID, ISODateString, ReportType } from "../common";
-import type { ReportAudience, ReportFrequency, ReportModule, ReportStatus } from "./enums";
+import type { ExportFormat, ID, ISODateString, ReportLanguage, ReportType } from "../common";
+import type { ReportAudience, ReportDirection, ReportFrequency, ReportModule, ReportStatus } from "./enums";
 
 export interface ReportDefinition {
   id: ID;
@@ -11,6 +11,8 @@ export interface ReportDefinition {
   description: string;
   sections: string[];
   formats: ExportFormat[];
+  supportedLanguages?: ReportLanguage[];
+  defaultLanguage?: ReportLanguage;
   lastGeneratedAt?: ISODateString;
 }
 
@@ -40,6 +42,10 @@ export interface GeneratedReport {
   generatedBy: string;
   generatedAt: ISODateString;
   scheduledReportId?: ID;
+  language?: ReportLanguage;
+  direction?: ReportDirection;
+  scanId?: ID;
+  engine?: string;
 }
 
 export interface ReportPreview {

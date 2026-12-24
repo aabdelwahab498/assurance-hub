@@ -87,3 +87,20 @@ export const PolicyEnforcement = {
   Monitor: "monitor",
 } as const;
 export type PolicyEnforcement = (typeof PolicyEnforcement)[keyof typeof PolicyEnforcement];
+
+export const VulnRevealerMode = {
+  StaticCode: "static-code",
+  PassiveWebApi: "passive-web-api",
+  HybridSafe: "hybrid-safe",
+  Reverify: "reverify",
+} as const;
+export type VulnRevealerMode = (typeof VulnRevealerMode)[keyof typeof VulnRevealerMode];
+
+export const VerificationState = {
+  Unverified: "unverified",
+  Pending: "pending",
+  Passed: "passed",
+  Failed: "failed",
+  NeedsReview: "needs-review",
+} as const;
+export type VerificationState = (typeof VerificationState)[keyof typeof VerificationState];

@@ -1,7 +1,11 @@
 import { useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { Play, ScanSearch, Square } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { Play, ScanSearch, ShieldCheck, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import {
   DataGrid,
@@ -20,7 +24,9 @@ import {
 import { ManagementLayout } from "@/shared/layouts";
 import { useQueryParams } from "@/shared/hooks";
 import { formatBytes, formatDuration, formatNumber, relativeTime, titleCase } from "@/shared/utils/format";
-import type { SecurityScan } from "@/services/security/types";
+import { ReportLanguage } from "@/shared/enums";
+import { scanService } from "@/services/security";
+import type { AssetType, ScanProfile, SecurityDomain, SecurityScan, VulnRevealerMode } from "@/services/security/types";
 import { scanLogsQuery, scanProfilesQuery, scanQueueQuery, scansQuery } from "../queries";
 import { SeverityBar, SeverityCounts } from "../components/charts";
 
@@ -28,7 +34,20 @@ const statusOptions = ["queued", "running", "completed", "failed"].map((v) => ({
 const profileOptions = ["quick", "full", "scheduled", "custom"].map((v) => ({ label: titleCase(v), value: v }));
 
 export function ScansPage() {
+  const client = useQueryClient();
   const [openScan, setOpenScan] = useState<SecurityScan | null>(null);
+  const [newScanOpen, setNewScanOpen] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [scanName, setScanName] = useState("VulnRevealer Authorized Baseline");
+  const [executionMode, setExecutionMode] = useState<VulnRevealerMode>("hybrid-safe");
+  const [targetType, setTargetType] = useState<AssetType>("repository");
+  const [targetIdentifier, setTargetIdentifier] = useState("./src");
+  const [scopeStatement, setScopeStatement] = useState("");
+  const [allowedScope, setAllowedScope] = useState("./src");
+  const [reportLanguage, setReportLanguage] = useState<ReportLanguage>(ReportLanguage.Arabic);
+  const [isolationMode, setIsolationMode] = useState<"restricted-subprocess" | "docker-sandbox">("restricted-subprocess");
+  const [authorizationConfirmed, setAuthorizationConfirmed] = useState(false);
+
   const { params, search, filters, sorting, pagination } = useQueryParams({
     initialFilters: { status: "all", profile: "all" },
     defaultSortBy: "createdAt",
@@ -40,6 +59,94 @@ export function ScansPage() {
   const queue = useQuery(scanQueueQuery());
   const profiles = useQuery(scanProfilesQuery());
   const logs = useQuery({ ...scanLogsQuery(openScan?.id ?? ""), enabled: Boolean(openScan) });
+
+  async function launchVulnRevealerScan() {
+    if (!authorizationConfirmed || scopeStatement.trim().length < 8) {
+      toast.error("Confirm explicit target authorization and provide a scope statement first.");
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const isWeb = targetType === "api" || targetType === "domain" || targetType === "application";
+      const scopeList = allowedScope
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const domains: SecurityDomain[] =
+        executionMode === "static-code"
+          ? ["secrets", "configuration", "dependency", "web"]
+          : executionMode === "passive-web-api"
+            ? ["web", "api", "configuration", "authentication"]
+            : ["web", "api", "secrets", "configuration", "dependency"];
+
+      await scanService.create({
+        name: scanName.trim() || "VulnRevealer Scan",
+        profile: executionMode === "hybrid-safe" ? "full" : "quick",
+        domains,
+        targetIds: [targetIdentifier.trim()],
+        engine: "vulnrevealer-deterministic",
+        executionMode,
+        isolationMode,
+        reportLanguage,
+        targetInputs: [{ label: targetIdentifier.trim(), type: targetType, identifier: targetIdentifier.trim() }],
+        authorization: {
+          authorizedBy: "operator",
+          scopeStatement: scopeStatement.trim(),
+          allowedHosts: isWeb ? scopeList : [],
+          allowedPaths: isWeb ? [] : scopeList,
+          confirmedAt: new Date().toISOString(),
+        },
+      });
+      await client.invalidateQueries({ queryKey: ["security", "scans"] });
+      toast.success("VulnRevealer scan queued for isolated worker execution.");
+      setNewScanOpen(false);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not queue VulnRevealer scan.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function runProfile(profile: ScanProfile) {
+    setSubmitting(true);
+    try {
+      await scanService.create({
+        name: `${profile.name} — VulnRevealer`,
+        profile: profile.kind,
+        domains: profile.domains,
+        targetIds: ["./src"],
+        engine: "vulnrevealer-deterministic",
+        executionMode: "static-code",
+        isolationMode: "restricted-subprocess",
+        reportLanguage: ReportLanguage.Arabic,
+        targetInputs: [{ label: "Workspace source", type: "repository", identifier: "./src" }],
+        authorization: {
+          authorizedBy: "operator",
+          scopeStatement: `Authorized ${profile.name} deterministic profile run`,
+          allowedHosts: [],
+          allowedPaths: ["./src"],
+          confirmedAt: new Date().toISOString(),
+        },
+      });
+      await client.invalidateQueries({ queryKey: ["security", "scans"] });
+      toast.success(`Profile "${profile.name}" queued on VulnRevealer.`);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Failed to launch profile.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function cancelScan(id: string) {
+    try {
+      await scanService.cancel(id);
+      await client.invalidateQueries({ queryKey: ["security", "scans"] });
+      toast.success("Scan cancellation requested.");
+      setOpenScan(null);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not cancel scan.");
+    }
+  }
 
   const columns = useMemo<DataGridColumn<SecurityScan>[]>(
     () => [
@@ -112,8 +219,8 @@ export function ScansPage() {
       title="Security Scans"
       description="Configure, launch and monitor assessment runs across every security engine."
       actions={
-        <Button size="sm">
-          <ScanSearch className="size-3.5" /> New scan
+        <Button size="sm" onClick={() => setNewScanOpen(true)}>
+          <ScanSearch className="size-3.5" /> New VulnRevealer scan
         </Button>
       }
     >
@@ -190,7 +297,13 @@ export function ScansPage() {
                     ))}
                     {p.domains.length > 4 && <ToneBadge tone="muted">+{p.domains.length - 4}</ToneBadge>}
                   </div>
-                  <Button variant="outline" size="sm" className="mt-2 h-7 w-full text-xs">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="mt-2 h-7 w-full text-xs"
+                    disabled={submitting || !p.enabled}
+                    onClick={() => runProfile(p)}
+                  >
                     <Play className="size-3" /> Run profile
                   </Button>
                 </li>
@@ -262,11 +375,162 @@ export function ScansPage() {
             </TabsContent>
           </Tabs>
         )}
-        {openScan?.status === "running" && (
-          <Button variant="outline" size="sm" className="mt-4 w-full text-critical">
+        {(openScan?.status === "running" || openScan?.status === "queued") && (
+          <Button
+            variant="outline"
+            size="sm"
+            className="mt-4 w-full text-critical"
+            onClick={() => openScan && cancelScan(openScan.id)}
+          >
             <Square className="size-3.5" /> Cancel scan
           </Button>
         )}
+      </Drawer>
+
+      <Drawer
+        open={newScanOpen}
+        onOpenChange={setNewScanOpen}
+        title="New VulnRevealer Scan"
+        description="100% local deterministic security engine — no external code transmission, strict authorization scope."
+        width={520}
+        footer={
+          <div className="flex items-center justify-end gap-2">
+            <Button variant="outline" size="sm" onClick={() => setNewScanOpen(false)}>
+              Cancel
+            </Button>
+            <Button
+              size="sm"
+              disabled={submitting || !authorizationConfirmed}
+              onClick={launchVulnRevealerScan}
+            >
+              <ShieldCheck className="size-3.5" /> Queue scan
+            </Button>
+          </div>
+        }
+      >
+        <div className="space-y-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="vr-scan-name" className="text-xs">Scan name</Label>
+            <Input
+              id="vr-scan-name"
+              value={scanName}
+              onChange={(e) => setScanName(e.target.value)}
+              placeholder="e.g. Q4 Staging Passive & Code Baseline"
+            />
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="vr-mode" className="text-xs">Execution mode</Label>
+              <select
+                id="vr-mode"
+                className="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs"
+                value={executionMode}
+                onChange={(e) => {
+                  const next = e.target.value as VulnRevealerMode;
+                  setExecutionMode(next);
+                  if (next === "passive-web-api") {
+                    setTargetType("api");
+                    setTargetIdentifier("https://staging.example.com");
+                    setAllowedScope("staging.example.com");
+                  } else if (next === "static-code") {
+                    setTargetType("repository");
+                    setTargetIdentifier("./src");
+                    setAllowedScope("./src");
+                  }
+                }}
+              >
+                <option value="static-code">Static Code (Local Deterministic)</option>
+                <option value="passive-web-api">Passive Web / API (Safe Read-Only)</option>
+                <option value="hybrid-safe">Hybrid Safe (Code + Passive Web)</option>
+              </select>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="vr-isolation" className="text-xs">Sandbox isolation</Label>
+              <select
+                id="vr-isolation"
+                className="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs"
+                value={isolationMode}
+                onChange={(e) => setIsolationMode(e.target.value as "restricted-subprocess" | "docker-sandbox")}
+              >
+                <option value="restricted-subprocess">Restricted Subprocess (Local)</option>
+                <option value="docker-sandbox">Docker Sandbox (Hardened)</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="vr-target-type" className="text-xs">Target type</Label>
+              <select
+                id="vr-target-type"
+                className="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs"
+                value={targetType}
+                onChange={(e) => setTargetType(e.target.value as AssetType)}
+              >
+                <option value="repository">Local Repository</option>
+                <option value="project">Local Project Path</option>
+                <option value="api">Authorized API URL</option>
+                <option value="application">Authorized Web App URL</option>
+              </select>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="vr-report-lang" className="text-xs">Default report language</Label>
+              <select
+                id="vr-report-lang"
+                className="h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs"
+                value={reportLanguage}
+                onChange={(e) => setReportLanguage(e.target.value as ReportLanguage)}
+              >
+                <option value="ar">العربية (RTL)</option>
+                <option value="en">English (LTR)</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="vr-target-id" className="text-xs">Target path or URL</Label>
+            <Input
+              id="vr-target-id"
+              value={targetIdentifier}
+              onChange={(e) => setTargetIdentifier(e.target.value)}
+              placeholder="./src or https://staging.example.com"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="vr-allowlist" className="text-xs">Authorized hosts or paths (comma-separated)</Label>
+            <Input
+              id="vr-allowlist"
+              value={allowedScope}
+              onChange={(e) => setAllowedScope(e.target.value)}
+              placeholder="staging.example.com or ./src"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="vr-scope-stmt" className="text-xs">Scope authorization statement</Label>
+            <Input
+              id="vr-scope-stmt"
+              value={scopeStatement}
+              onChange={(e) => setScopeStatement(e.target.value)}
+              placeholder="Authorized security review under change ticket SEC-104"
+            />
+          </div>
+
+          <label className="flex items-start gap-2 rounded-md border border-border p-3 text-xs">
+            <Checkbox
+              checked={authorizationConfirmed}
+              onCheckedChange={(checked) => setAuthorizationConfirmed(Boolean(checked))}
+              className="mt-0.5"
+            />
+            <span className="text-muted-foreground">
+              I confirm this target is explicitly authorized for VulnRevealer deterministic assessment and within the stated scope.
+            </span>
+          </label>
+        </div>
       </Drawer>
     </ManagementLayout>
   );

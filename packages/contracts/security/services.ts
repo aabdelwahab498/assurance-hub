@@ -1,5 +1,6 @@
 /** Security module — service interfaces. Documentation only; no implementations. */
-import type { ApprovalStatus, ExportFormat, ID, IssueStatus, Paginated, QueryParams, RiskLevel, Severity } from "../common";
+import type { ApprovalStatus, ExportFormat, ID, IssueStatus, Paginated, QueryParams, ReportLanguage, RiskLevel, Severity } from "../common";
+import type { CreateScanRequest, ReverifyFindingRequest } from "./dtos";
 import type {
   AssetType,
   ComplianceStandard,
@@ -67,7 +68,9 @@ export interface ScanService {
   /** Requires `Permission.SecurityRead`. `GET /api/v1/security/scans/profiles` */
   profiles(): Promise<ScanProfile[]>;
   /** Requires `Permission.ExecutionRun`. `POST /api/v1/security/scans` */
-  create(input: { name: string; profile: string; domains: SecurityDomain[]; targetIds: ID[]; schedule?: string }): Promise<SecurityScan>;
+  create(input: CreateScanRequest): Promise<SecurityScan>;
+  /** Requires `Permission.ExecutionRun`. `POST /api/v1/security/scans/reverify` */
+  reverify?(input: ReverifyFindingRequest): Promise<SecurityScan>;
   /** Requires `Permission.ExecutionCancel`. `POST /api/v1/security/scans/{id}/cancel` */
   cancel(id: ID): Promise<void>;
 }
@@ -205,5 +208,11 @@ export interface SecurityReportService {
   /** Requires `Permission.ReportRead`. `GET /api/v1/security/reports` */
   list(params?: QueryParams): Promise<Paginated<SecurityReportDefinition>>;
   /** Requires `Permission.ReportExport`. `POST /api/v1/security/reports/generate` */
-  generate(kind: SecurityReportDefinition["kind"], format: ExportFormat): Promise<SecurityReportDefinition>;
+  generate(
+    kind: SecurityReportDefinition["kind"],
+    format: ExportFormat,
+    options?: { language?: ReportLanguage; scanId?: ID; title?: string },
+  ): Promise<SecurityReportDefinition>;
+  /** Requires `Permission.ReportRead`. `GET /api/v1/security/reports/{id}/download` */
+  download?(id: ID): Promise<Blob>;
 }

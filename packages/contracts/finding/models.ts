@@ -64,6 +64,23 @@ export interface Finding extends AuditableEntity {
   references: FindingReference[];
   debtMinutes?: number;
   favorite: boolean;
+  engine?: string;
+  fingerprint?: string;
+  scanId?: ID;
+  verificationState?: "unverified" | "pending" | "passed" | "failed" | "needs-review";
+  counterevidence?: string;
+  pocSummary?: string;
+  lastVerifiedAt?: ISODateString;
+}
+
+export interface FindingVerificationSnapshot {
+  findingId: ID;
+  baselineScanId?: ID;
+  reverifyScanId: ID;
+  outcome: "passed" | "failed" | "needs-review";
+  beforeSummary: string;
+  afterSummary: string;
+  verifiedAt: ISODateString;
 }
 
 export interface FindingTriage {

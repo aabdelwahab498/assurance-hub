@@ -21,6 +21,10 @@ export type FindingsMergedEvent = DomainEvent<
   { primaryFindingId: ID; duplicateIds: ID[] }
 >;
 export type FindingResolvedEvent = DomainEvent<"finding.resolved", { findingId: ID }>;
+export type FindingVerifiedEvent = DomainEvent<
+  "finding.verified",
+  { findingId: ID; reverifyScanId: ID; outcome: "passed" | "failed" | "needs-review" }
+>;
 
 export type FindingEvent =
   | FindingDetectedEvent
@@ -29,4 +33,5 @@ export type FindingEvent =
   | FindingAssignedEvent
   | FindingStatusChangedEvent
   | FindingsMergedEvent
-  | FindingResolvedEvent;
+  | FindingResolvedEvent
+  | FindingVerifiedEvent;

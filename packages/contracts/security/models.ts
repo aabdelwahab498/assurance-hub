@@ -7,6 +7,7 @@ import type {
   ID,
   ISODateString,
   IssueStatus,
+  ReportLanguage,
   RiskLevel,
   Severity,
   TimeSeriesPoint,
@@ -20,6 +21,8 @@ import type {
   ScanProfileKind,
   SecurityDomain,
   SurfaceKind,
+  VerificationState,
+  VulnRevealerMode,
 } from "./enums";
 
 export interface SecurityAsset extends AuditableEntity {
@@ -72,9 +75,26 @@ export interface ScanLogLine {
 export interface ScanArtifact {
   id: ID;
   name: string;
-  kind: "sarif" | "har" | "screenshot" | "log" | "sbom" | "report";
+  kind: "sarif" | "har" | "screenshot" | "log" | "sbom" | "report" | "html" | "markdown" | "csv" | "coverage";
   sizeBytes: number;
   url: string;
+}
+
+export interface ScanAuthorizationScope {
+  authorizedBy: string;
+  scopeStatement: string;
+  allowedHosts: string[];
+  allowedPaths: string[];
+  confirmedAt: ISODateString;
+  referenceTicket?: string;
+}
+
+export interface SecurityScanCoverageSummary {
+  complete: boolean;
+  executedChecks: number;
+  totalChecks: number;
+  skippedChecks: number;
+  gaps: string[];
 }
 
 export interface SecurityScan extends AuditableEntity {
@@ -93,6 +113,13 @@ export interface SecurityScan extends AuditableEntity {
   requestsSent: number;
   findings: Record<Severity, number>;
   artifacts: ScanArtifact[];
+  engine?: string;
+  executionMode?: VulnRevealerMode;
+  isolationMode?: "restricted-subprocess" | "docker-sandbox";
+  reportLanguage?: ReportLanguage;
+  baselineScanId?: ID;
+  authorization?: ScanAuthorizationScope;
+  coverageSummary?: SecurityScanCoverageSummary;
 }
 
 export interface ScanProfile {
@@ -184,6 +211,14 @@ export interface Vulnerability extends AuditableEntity {
   remediation: RemediationGuidance;
   impact: ImpactAssessment;
   technicalDetails: string;
+  engine?: string;
+  fingerprint?: string;
+  scanId?: ID;
+  confidence?: "high" | "medium" | "low";
+  counterevidence?: string;
+  pocSummary?: string;
+  verificationState?: VerificationState;
+  lastVerifiedAt?: ISODateString;
 }
 
 export interface Evidence extends AuditableEntity {
@@ -355,6 +390,10 @@ export interface SecurityReportDefinition extends AuditableEntity {
   status: "queued" | "generating" | "ready" | "failed";
   sizeBytes?: number;
   generatedBy: string;
+  language?: ReportLanguage;
+  direction?: "rtl" | "ltr";
+  scanId?: ID;
+  engine?: string;
 }
 
 export interface RiskMatrixCell {

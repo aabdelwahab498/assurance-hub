@@ -11,6 +11,7 @@ import type {
   ExecutionStatus,
   ExportFormat,
   IssueStatus,
+  ReportLanguage,
   RiskLevel,
   Severity,
 } from "@/shared/enums";
@@ -114,6 +115,23 @@ export const PolicyEnforcement = {
 } as const;
 export type PolicyEnforcement = (typeof PolicyEnforcement)[keyof typeof PolicyEnforcement];
 
+export const VulnRevealerMode = {
+  StaticCode: "static-code",
+  PassiveWebApi: "passive-web-api",
+  HybridSafe: "hybrid-safe",
+  Reverify: "reverify",
+} as const;
+export type VulnRevealerMode = (typeof VulnRevealerMode)[keyof typeof VulnRevealerMode];
+
+export const VerificationState = {
+  Unverified: "unverified",
+  Pending: "pending",
+  Passed: "passed",
+  Failed: "failed",
+  NeedsReview: "needs-review",
+} as const;
+export type VerificationState = (typeof VerificationState)[keyof typeof VerificationState];
+
 /* ----------------------------------------------------------------- models */
 
 export interface SecurityAsset extends AuditableEntity {
@@ -166,9 +184,26 @@ export interface ScanLogLine {
 export interface ScanArtifact {
   id: ID;
   name: string;
-  kind: "sarif" | "har" | "screenshot" | "log" | "sbom" | "report";
+  kind: "sarif" | "har" | "screenshot" | "log" | "sbom" | "report" | "html" | "markdown" | "csv" | "coverage";
   sizeBytes: number;
   url: string;
+}
+
+export interface ScanAuthorizationScope {
+  authorizedBy: string;
+  scopeStatement: string;
+  allowedHosts: string[];
+  allowedPaths: string[];
+  confirmedAt: ISODateString;
+  referenceTicket?: string;
+}
+
+export interface SecurityScanCoverageSummary {
+  complete: boolean;
+  executedChecks: number;
+  totalChecks: number;
+  skippedChecks: number;
+  gaps: string[];
 }
 
 export interface SecurityScan extends AuditableEntity {
@@ -187,6 +222,13 @@ export interface SecurityScan extends AuditableEntity {
   requestsSent: number;
   findings: Record<Severity, number>;
   artifacts: ScanArtifact[];
+  engine?: string;
+  executionMode?: VulnRevealerMode;
+  isolationMode?: "restricted-subprocess" | "docker-sandbox";
+  reportLanguage?: ReportLanguage;
+  baselineScanId?: ID;
+  authorization?: ScanAuthorizationScope;
+  coverageSummary?: SecurityScanCoverageSummary;
 }
 
 export interface ScanProfile {
@@ -260,6 +302,14 @@ export interface Vulnerability extends AuditableEntity {
   remediation: RemediationGuidance;
   impact: ImpactAssessment;
   technicalDetails: string;
+  engine?: string;
+  fingerprint?: string;
+  scanId?: ID;
+  confidence?: "high" | "medium" | "low";
+  counterevidence?: string;
+  pocSummary?: string;
+  verificationState?: VerificationState;
+  lastVerifiedAt?: ISODateString;
 }
 
 export interface ImpactAssessment {
@@ -449,6 +499,10 @@ export interface SecurityReportDefinition extends AuditableEntity {
   status: "queued" | "generating" | "ready" | "failed";
   sizeBytes?: number;
   generatedBy: string;
+  language?: ReportLanguage;
+  direction?: "rtl" | "ltr";
+  scanId?: ID;
+  engine?: string;
 }
 
 export interface RiskMatrixCell {
@@ -518,6 +572,20 @@ export interface ScanService {
     domains: SecurityDomain[];
     targetIds: ID[];
     schedule?: string;
+    engine?: string;
+    executionMode?: VulnRevealerMode;
+    isolationMode?: "restricted-subprocess" | "docker-sandbox";
+    targetInputs?: { label: string; type: AssetType; identifier: string }[];
+    reportLanguage?: ReportLanguage;
+    authorization?: ScanAuthorizationScope;
+  }): Promise<SecurityScan>;
+  reverify?(input: {
+    findingId: ID;
+    baselineScanId?: ID;
+    targetIdentifier?: string;
+    authorization: ScanAuthorizationScope;
+    reportLanguage?: ReportLanguage;
+    notes?: string;
   }): Promise<SecurityScan>;
   cancel(id: ID): Promise<void>;
 }
@@ -615,7 +683,12 @@ export interface PolicyService {
 
 export interface SecurityReportService {
   list(params?: QueryParams): Promise<Paginated<SecurityReportDefinition>>;
-  generate(kind: SecurityReportDefinition["kind"], format: ExportFormat): Promise<SecurityReportDefinition>;
+  generate(
+    kind: SecurityReportDefinition["kind"],
+    format: ExportFormat,
+    options?: { language?: ReportLanguage; scanId?: ID; title?: string },
+  ): Promise<SecurityReportDefinition>;
+  download?(id: ID): Promise<Blob>;
 }
 
 /** Registry keys for the shared DI container. */

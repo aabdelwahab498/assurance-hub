@@ -1,6 +1,6 @@
 /** Scan module — service interfaces. Documentation only; no implementations. */
 import type { ExportFormat, ID, Paginated, QueryParams } from "../common";
-import type { CreateScanRequest } from "./dtos";
+import type { CreateScanRequest, TriggerReverifyScanRequest } from "./dtos";
 import type { ScanKind } from "./enums";
 import type { Scan, ScanComparison, ScanLogLine, ScanProfile } from "./models";
 
@@ -17,6 +17,8 @@ export interface ScanService {
   profiles(kind?: ScanKind): Promise<ScanProfile[]>;
   /** Requires `Permission.ExecutionRun`. `POST /api/v1/scans` */
   create(input: CreateScanRequest): Promise<Scan>;
+  /** Requires `Permission.ExecutionRun`. `POST /api/v1/scans/reverify` */
+  reverify(input: TriggerReverifyScanRequest): Promise<Scan>;
   /** Requires `Permission.ExecutionCancel`. `POST /api/v1/scans/{id}/cancel` */
   cancel(id: ID): Promise<void>;
   /** Requires `Permission.ExecutionRun`. `POST /api/v1/scans/{id}/retry` */

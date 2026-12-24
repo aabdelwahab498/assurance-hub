@@ -1,1 +1,5 @@
-"""security worker package. Architecture placeholder — no execution logic in Volume 1."""
+"""Security worker package powered by Assurance Hub's VulnRevealer engine."""
+
+from .vulnrevealer import VulnRevealerWorker
+
+__all__ = ["VulnRevealerWorker"]

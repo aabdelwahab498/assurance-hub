@@ -1,7 +1,13 @@
 /** Security module — DTOs for API request/response payloads. */
-import type { ApprovalStatus, ExportFormat, ID, IssueStatus, QueryParams } from "../common";
-import type { ScanProfileKind, SecurityDomain } from "./enums";
-import type { SecurityException, SecurityReportDefinition } from "./models";
+import type { ApprovalStatus, ExportFormat, ID, IssueStatus, QueryParams, ReportLanguage } from "../common";
+import type { AssetType, ScanProfileKind, SecurityDomain, VulnRevealerMode } from "./enums";
+import type { ScanAuthorizationScope, SecurityException, SecurityReportDefinition } from "./models";
+
+export interface SecurityScanTargetInput {
+  label: string;
+  type: AssetType;
+  identifier: string;
+}
 
 export interface CreateScanRequest {
   name: string;
@@ -9,6 +15,21 @@ export interface CreateScanRequest {
   domains: SecurityDomain[];
   targetIds: ID[];
   schedule?: string;
+  engine?: string;
+  executionMode?: VulnRevealerMode;
+  isolationMode?: "restricted-subprocess" | "docker-sandbox";
+  targetInputs?: SecurityScanTargetInput[];
+  reportLanguage?: ReportLanguage;
+  authorization?: ScanAuthorizationScope;
+}
+
+export interface ReverifyFindingRequest {
+  findingId: ID;
+  baselineScanId?: ID;
+  targetIdentifier?: string;
+  authorization: ScanAuthorizationScope;
+  reportLanguage?: ReportLanguage;
+  notes?: string;
 }
 
 export interface CreateSecurityExceptionRequest
@@ -22,6 +43,9 @@ export interface DecideExceptionRequest {
 export interface GenerateSecurityReportRequest {
   kind: SecurityReportDefinition["kind"];
   format: ExportFormat;
+  language?: ReportLanguage;
+  scanId?: ID;
+  title?: string;
 }
 
 export interface VulnerabilityExportRequest {

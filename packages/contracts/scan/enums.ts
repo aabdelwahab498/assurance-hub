@@ -46,5 +46,39 @@ export const ScanArtifactKind = {
   Log: "log",
   Sbom: "sbom",
   Report: "report",
+  Html: "html",
+  Markdown: "markdown",
+  Csv: "csv",
+  Coverage: "coverage",
 } as const;
 export type ScanArtifactKind = (typeof ScanArtifactKind)[keyof typeof ScanArtifactKind];
+
+export const ScanEngineKind = {
+  VulnRevealerDeterministic: "vulnrevealer-deterministic",
+  ExternalAgenticAdapter: "external-agentic-adapter",
+} as const;
+export type ScanEngineKind = (typeof ScanEngineKind)[keyof typeof ScanEngineKind];
+
+export const ScanExecutionMode = {
+  StaticCode: "static-code",
+  PassiveWebApi: "passive-web-api",
+  HybridSafe: "hybrid-safe",
+  Reverify: "reverify",
+} as const;
+export type ScanExecutionMode = (typeof ScanExecutionMode)[keyof typeof ScanExecutionMode];
+
+export const SandboxIsolationMode = {
+  RestrictedSubprocess: "restricted-subprocess",
+  DockerSandbox: "docker-sandbox",
+} as const;
+export type SandboxIsolationMode = (typeof SandboxIsolationMode)[keyof typeof SandboxIsolationMode];
+
+export const CoverageOutcome = {
+  FindingReported: "finding-reported",
+  NoIssueFound: "no-issue-found",
+  RuledOut: "ruled-out",
+  NotApplicable: "not-applicable",
+  NeedsReview: "needs-review",
+  Skipped: "skipped",
+} as const;
+export type CoverageOutcome = (typeof CoverageOutcome)[keyof typeof CoverageOutcome];
