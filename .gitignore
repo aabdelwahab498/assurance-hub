@@ -29,4 +29,5 @@ dist-ssr
 *.ntvs*
 *.njsproj
 *.sln
+!apps/backend/Asap.sln
 *.sw?

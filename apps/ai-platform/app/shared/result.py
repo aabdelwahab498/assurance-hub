@@ -2,9 +2,6 @@
 
 from dataclasses import dataclass, field
 from enum import StrEnum
-from typing import Generic, TypeVar
-
-T = TypeVar("T")
 
 
 class ErrorCode(StrEnum):
@@ -30,7 +27,7 @@ class Error:
 
 
 @dataclass(frozen=True, slots=True)
-class Result(Generic[T]):
+class Result[T]:
     """Success/failure envelope. AI code never raises for expected failures."""
 
     value: T | None = None
