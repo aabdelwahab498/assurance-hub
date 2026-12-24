@@ -80,7 +80,7 @@ class RestrictedSubprocessBackend:
         payload = json.dumps(serialize_scan_request(request), ensure_ascii=False)
         env = build_scrubbed_env(self.workers_root)
 
-        proc = subprocess.run(  # noqa: S603
+        proc = subprocess.run(
             [sys.executable, "-m", "workers.security.vulnrevealer.cli_runner"],
             input=payload,
             capture_output=True,
@@ -158,7 +158,7 @@ class DockerSandboxBackend:
         if data["authorization"]["allowed_paths"]:
             data["authorization"]["allowed_paths"] = ["/workspace"]
 
-        proc = subprocess.run(  # noqa: S603
+        proc = subprocess.run(
             cmd,
             input=json.dumps(data, ensure_ascii=False),
             capture_output=True,

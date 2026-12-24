@@ -38,7 +38,7 @@ class StdlibPassiveHttpFetcher:
             method="GET",
             headers={"User-Agent": "AssuranceHub-VulnRevealer/1.0 (Passive-Safe)"},
         )
-        with urllib.request.urlopen(req, timeout=timeout_seconds) as resp:  # noqa: S310
+        with urllib.request.urlopen(req, timeout=timeout_seconds) as resp:
             raw_headers = {k.lower(): v for k, v in resp.headers.items()}
             cookies = tuple(resp.headers.get_all("Set-Cookie") or ())
             body = resp.read(64 * 1024).decode("utf-8", errors="ignore")
