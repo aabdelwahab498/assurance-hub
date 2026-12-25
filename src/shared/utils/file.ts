@@ -7,6 +7,7 @@ export const exportMimeTypes: Record<ExportFormat, string> = {
   [ExportFormat.Pdf]: "application/pdf",
   [ExportFormat.Xlsx]: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   [ExportFormat.Html]: "text/html",
+  [ExportFormat.Markdown]: "text/markdown;charset=utf-8",
   [ExportFormat.Sarif]: "application/sarif+json",
   [ExportFormat.JUnit]: "application/xml",
 };

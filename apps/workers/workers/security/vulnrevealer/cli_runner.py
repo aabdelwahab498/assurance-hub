@@ -43,6 +43,7 @@ def _parse_request(data: dict[str, Any]) -> ScanRequest:
         baseline_scan_id=data.get("baseline_scan_id"),
         target_finding_fingerprint=data.get("target_finding_fingerprint"),
         target_rule_id=data.get("target_rule_id"),
+        include_non_production=bool(data.get("include_non_production", False)),
     )
 
 

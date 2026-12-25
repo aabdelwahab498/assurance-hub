@@ -60,6 +60,14 @@ class VulnRevealerWorker(Worker):
             payload.get("executionMode") or payload.get("execution_mode") or "hybrid-safe"
         )
 
+        include_non_production = bool(
+            payload.get("includeNonProduction")
+            or payload.get("include_non_production")
+            or payload.get("includeTestsAndMocks")
+            or payload.get("include_tests_and_mocks")
+            or False
+        )
+
         request = ScanRequest(
             scan_id=str(payload.get("scanId") or job.job_id),
             tenant_id=job.tenant_id,
@@ -75,6 +83,7 @@ class VulnRevealerWorker(Worker):
             baseline_scan_id=payload.get("baselineScanId"),
             target_finding_fingerprint=payload.get("targetFindingFingerprint"),
             target_rule_id=payload.get("targetRuleId"),
+            include_non_production=include_non_production,
         )
 
         backend = self.select_backend(request.isolation_mode)

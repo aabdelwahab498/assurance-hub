@@ -44,6 +44,7 @@ def serialize_scan_request(request: ScanRequest) -> dict[str, Any]:
         "baseline_scan_id": request.baseline_scan_id,
         "target_finding_fingerprint": request.target_finding_fingerprint,
         "target_rule_id": request.target_rule_id,
+        "include_non_production": request.include_non_production,
         "targets": [
             {"label": t.label, "type": t.type, "identifier": t.identifier}
             for t in request.targets

@@ -62,10 +62,15 @@ class VulnRevealerDeterministicAdapter:
                         "static.secrets",
                         "static.code_patterns",
                         "static.container_config",
+                        "static.app_and_ci_config",
                         "static.dependency_manifests",
                     ]
                 )
-                f_list, c_list = scan_local_code(Path(target.identifier).resolve(), only_rule_id=only_rule)
+                f_list, c_list = scan_local_code(
+                    Path(target.identifier).resolve(),
+                    only_rule_id=only_rule,
+                    exclude_non_production=not request.include_non_production,
+                )
                 raw_findings.extend(f_list)
                 coverage_entries.extend(c_list)
             elif ttype in _WEB_TYPES:

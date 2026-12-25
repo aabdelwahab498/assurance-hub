@@ -63,6 +63,7 @@ class ScanRequest:
     baseline_scan_id: str | None = None
     target_finding_fingerprint: str | None = None
     target_rule_id: str | None = None
+    include_non_production: bool = False
 
 
 @dataclass(frozen=True, slots=True)
